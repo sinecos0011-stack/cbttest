@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/nta_navy</item>
+        <item name="colorPrimaryDark">@color/nta_navy</item>
+        <item name="colorAccent">@color/nta_blue</item>
+        <item name="android:statusBarColor">@color/nta_navy</item>
+        <item name="android:navigationBarColor">#0f172a</item>
+    </style>
+</resources>
