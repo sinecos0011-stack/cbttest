@@ -11,6 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="NTA CBT Pro" />
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003366'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='72' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='10'/%3E%3Ctext x='256' y='258' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='162' font-weight='800' fill='%23ffffff'%3ENTA%3C/text%3E%3Crect x='116' y='306' width='280' height='64' rx='32' fill='%23fbbf24'/%3E%3Ctext x='256' y='351' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='800' fill='%230f172a'%3ECBT PRO%3C/text%3E%3C/svg%3E" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003366'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='72' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='10'/%3E%3Ctext x='256' y='258' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='162' font-weight='800' fill='%23ffffff'%3ENTA%3C/text%3E%3Crect x='116' y='306' width='280' height='64' rx='32' fill='%23fbbf24'/%3E%3Ctext x='256' y='351' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='800' fill='%230f172a'%3ECBT PRO%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
   <title>NTA JEE (Main) CBT Engine v2.2 — Organic Chemistry, Diagrams &amp; Pro Analytics</title>
 
   <!-- Google Font: Inter -->
@@ -345,6 +346,7 @@
       #pdf-builder-modal,
       #diagram-zoom-modal,
       #pwa-install-modal,
+      #cloud-sync-modal,
       #toast-container {
         display: none !important;
       }
@@ -712,6 +714,10 @@
           <span id="pwa-offline-pill" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold">
             &#9679; Offline Ready
           </span>
+          <button id="btn-open-cloud-sync" type="button" class="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
+            <span>&#9729;</span>
+            <span id="btn-cloud-sync-label">Cloud Sync</span>
+          </button>
           <button id="btn-install-app" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
             <span>&#8681;</span>
             <span id="btn-install-app-label">Install App</span>
@@ -799,9 +805,26 @@
       <!-- Right 5 Cols: Saved Tests Library + Pro Analytics Feature Highlights -->
       <section class="lg:col-span-5 space-y-5">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div class="px-5 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-[#003366]">Saved Tests Library</h2>
-            <span id="saved-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">0 Saved</span>
+          <div class="px-5 py-3.5 bg-slate-100 border-b border-slate-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold text-[#003366]">Saved Tests Library</h2>
+              <span id="saved-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">0 Saved</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-200/80">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btn-lib-sync-now" type="button" class="px-2.5 py-1 rounded-lg bg-[#003366] hover:bg-[#1e3a8a] text-white text-[11px] font-bold transition">
+                  &#9729; Sync Now
+                </button>
+                <button id="btn-lib-export-backup" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-200/70 border border-slate-300 text-slate-700 text-[11px] font-semibold transition">
+                  &#8681; Backup
+                </button>
+                <button id="btn-lib-import-backup" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-200/70 border border-slate-300 text-slate-700 text-[11px] font-semibold transition">
+                  &#8679; Restore
+                </button>
+                <input id="library-import-input" type="file" accept=".json,application/json" class="hidden" />
+              </div>
+              <span id="lib-cloud-status" class="text-[10px] font-semibold text-slate-500 truncate max-w-[165px]">Local only</span>
+            </div>
           </div>
           <div id="saved-tests-list" class="p-4 space-y-3 max-h-[370px] overflow-y-auto"></div>
         </div>
@@ -1633,6 +1656,117 @@
     </div>
   </div>
 
+  <!-- GitHub Gist Cloud Sync & Library Backup Modal -->
+  <div id="cloud-sync-modal" class="no-print hidden fixed inset-0 z-[57] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base leading-tight">&#9729; Cloud Sync (GitHub Gist) &amp; Library Backup</h3>
+          <p class="text-[11px] text-blue-200">Sync your Saved Tests Library, analytics &amp; mistake notes across Laptop &amp; Android App.</p>
+        </div>
+        <button id="btn-close-cloud-modal" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+        <!-- Status Banner -->
+        <div id="cloud-sync-banner" class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="cloud-sync-state-title" class="font-extrabold text-slate-800 text-xs sm:text-sm">Not Connected</div>
+            <div id="cloud-sync-state-sub" class="text-[11px] text-slate-500 truncate">Add your GitHub token below to sync privately across devices.</div>
+          </div>
+          <span id="cloud-sync-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold uppercase">Local</span>
+        </div>
+
+        <!-- GitHub Token & Gist ID Form -->
+        <div class="space-y-3">
+          <div>
+            <label for="cloud-gh-token" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">
+              GitHub Personal Access Token (<code>gist</code> scope)
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="cloud-gh-token"
+                type="password"
+                autocomplete="off"
+                placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none font-mono text-xs bg-white"
+              />
+              <button id="btn-toggle-token-vis" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700">
+                Show
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Stored only in this device's <code>localStorage</code>. Never sent anywhere except GitHub's official API.</p>
+          </div>
+
+          <div>
+            <label for="cloud-gist-id" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">
+              Private Gist ID <span class="font-normal normal-case text-slate-400">(Optional — auto-created / auto-detected)</span>
+            </label>
+            <input
+              id="cloud-gist-id"
+              type="text"
+              autocomplete="off"
+              placeholder="Leave blank to auto-detect or create your private sync Gist"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none font-mono text-xs bg-white"
+            />
+          </div>
+
+          <label class="flex items-center gap-2.5 cursor-pointer select-none bg-blue-50/70 border border-blue-200 rounded-xl p-3 text-xs">
+            <input id="cloud-auto-sync" type="checkbox" checked class="w-4 h-4 accent-[#003366] rounded cursor-pointer" />
+            <span><strong>Auto-Sync</strong> when opening the app, submitting a test, or updating mistake notes.</span>
+          </label>
+        </div>
+
+        <!-- Sync Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button id="btn-cloud-smart-sync" type="button" class="py-2.5 px-3 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs font-extrabold shadow-sm transition">
+            &#8645; Sync Now (Merge)
+          </button>
+          <button id="btn-cloud-pull" type="button" class="py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#003366] text-xs font-bold transition">
+            &#8681; Pull from Cloud
+          </button>
+          <button id="btn-cloud-push" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition">
+            &#8679; Push to Cloud
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <button id="btn-cloud-save-cfg" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+            Save Settings
+          </button>
+          <button id="btn-cloud-disconnect" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold transition">
+            Disconnect Token
+          </button>
+        </div>
+
+        <!-- Manual Backup / Restore Section -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="text-xs font-extrabold text-slate-800">Manual Offline Backup (.json)</div>
+          <p class="text-[11px] text-slate-600">Export your entire Saved Tests Library (tests, scores, time logs, mistake notes) as a single JSON file, or merge-import a backup from another device.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btn-modal-export-backup" type="button" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold transition">
+              &#8681; Export Full Backup (.json)
+            </button>
+            <button id="btn-modal-import-backup" type="button" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold transition">
+              &#8679; Import &amp; Merge Backup
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick GitHub Token Guide -->
+        <details class="rounded-xl bg-amber-50/70 border border-amber-200 p-3 text-xs">
+          <summary class="cursor-pointer font-extrabold text-amber-900 select-none">How to get a free GitHub Token (30 seconds)</summary>
+          <ol class="list-decimal pl-5 mt-2 space-y-1 text-amber-950/90 leading-relaxed">
+            <li>Open <strong>GitHub.com &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Tokens (classic)</strong>.</li>
+            <li>Click <strong>Generate new token (classic)</strong>, name it <code>NTA CBT Sync</code>, and check ONLY the <strong><code>gist</code></strong> checkbox.</li>
+            <li>Click <strong>Generate token</strong>, copy the <code>ghp_...</code> token, and paste it above on both your Laptop and Android App.</li>
+            <li>Click <strong>Sync Now (Merge)</strong> — it automatically creates/finds your private <code>nta_cbt_library_sync.json</code> Gist!</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </div>
+
   <!-- PWA Install App Modal -->
   <div id="pwa-install-modal" class="no-print hidden fixed inset-0 z-[56] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
     <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
@@ -2190,6 +2324,12 @@ EXACT V2.2 JSON SCHEMA:
     }
 
     function downloadFile(content, filename, mimeType = 'application/json') {
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
+        try {
+          window.AndroidBridge.saveFile(filename, content, mimeType);
+          return;
+        } catch (e) {}
+      }
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3993,6 +4133,7 @@ EXACT V2.2 JSON SCHEMA:
       lastEvaluation = evaluateExam();
       session.finalScore = lastEvaluation.totalScore;
       persistCurrentSession();
+      scheduleAutoCloudSync();
       openResultDashboard();
 
       if (auto) {
@@ -4867,7 +5008,13 @@ EXACT V2.2 JSON SCHEMA:
       buildCompactPrintReport();
       pdfModal.classList.add('hidden');
       // Brief delay so KaTeX finishes layout before browser print dialog captures the page
-      setTimeout(() => window.print(), 300);
+      setTimeout(() => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.printPage === 'function') {
+          window.AndroidBridge.printPage();
+        } else {
+          window.print();
+        }
+      }, 300);
     });
 
     document.getElementById('btn-export-md').addEventListener('click', () => {
@@ -4968,6 +5115,380 @@ EXACT V2.2 JSON SCHEMA:
 
     document.getElementById('btn-retake-test').addEventListener('click', () => { if (loadedFullTest || activeTest) openInstructionsView(loadedFullTest || activeTest); });
     document.getElementById('btn-load-another').addEventListener('click', () => { stopTimer(); renderSavedTestsList(); switchView('view-launcher'); });
+
+    /*************************************************************************
+     * 12A. GITHUB GIST CLOUD SYNC & FULL LIBRARY BACKUP / RESTORE
+     *************************************************************************/
+    const CLOUD_CFG_KEY = 'nta_cbt_cloud_sync_cfg_v1';
+    const GIST_FILENAME = 'nta_cbt_library_sync.json';
+    const GIST_DESCRIPTION = 'NTA JEE (Main) CBT Engine — Private Saved Tests Library Sync';
+
+    let cloudSyncInFlight = false;
+    let cloudAutoSyncDebounce = null;
+
+    const cloudModalEl = document.getElementById('cloud-sync-modal');
+    const cloudTokenInput = document.getElementById('cloud-gh-token');
+    const cloudGistIdInput = document.getElementById('cloud-gist-id');
+    const cloudAutoSyncCb = document.getElementById('cloud-auto-sync');
+    const libImportInput = document.getElementById('library-import-input');
+
+    function getCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          token: String(parsed.token || '').trim(),
+          gistId: String(parsed.gistId || '').trim(),
+          autoSync: parsed.autoSync !== false,
+          lastSyncedAt: parsed.lastSyncedAt || null
+        };
+      } catch (e) {
+        return { token: '', gistId: '', autoSync: true, lastSyncedAt: null };
+      }
+    }
+
+    function saveCloudConfig(cfg) {
+      try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+
+    function updateCloudSyncUI(statusText = '', isError = false) {
+      const cfg = getCloudConfig();
+      const connected = Boolean(cfg.token);
+      const libStatus = document.getElementById('lib-cloud-status');
+      const headerLabel = document.getElementById('btn-cloud-sync-label');
+      const stateTitle = document.getElementById('cloud-sync-state-title');
+      const stateSub = document.getElementById('cloud-sync-state-sub');
+      const badge = document.getElementById('cloud-sync-badge');
+
+      if (cloudSyncInFlight) {
+        libStatus.textContent = 'Syncing...';
+        libStatus.className = 'text-[10px] font-bold text-blue-700 truncate max-w-[165px]';
+        headerLabel.textContent = 'Syncing...';
+        stateTitle.textContent = 'Syncing with GitHub Gist...';
+        stateSub.textContent = 'Merging local & cloud Saved Tests Library.';
+        badge.textContent = 'Syncing';
+        badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold uppercase';
+        return;
+      }
+
+      if (isError && statusText) {
+        libStatus.textContent = 'Sync Error';
+        libStatus.className = 'text-[10px] font-bold text-red-600 truncate max-w-[165px]';
+        headerLabel.textContent = 'Cloud Sync';
+        stateTitle.textContent = 'Sync Error';
+        stateSub.textContent = statusText;
+        badge.textContent = 'Error';
+        badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-[10px] font-extrabold uppercase';
+        return;
+      }
+
+      if (connected) {
+        const lastStr = cfg.lastSyncedAt ? new Date(cfg.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Ready';
+        libStatus.textContent = cfg.lastSyncedAt ? `Synced ${lastStr}` : 'Cloud Connected';
+        libStatus.className = 'text-[10px] font-bold text-emerald-700 truncate max-w-[165px]';
+        headerLabel.textContent = 'Cloud Sync ✓';
+        stateTitle.textContent = 'Connected to Private GitHub Gist';
+        stateSub.textContent = statusText || (cfg.gistId ? `Gist ID: ${cfg.gistId} • Last sync: ${lastStr}` : 'Ready — click Sync Now to auto-create/find your Gist.');
+        badge.textContent = 'Synced';
+        badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase';
+      } else {
+        libStatus.textContent = 'Local only';
+        libStatus.className = 'text-[10px] font-semibold text-slate-500 truncate max-w-[165px]';
+        headerLabel.textContent = 'Cloud Sync';
+        stateTitle.textContent = 'Not Connected';
+        stateSub.textContent = 'Add your GitHub token below to sync privately across devices.';
+        badge.textContent = 'Local';
+        badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold uppercase';
+      }
+    }
+
+    function smartMergeSavedStores(localStore, remoteStore) {
+      const merged = {};
+      const keys = new Set([...Object.keys(localStore || {}), ...Object.keys(remoteStore || {})]);
+      keys.forEach((id) => {
+        const loc = localStore?.[id];
+        const rem = remoteStore?.[id];
+        if (loc && !rem) {
+          merged[id] = loc;
+        } else if (!loc && rem) {
+          merged[id] = rem;
+        } else if (loc && rem) {
+          const locTs = Number(loc.session?.updatedAt || 0);
+          const remTs = Number(rem.session?.updatedAt || 0);
+          merged[id] = remTs > locTs ? rem : loc;
+        }
+      });
+      return merged;
+    }
+
+    function exportLibraryBackupFile() {
+      const store = getSavedStore();
+      const count = Object.keys(store).length;
+      const payload = {
+        format: 'nta-cbt-library-backup-v1',
+        exportedAt: new Date().toISOString(),
+        testCount: count,
+        store
+      };
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      downloadFile(JSON.stringify(payload, null, 2), `nta_cbt_library_backup_${dateStamp}.json`, 'application/json');
+      showToast(`Exported ${count} saved test${count === 1 ? '' : 's'} to backup JSON!`, 'success');
+    }
+
+    function importLibraryBackupFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incomingStore = (parsed && parsed.format === 'nta-cbt-library-backup-v1' && parsed.store)
+            ? parsed.store
+            : (parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null);
+          if (!incomingStore) throw new Error('Unrecognized backup JSON structure.');
+
+          const validEntries = {};
+          Object.entries(incomingStore).forEach(([k, v]) => {
+            if (v && v.test && Array.isArray(v.test.questions) && v.session) {
+              validEntries[k] = v;
+            }
+          });
+          const importedCount = Object.keys(validEntries).length;
+          if (importedCount === 0) throw new Error('No valid saved tests found in this backup file.');
+
+          const merged = smartMergeSavedStores(getSavedStore(), validEntries);
+          writeSavedStore(merged);
+          renderSavedTestsList();
+          showToast(`Imported & merged ${importedCount} test${importedCount === 1 ? '' : 's'}!`, 'success');
+          scheduleAutoCloudSync();
+        } catch (err) {
+          showToast(`Import failed: ${err.message}`, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function githubGistFetch(url, token, options = {}) {
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        let msg = `GitHub API HTTP ${res.status}`;
+        try {
+          const errBody = await res.json();
+          if (errBody?.message) msg = errBody.message;
+        } catch (e) {}
+        if (res.status === 401) msg = 'Invalid GitHub token (401 Unauthorized).';
+        if (res.status === 403) msg = 'Token missing "gist" scope or rate-limited (403).';
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    async function resolveSyncGistId(cfg) {
+      if (cfg.gistId) return cfg.gistId;
+      // Auto-discover existing sync Gist by filename
+      const gists = await githubGistFetch('https://api.github.com/gists?per_page=50', cfg.token, { method: 'GET' });
+      const found = Array.isArray(gists)
+        ? gists.find(g => g.files && Object.prototype.hasOwnProperty.call(g.files, GIST_FILENAME))
+        : null;
+      if (found && found.id) {
+        cfg.gistId = found.id;
+        saveCloudConfig(cfg);
+        cloudGistIdInput.value = found.id;
+        return found.id;
+      }
+      return '';
+    }
+
+    async function fetchRemoteGistStore(cfg, gistId) {
+      const gist = await githubGistFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, cfg.token, { method: 'GET' });
+      const fileObj = gist.files?.[GIST_FILENAME];
+      if (!fileObj) return {};
+      let rawText = fileObj.content || '';
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawRes = await fetch(fileObj.raw_url);
+        if (rawRes.ok) rawText = await rawRes.text();
+      }
+      if (!rawText.trim()) return {};
+      const parsed = JSON.parse(rawText);
+      return (parsed && parsed.store && typeof parsed.store === 'object') ? parsed.store : {};
+    }
+
+    async function pushStoreToGist(cfg, store) {
+      const payloadStr = JSON.stringify({
+        format: 'nta-cbt-library-backup-v1',
+        updatedAt: new Date().toISOString(),
+        store
+      }, null, 2);
+
+      const body = JSON.stringify({
+        description: GIST_DESCRIPTION,
+        public: false,
+        files: {
+          [GIST_FILENAME]: { content: payloadStr }
+        }
+      });
+
+      if (cfg.gistId) {
+        const updated = await githubGistFetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, cfg.token, {
+          method: 'PATCH',
+          body
+        });
+        return updated.id || cfg.gistId;
+      } else {
+        const created = await githubGistFetch('https://api.github.com/gists', cfg.token, {
+          method: 'POST',
+          body
+        });
+        cfg.gistId = created.id;
+        saveCloudConfig(cfg);
+        cloudGistIdInput.value = created.id;
+        return created.id;
+      }
+    }
+
+    async function syncWithCloud({ mode = 'merge', silent = false } = {}) {
+      if (cloudSyncInFlight) return;
+      const cfg = getCloudConfig();
+      if (!cfg.token) {
+        if (!silent) {
+          openCloudSyncModal();
+          showToast('Add your GitHub token first to enable Cloud Sync.', 'info');
+        }
+        return;
+      }
+      if (!navigator.onLine) {
+        if (!silent) showToast('You are offline. Connect to the internet to sync.', 'error');
+        return;
+      }
+
+      cloudSyncInFlight = true;
+      updateCloudSyncUI();
+      try {
+        const gistId = await resolveSyncGistId(cfg);
+        let finalStore = getSavedStore();
+
+        if (mode === 'pull') {
+          if (!gistId) {
+            throw new Error('No cloud sync Gist found yet. Push from your first device first.');
+          }
+          const remoteStore = await fetchRemoteGistStore(cfg, gistId);
+          finalStore = smartMergeSavedStores(finalStore, remoteStore);
+          writeSavedStore(finalStore);
+          renderSavedTestsList();
+        } else if (mode === 'push') {
+          await pushStoreToGist(cfg, finalStore);
+        } else {
+          // Smart Merge: pull if Gist exists, merge newest per test ID, then push back
+          if (gistId) {
+            const remoteStore = await fetchRemoteGistStore(cfg, gistId);
+            finalStore = smartMergeSavedStores(finalStore, remoteStore);
+            writeSavedStore(finalStore);
+            renderSavedTestsList();
+          }
+          await pushStoreToGist(cfg, finalStore);
+        }
+
+        cfg.lastSyncedAt = Date.now();
+        saveCloudConfig(cfg);
+        cloudSyncInFlight = false;
+        const count = Object.keys(finalStore).length;
+        updateCloudSyncUI(`Synced ${count} saved test${count === 1 ? '' : 's'} just now.`, false);
+        if (!silent) showToast(`Cloud Sync complete (${count} test${count === 1 ? '' : 's'} synced)!`, 'success');
+      } catch (err) {
+        cloudSyncInFlight = false;
+        updateCloudSyncUI(err.message || 'Cloud sync failed.', true);
+        if (!silent) showToast(`Cloud Sync failed: ${err.message}`, 'error');
+      }
+    }
+
+    function scheduleAutoCloudSync() {
+      const cfg = getCloudConfig();
+      if (!cfg.token || !cfg.autoSync || !navigator.onLine) return;
+      if (cloudAutoSyncDebounce) clearTimeout(cloudAutoSyncDebounce);
+      cloudAutoSyncDebounce = setTimeout(() => {
+        syncWithCloud({ mode: 'merge', silent: true });
+      }, 1500);
+    }
+
+    function openCloudSyncModal() {
+      const cfg = getCloudConfig();
+      cloudTokenInput.value = cfg.token;
+      cloudGistIdInput.value = cfg.gistId;
+      cloudAutoSyncCb.checked = cfg.autoSync;
+      updateCloudSyncUI();
+      cloudModalEl.classList.remove('hidden');
+    }
+
+    function readFormIntoCloudConfig() {
+      const prev = getCloudConfig();
+      const next = {
+        token: cloudTokenInput.value.trim(),
+        gistId: cloudGistIdInput.value.trim(),
+        autoSync: cloudAutoSyncCb.checked,
+        lastSyncedAt: prev.lastSyncedAt
+      };
+      saveCloudConfig(next);
+      return next;
+    }
+
+    // Wire Cloud Sync & Backup UI Controls
+    document.getElementById('btn-open-cloud-sync').addEventListener('click', openCloudSyncModal);
+    document.getElementById('btn-close-cloud-modal').addEventListener('click', () => cloudModalEl.classList.add('hidden'));
+    cloudModalEl.addEventListener('click', (e) => { if (e.target === cloudModalEl) cloudModalEl.classList.add('hidden'); });
+
+    document.getElementById('btn-toggle-token-vis').addEventListener('click', (e) => {
+      const isPwd = cloudTokenInput.type === 'password';
+      cloudTokenInput.type = isPwd ? 'text' : 'password';
+      e.target.textContent = isPwd ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('btn-cloud-save-cfg').addEventListener('click', () => {
+      const cfg = readFormIntoCloudConfig();
+      updateCloudSyncUI();
+      showToast(cfg.token ? 'Cloud Sync settings saved!' : 'Token cleared.', 'success');
+    });
+
+    document.getElementById('btn-cloud-disconnect').addEventListener('click', () => {
+      cloudTokenInput.value = '';
+      cloudGistIdInput.value = '';
+      saveCloudConfig({ token: '', gistId: '', autoSync: true, lastSyncedAt: null });
+      updateCloudSyncUI();
+      showToast('Disconnected from GitHub Cloud Sync.', 'info');
+    });
+
+    document.getElementById('btn-cloud-smart-sync').addEventListener('click', () => {
+      readFormIntoCloudConfig();
+      syncWithCloud({ mode: 'merge', silent: false });
+    });
+    document.getElementById('btn-cloud-pull').addEventListener('click', () => {
+      readFormIntoCloudConfig();
+      syncWithCloud({ mode: 'pull', silent: false });
+    });
+    document.getElementById('btn-cloud-push').addEventListener('click', () => {
+      readFormIntoCloudConfig();
+      syncWithCloud({ mode: 'push', silent: false });
+    });
+
+    document.getElementById('btn-lib-sync-now').addEventListener('click', () => {
+      const cfg = getCloudConfig();
+      if (!cfg.token) openCloudSyncModal();
+      else syncWithCloud({ mode: 'merge', silent: false });
+    });
+    document.getElementById('btn-lib-export-backup').addEventListener('click', exportLibraryBackupFile);
+    document.getElementById('btn-modal-export-backup').addEventListener('click', exportLibraryBackupFile);
+    document.getElementById('btn-lib-import-backup').addEventListener('click', () => libImportInput.click());
+    document.getElementById('btn-modal-import-backup').addEventListener('click', () => libImportInput.click());
+    libImportInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) importLibraryBackupFile(e.target.files[0]);
+      libImportInput.value = '';
+    });
 
     /*************************************************************************
      * 12B. PROGRESSIVE WEB APP (PWA) INSTALL & OFFLINE SUPPORT ENGINE
@@ -5216,9 +5737,11 @@ EXACT V2.2 JSON SCHEMA:
      *************************************************************************/
     window.addEventListener('DOMContentLoaded', () => {
       renderSavedTestsList();
+      updateCloudSyncUI();
       initDynamicPwaManifestAndIcons();
       updatePwaInstallUI();
       registerPwaServiceWorker();
+      scheduleAutoCloudSync();
     });
 
     window.addEventListener('load', () => {
