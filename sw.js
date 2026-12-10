@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nta-jee-cbt-v2.4-tombstone';
+const CACHE_NAME = 'nta-jee-cbt-v2.5-cleanui';
 const APP_SHELL = [
   './',
   './index.html',

@@ -345,7 +345,6 @@
       #schema-modal,
       #pdf-builder-modal,
       #diagram-zoom-modal,
-      #pwa-install-modal,
       #cloud-sync-modal,
       #toast-container {
         display: none !important;
@@ -699,34 +698,27 @@
     <header class="bg-[#003366] text-white shadow-md">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-lg tracking-tight">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-base tracking-tight">
             NTA
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-xl font-extrabold leading-tight tracking-tight">NTA JEE (Main) CBT Engine</h1>
-              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">v2.2 Chem &amp; Diagrams</span>
+              <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">NTA JEE (Main) CBT</h1>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-blue-100 text-[10px] font-bold tracking-wider">v2.2</span>
             </div>
-            <p class="text-xs text-blue-200">Universal JSON Mock Test Runner &bull; Organic Chemistry (SMILES + mhchem), Diagrams, Subject Slicer &amp; Pro Analytics</p>
+            <p class="text-[11px] text-blue-200/90">Mock Test Engine &bull; Pro Analytics &amp; Mistake Sheet</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="pwa-offline-pill" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold">
-            &#9679; Offline Ready
-          </span>
-          <button id="btn-open-cloud-sync" type="button" class="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
+          <button id="btn-open-cloud-sync" type="button" class="px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
             <span>&#9729;</span>
             <span id="btn-cloud-sync-label">Cloud Sync</span>
           </button>
-          <button id="btn-install-app" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
-            <span>&#8681;</span>
-            <span id="btn-install-app-label">Install App</span>
+          <button id="btn-open-schema-modal" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
+            Schema &amp; Prompt
           </button>
-          <button id="btn-open-schema-modal" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-semibold transition">
-            { } JSON Schema &amp; AI Prompt
-          </button>
-          <button id="btn-quick-copy-prompt" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
-            Copy PDF-to-JSON Prompt (v2.2)
+          <button id="btn-quick-copy-prompt" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
+            Copy AI Prompt
           </button>
         </div>
       </div>
@@ -759,8 +751,8 @@
                   <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
                 </svg>
               </div>
-              <p class="text-sm sm:text-base font-bold text-slate-800">Drag &amp; drop your Mock Test <code class="text-[#1e3a8a]">.json</code> file here</p>
-              <p class="text-xs text-slate-500 mt-1">Supports v2 Pro metadata (chapter, difficulty, ideal time, key formula) &amp; older v1 JSONs automatically</p>
+              <p class="text-sm sm:text-base font-bold text-slate-800">Drop your Mock Test <code class="text-[#1e3a8a]">.json</code> file here</p>
+              <p class="text-xs text-slate-500 mt-1">Supports LaTeX, Organic Chemistry (SMILES), Diagrams &amp; Pro Analytics</p>
               <div class="mt-4">
                 <span class="inline-block px-5 py-2.5 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs sm:text-sm font-bold shadow-sm transition">
                   Browse JSON File
@@ -826,17 +818,10 @@
               <span id="lib-cloud-status" class="text-[10px] font-semibold text-slate-500 truncate max-w-[165px]">Local only</span>
             </div>
           </div>
-          <div id="saved-tests-list" class="p-4 space-y-3 max-h-[370px] overflow-y-auto"></div>
+          <div id="saved-tests-list" class="p-4 space-y-3 max-h-[480px] overflow-y-auto"></div>
         </div>
 
-        <div class="bg-gradient-to-br from-[#003366] to-[#1e3a8a] text-white rounded-2xl p-5 shadow-sm space-y-2.5">
-          <h3 class="text-sm font-extrabold">&#9889; v2.2 Organic Chem, Diagrams &amp; Pro Analytics</h3>
-          <ul class="text-xs text-blue-100 space-y-1.5 leading-relaxed list-disc pl-4">
-            <li><strong>Organic Chemistry Engine:</strong> Auto-rendered 2D skeletal structures via isomeric SMILES, multi-step Reaction Schemes, KaTeX <code>\ce{...}</code>, and 2&times;2 structural MCQ cards.</li>
-            <li><strong>High-Accuracy Diagrams + Zoom:</strong> Crisp vector SVGs, cropped images, solution diagrams, and click-to-zoom lightbox (auto-pauses Q-timer).</li>
-            <li><strong>Time &amp; Weakness Analytics:</strong> 5-Bucket Time-Accuracy Quadrants, Chapter Weakness Map, and Interactive Mistake Sheet with Compact A4 PDF export.</li>
-          </ul>
-        </div>
+
       </section>
     </main>
   </div>
@@ -991,8 +976,8 @@
 
             <label class="flex items-start gap-3 cursor-pointer select-none bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
               <input id="declaration-checkbox" type="checkbox" class="mt-1 w-4 h-4 accent-[#003366] rounded cursor-pointer shrink-0" />
-              <span class="text-xs sm:text-sm text-slate-800">
-                I have read and understood the instructions. All computer hardware allotted to me is in proper working condition. I declare that I am not carrying any prohibited items and agree to abide by the examination rules.
+              <span class="text-xs sm:text-sm text-slate-800 font-medium">
+                I have read the instructions and am ready to begin the test.
               </span>
             </label>
 
@@ -1040,16 +1025,6 @@
 
           <button id="btn-open-qpaper" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
             Question Paper
-          </button>
-
-          <button id="btn-open-instructions" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
-            Instructions
-          </button>
-
-          <button id="btn-fullscreen" title="Toggle Fullscreen" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"></path>
-            </svg>
           </button>
 
           <button id="btn-mobile-palette" class="lg:hidden inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
@@ -1182,7 +1157,6 @@
         <div class="p-3 bg-white border-t border-slate-200 space-y-2">
           <div class="flex lg:hidden gap-2">
             <button id="btn-mobile-qpaper" class="flex-1 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">Question Paper</button>
-            <button id="btn-mobile-inst" class="flex-1 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">Instructions</button>
           </div>
           <button id="btn-submit-exam" class="w-full py-3 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white font-extrabold text-sm tracking-wide shadow-sm transition">
             SUBMIT TEST
@@ -1207,20 +1181,20 @@
           <p class="text-xs text-blue-200 mt-0.5">Candidate: <span id="res-candidate-name" class="font-bold text-white"></span> &bull; <span id="res-submitted-date"></span></p>
         </div>
         <div class="no-print flex flex-wrap items-center gap-2">
-          <button id="btn-print-mistakes" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
-            &#128424; Print / Save PDF
+          <button id="btn-print-mistakes" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
+            PDF Report
           </button>
-          <button id="btn-export-md" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">
-            &#8681; Download Mistake Sheet (.md)
+          <button id="btn-export-md" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition">
+            Mistake .md
           </button>
-          <button id="btn-download-result" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">
-            &#8681; Export Full Result (.json)
+          <button id="btn-download-result" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition">
+            Export .json
           </button>
-          <button id="btn-retake-test" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">
-            &#8635; Re-Attempt / Change Subjects
+          <button id="btn-retake-test" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition">
+            Re-Attempt
           </button>
-          <button id="btn-load-another" class="px-3 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
-            Load Another Test
+          <button id="btn-load-another" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+            Home
           </button>
         </div>
       </div>
@@ -1463,9 +1437,6 @@
                 <p class="text-xs text-slate-500">Tag your error cause &amp; write takeaways — saved automatically and included in Markdown &amp; Compact PDF exports.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-toolbar-print-pdf" type="button" class="px-3 py-1.5 rounded-lg bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs font-bold shadow-xs transition">
-                  &#128424; Print / Save PDF
-                </button>
                 <select id="rev-subject-filter" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none"></select>
                 <select id="rev-tag-filter" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none">
                   <option value="ALL">All Error Tags</option>
@@ -1763,71 +1734,6 @@
             <li>Click <strong>Sync Now (Merge)</strong> — it automatically creates/finds your private <code>nta_cbt_library_sync.json</code> Gist!</li>
           </ol>
         </details>
-      </div>
-    </div>
-  </div>
-
-  <!-- PWA Install App Modal -->
-  <div id="pwa-install-modal" class="no-print hidden fixed inset-0 z-[56] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
-      <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xs">NTA</div>
-          <div>
-            <h3 class="font-extrabold text-sm sm:text-base leading-tight">Install NTA JEE CBT Engine as an App</h3>
-            <p class="text-[11px] text-blue-200">Launch fullscreen from your Desktop or Home Screen with offline support.</p>
-          </div>
-        </div>
-        <button id="btn-close-pwa-modal" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm text-slate-700">
-        <!-- Live Status Box -->
-        <div id="pwa-status-banner" class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/70 flex items-start justify-between gap-3">
-          <div class="space-y-1">
-            <div id="pwa-status-title" class="font-extrabold text-[#003366]">Checking browser install readiness...</div>
-            <p id="pwa-status-desc" class="text-xs text-slate-600 leading-relaxed"></p>
-          </div>
-          <span id="pwa-status-badge" class="shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold uppercase">Checking</span>
-        </div>
-
-        <!-- Direct Native Install CTA (Shown when beforeinstallprompt is captured) -->
-        <div id="pwa-native-cta-wrap" class="hidden">
-          <button id="btn-pwa-trigger-native" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition">
-            &#8681; Install NTA CBT Pro Now
-          </button>
-        </div>
-
-        <!-- Platform-Specific Browser Instructions -->
-        <div class="space-y-2.5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Install from Your Browser</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
-              <div class="font-extrabold text-slate-900">Chrome / Edge (Desktop &amp; Android)</div>
-              <p class="text-slate-600 leading-relaxed">Click the <strong>Install icon</strong> in the address bar (or Menu &rarr; <strong>Install app</strong> / <strong>Add to Home screen</strong>) when hosted on HTTPS or <code>localhost</code>.</p>
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-1">
-              <div class="font-extrabold text-slate-900">Safari (iPhone / iPad / Mac)</div>
-              <p class="text-slate-600 leading-relaxed">Tap the <strong>Share</strong> button (&uarr;) and select <strong>Add to Home Screen</strong> (or on macOS Safari: <strong>File &rarr; Add to Dock</strong>).</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hosting Requirement Info -->
-        <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/70 space-y-1.5 text-xs">
-          <div class="font-extrabold text-amber-900">Why HTTPS / localhost is required for 1-click Install:</div>
-          <p class="text-amber-900/90 leading-relaxed">
-            Browsers only enable the native <strong>Install App</strong> prompt and offline Service Worker when the PWA files (<code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, and icons) are served over <strong>HTTPS</strong> (e.g., drag-and-drop the included PWA zip folder to <strong>Netlify Drop</strong> or <strong>GitHub Pages</strong>) or <code>http://localhost</code>.
-          </p>
-        </div>
-
-        <!-- Diagnostics Footer inside Modal -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-xs">
-          <span id="pwa-sw-diag" class="text-slate-500 font-mono text-[11px]">Service Worker: Checking...</span>
-          <button id="btn-pwa-refresh-status" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold transition">
-            Refresh Status
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -3884,26 +3790,7 @@ EXACT V2.2 JSON SCHEMA:
     document.getElementById('btn-close-palette').addEventListener('click', closeMobilePalette);
     paletteBackdrop.addEventListener('click', closeMobilePalette);
 
-    document.getElementById('btn-fullscreen').addEventListener('click', () => {
-      try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {}
-    });
 
-    // Exam Instructions & Question Paper Modals
-    function openExamInstructionsModal() {
-      const mA = getEffectiveMarking('A');
-      const mB = getEffectiveMarking('B');
-      showModal({
-        title: `Instructions — ${activeTest.meta.title}`,
-        html: `<ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm">
-          <li><strong>Duration:</strong> ${session.practiceMode ? 'Practice Mode' : activeTest.meta.durationMinutes + ' Mins'} &bull; <strong>Max Marks:</strong> ${activeTest.meta.totalMarks}.</li>
-          <li><strong>Section A:</strong> +${mA.correct} / ${mA.incorrect} &bull; <strong>Section B:</strong> +${mB.correct} / ${mB.incorrect} (Max ${activeTest.meta.sectionBAttemptLimit} per subject when optional).</li>
-          <li>Per-question timing is automatically paused while this modal is open.</li>
-        </ul>`,
-        buttons: [{ label: 'Resume Exam', className: 'bg-[#003366] text-white', onClick: closeModal }]
-      });
-    }
-    document.getElementById('btn-open-instructions').addEventListener('click', openExamInstructionsModal);
-    document.getElementById('btn-mobile-inst').addEventListener('click', () => { closeMobilePalette(); openExamInstructionsModal(); });
 
     const qpModal = document.getElementById('qpaper-modal');
     const qpContent = document.getElementById('qpaper-content');
@@ -5015,7 +4902,6 @@ EXACT V2.2 JSON SCHEMA:
 
     // Wire PDF Builder Modal Controls
     document.getElementById('btn-print-mistakes').addEventListener('click', openPdfBuilderModal);
-    document.getElementById('btn-toolbar-print-pdf').addEventListener('click', openPdfBuilderModal);
     document.getElementById('btn-close-pdf-builder').addEventListener('click', () => pdfModal.classList.add('hidden'));
     document.getElementById('btn-cancel-pdf-builder').addEventListener('click', () => pdfModal.classList.add('hidden'));
     pdfModal.addEventListener('click', (e) => { if (e.target === pdfModal) pdfModal.classList.add('hidden'); });
@@ -5549,246 +5435,16 @@ EXACT V2.2 JSON SCHEMA:
     });
 
     /*************************************************************************
-     * 12B. PROGRESSIVE WEB APP (PWA) INSTALL & OFFLINE SUPPORT ENGINE
+     * 12B. SILENT BACKGROUND PWA MANIFEST & SERVICE WORKER SUPPORT
      *************************************************************************/
-    let deferredInstallPrompt = null;
-    let pwaSwState = 'Not registered';
-    const pwaInstallModal = document.getElementById('pwa-install-modal');
-    const btnInstallApp = document.getElementById('btn-install-app');
-    const btnInstallAppLabel = document.getElementById('btn-install-app-label');
-    const pwaOfflinePill = document.getElementById('pwa-offline-pill');
-
-    function isRunningStandalone() {
-      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-        window.navigator.standalone === true;
-    }
-
-    function generatePngIconDataUrl(size) {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return '';
-
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#003366');
-        grad.addColorStop(1, '#1e3a8a');
-
-        const r = Math.round(size * 0.18);
-        ctx.beginPath();
-        ctx.moveTo(r, 0);
-        ctx.lineTo(size - r, 0);
-        ctx.quadraticCurveTo(size, 0, size, r);
-        ctx.lineTo(size, size - r);
-        ctx.quadraticCurveTo(size, size, size - r, size);
-        ctx.lineTo(r, size);
-        ctx.quadraticCurveTo(0, size, 0, size - r);
-        ctx.lineTo(0, r);
-        ctx.quadraticCurveTo(0, 0, r, 0);
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-        ctx.lineWidth = Math.max(2, Math.round(size * 0.02));
-        const pad = Math.round(size * 0.07);
-        ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `800 ${Math.round(size * 0.31)}px Inter, Arial, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('NTA', size / 2, size * 0.43);
-
-        const pillW = Math.round(size * 0.56);
-        const pillH = Math.round(size * 0.13);
-        const pillX = (size - pillW) / 2;
-        const pillY = Math.round(size * 0.61);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(pillX, pillY, pillW, pillH);
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = `800 ${Math.round(size * 0.078)}px Inter, Arial, sans-serif`;
-        ctx.fillText('CBT PRO', size / 2, pillY + pillH / 2 + 1);
-
-        return canvas.toDataURL('image/png');
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function initDynamicPwaManifestAndIcons() {
-      const hasStaticManifest = Boolean(document.querySelector('link[rel="manifest"]'));
-      const png192 = generatePngIconDataUrl(192);
-      const appleLink = document.getElementById('pwa-apple-icon');
-      if (png192 && appleLink && appleLink.getAttribute('href')?.startsWith('data:image/svg')) {
-        appleLink.href = png192;
-      }
-
-      if (!hasStaticManifest && png192) {
-        try {
-          const png512 = generatePngIconDataUrl(512) || png192;
-          const manifestObj = {
-            name: 'NTA JEE (Main) CBT Engine v2.2 Pro',
-            short_name: 'NTA CBT Pro',
-            description: 'Offline-ready JEE (Main) CBT Mock Test Runner with Organic Chemistry (SMILES + mhchem), Diagrams & Pro Analytics.',
-            start_url: window.location.href,
-            display: 'standalone',
-            background_color: '#f8fafc',
-            theme_color: '#003366',
-            icons: [
-              { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-          link.href = URL.createObjectURL(blob);
-          document.head.appendChild(link);
-        } catch (e) {}
-      }
-    }
-
-    function updateNetworkPill() {
-      if (!navigator.onLine) {
-        pwaOfflinePill.textContent = '● Offline Mode';
-        pwaOfflinePill.className = 'px-2.5 py-1.5 rounded-xl bg-amber-400/25 border border-amber-300/50 text-amber-100 text-[11px] font-bold';
-        pwaOfflinePill.classList.remove('hidden');
-      } else if (pwaSwState.startsWith('Active')) {
-        pwaOfflinePill.textContent = '● Offline Ready';
-        pwaOfflinePill.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold';
-        pwaOfflinePill.classList.remove('hidden');
-      } else {
-        pwaOfflinePill.classList.add('hidden');
-      }
-    }
-
-    function updatePwaInstallUI() {
-      const standalone = isRunningStandalone();
-      const statusTitle = document.getElementById('pwa-status-title');
-      const statusDesc = document.getElementById('pwa-status-desc');
-      const statusBadge = document.getElementById('pwa-status-badge');
-      const nativeWrap = document.getElementById('pwa-native-cta-wrap');
-      const swDiag = document.getElementById('pwa-sw-diag');
-
-      swDiag.textContent = `Service Worker: ${pwaSwState}`;
-      updateNetworkPill();
-
-      if (standalone) {
-        btnInstallAppLabel.textContent = 'App Installed';
-        btnInstallApp.className = 'px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-xs font-bold transition inline-flex items-center gap-1.5';
-        statusTitle.textContent = 'Running as Installed App';
-        statusDesc.textContent = 'You are already using NTA JEE CBT Engine in standalone app mode.';
-        statusBadge.textContent = 'Installed';
-        statusBadge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase';
-        nativeWrap.classList.add('hidden');
-      } else if (deferredInstallPrompt) {
-        btnInstallAppLabel.textContent = 'Install App';
-        btnInstallApp.className = 'px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5';
-        statusTitle.textContent = 'Ready for 1-Click Browser Install';
-        statusDesc.textContent = 'Click the button below to install NTA CBT Pro directly onto your device.';
-        statusBadge.textContent = 'Ready';
-        statusBadge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase';
-        nativeWrap.classList.remove('hidden');
-      } else {
-        btnInstallAppLabel.textContent = 'Install App';
-        btnInstallApp.className = 'px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5';
-        const isSecureOrigin = window.location.protocol === 'https:' ||
-          window.location.hostname === 'localhost' ||
-          window.location.hostname === '127.0.0.1';
-        statusTitle.textContent = isSecureOrigin ? 'Manual Browser Install Available' : 'Host on HTTPS or localhost for 1-Click Install';
-        statusDesc.textContent = isSecureOrigin
-          ? 'Use your browser’s Install icon or Share → Add to Home Screen to install.'
-          : 'This preview/local file cannot register a Service Worker directly. Deploy the included PWA zip bundle to Netlify Drop, GitHub Pages, or localhost to unlock 1-click install & offline mode.';
-        statusBadge.textContent = isSecureOrigin ? 'Manual' : 'Needs HTTPS';
-        statusBadge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase';
-        nativeWrap.classList.add('hidden');
-      }
-    }
-
-    async function triggerNativeInstall() {
-      if (!deferredInstallPrompt) return false;
-      try {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          showToast('Installing NTA CBT Pro...', 'success');
-          deferredInstallPrompt = null;
-          pwaInstallModal.classList.add('hidden');
-        }
-        updatePwaInstallUI();
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function registerPwaServiceWorker() {
+    function initSilentPwaSupport() {
       const isHttpsOrLocal = window.location.protocol === 'https:' ||
         window.location.hostname === 'localhost' ||
         window.location.hostname === '127.0.0.1';
-
-      if (!('serviceWorker' in navigator)) {
-        pwaSwState = 'Unsupported in this browser';
-        updatePwaInstallUI();
-        return;
+      if (isHttpsOrLocal && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       }
-      if (!isHttpsOrLocal) {
-        pwaSwState = 'Requires HTTPS or localhost';
-        updatePwaInstallUI();
-        return;
-      }
-      try {
-        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-        pwaSwState = reg.active ? 'Active (Offline Cached)' : 'Registered (Caching...)';
-        reg.addEventListener('updatefound', () => {
-          pwaSwState = 'Active (Updated)';
-          updatePwaInstallUI();
-        });
-      } catch (e) {
-        pwaSwState = 'sw.js not found on this host';
-      }
-      updatePwaInstallUI();
     }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      updatePwaInstallUI();
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      showToast('NTA CBT Pro installed successfully!', 'success');
-      pwaInstallModal.classList.add('hidden');
-      updatePwaInstallUI();
-    });
-
-    window.addEventListener('online', updateNetworkPill);
-    window.addEventListener('offline', updateNetworkPill);
-
-    btnInstallApp.addEventListener('click', async () => {
-      if (isRunningStandalone()) {
-        showToast('Already running as an installed app!', 'info');
-        return;
-      }
-      if (deferredInstallPrompt) {
-        await triggerNativeInstall();
-        return;
-      }
-      updatePwaInstallUI();
-      pwaInstallModal.classList.remove('hidden');
-    });
-
-    document.getElementById('btn-pwa-trigger-native').addEventListener('click', triggerNativeInstall);
-    document.getElementById('btn-close-pwa-modal').addEventListener('click', () => pwaInstallModal.classList.add('hidden'));
-    pwaInstallModal.addEventListener('click', (e) => { if (e.target === pwaInstallModal) pwaInstallModal.classList.add('hidden'); });
-    document.getElementById('btn-pwa-refresh-status').addEventListener('click', () => {
-      registerPwaServiceWorker();
-      showToast('PWA status refreshed.', 'info');
-    });
 
     /*************************************************************************
      * 13. INITIALIZATION
@@ -5796,9 +5452,7 @@ EXACT V2.2 JSON SCHEMA:
     window.addEventListener('DOMContentLoaded', () => {
       renderSavedTestsList();
       updateCloudSyncUI();
-      initDynamicPwaManifestAndIcons();
-      updatePwaInstallUI();
-      registerPwaServiceWorker();
+      initSilentPwaSupport();
       scheduleAutoCloudSync();
     });
 
