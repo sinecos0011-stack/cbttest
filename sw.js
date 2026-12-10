@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nta-jee-cbt-v2.3-cloudsync';
+const CACHE_NAME = 'nta-jee-cbt-v2.4-tombstone';
 const APP_SHELL = [
   './',
   './index.html',

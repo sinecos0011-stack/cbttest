@@ -2947,6 +2947,20 @@ EXACT V2.2 JSON SCHEMA:
       } catch (e) { return {}; }
     }
 
+    const DELETED_TESTS_KEY = 'nta_cbt_deleted_tombstones_v1';
+
+    function getDeletedTombstones() {
+      try {
+        const raw = localStorage.getItem(DELETED_TESTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) { return {}; }
+    }
+
+    function writeDeletedTombstones(map) {
+      try { localStorage.setItem(DELETED_TESTS_KEY, JSON.stringify(map || {})); } catch (e) {}
+    }
+
     function writeSavedStore(store) {
       try { localStorage.setItem(SAVED_TESTS_KEY, JSON.stringify(store)); } catch (e) {}
     }
@@ -2957,14 +2971,23 @@ EXACT V2.2 JSON SCHEMA:
       const store = getSavedStore();
       store[activeTest.meta.id] = { fullTest: loadedFullTest || activeTest, test: activeTest, session };
       writeSavedStore(store);
+      const deleted = getDeletedTombstones();
+      if (deleted[activeTest.meta.id]) {
+        delete deleted[activeTest.meta.id];
+        writeDeletedTombstones(deleted);
+      }
     }
 
     function deleteSavedTest(testId) {
       const store = getSavedStore();
       delete store[testId];
       writeSavedStore(store);
+      const deleted = getDeletedTombstones();
+      deleted[testId] = Date.now();
+      writeDeletedTombstones(deleted);
       renderSavedTestsList();
       showToast('Test removed from library.', 'info');
+      if (typeof scheduleAutoCloudSync === 'function') scheduleAutoCloudSync();
     }
 
     function renderSavedTestsList() {
@@ -5202,23 +5225,45 @@ EXACT V2.2 JSON SCHEMA:
       }
     }
 
-    function smartMergeSavedStores(localStore, remoteStore) {
-      const merged = {};
+    function smartMergeSavedStores(localStore, remoteStore, localDeleted = {}, remoteDeleted = {}) {
+      const mergedDeleted = {};
+      const delKeys = new Set([...Object.keys(localDeleted || {}), ...Object.keys(remoteDeleted || {})]);
+      delKeys.forEach((id) => {
+        const ts = Math.max(Number(localDeleted?.[id] || 0), Number(remoteDeleted?.[id] || 0));
+        if (ts > 0) mergedDeleted[id] = ts;
+      });
+
+      const mergedStore = {};
       const keys = new Set([...Object.keys(localStore || {}), ...Object.keys(remoteStore || {})]);
       keys.forEach((id) => {
         const loc = localStore?.[id];
         const rem = remoteStore?.[id];
+        let winner = null;
         if (loc && !rem) {
-          merged[id] = loc;
+          winner = loc;
         } else if (!loc && rem) {
-          merged[id] = rem;
+          winner = rem;
         } else if (loc && rem) {
           const locTs = Number(loc.session?.updatedAt || 0);
           const remTs = Number(rem.session?.updatedAt || 0);
-          merged[id] = remTs > locTs ? rem : loc;
+          winner = remTs > locTs ? rem : loc;
+        }
+        if (!winner) return;
+
+        const winnerTs = Number(winner.session?.updatedAt || 0);
+        const delTs = Number(mergedDeleted[id] || 0);
+        if (delTs > 0 && delTs >= winnerTs) {
+          // Deleted more recently than last update -> keep deleted
+          return;
+        }
+        mergedStore[id] = winner;
+        if (delTs > 0 && winnerTs > delTs) {
+          // Re-created or updated after deletion -> clear stale tombstone
+          delete mergedDeleted[id];
         }
       });
-      return merged;
+
+      return { store: mergedStore, deletedTests: mergedDeleted };
     }
 
     function exportLibraryBackupFile() {
@@ -5255,8 +5300,10 @@ EXACT V2.2 JSON SCHEMA:
           const importedCount = Object.keys(validEntries).length;
           if (importedCount === 0) throw new Error('No valid saved tests found in this backup file.');
 
-          const merged = smartMergeSavedStores(getSavedStore(), validEntries);
-          writeSavedStore(merged);
+          const incomingDeleted = (parsed && parsed.deletedTests && typeof parsed.deletedTests === 'object') ? parsed.deletedTests : {};
+          const mergedRes = smartMergeSavedStores(getSavedStore(), validEntries, getDeletedTombstones(), incomingDeleted);
+          writeSavedStore(mergedRes.store);
+          writeDeletedTombstones(mergedRes.deletedTests);
           renderSavedTestsList();
           showToast(`Imported & merged ${importedCount} test${importedCount === 1 ? '' : 's'}!`, 'success');
           scheduleAutoCloudSync();
@@ -5306,25 +5353,29 @@ EXACT V2.2 JSON SCHEMA:
       return '';
     }
 
-    async function fetchRemoteGistStore(cfg, gistId) {
+    async function fetchRemoteGistPayload(cfg, gistId) {
       const gist = await githubGistFetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, cfg.token, { method: 'GET' });
       const fileObj = gist.files?.[GIST_FILENAME];
-      if (!fileObj) return {};
+      if (!fileObj) return { store: {}, deletedTests: {} };
       let rawText = fileObj.content || '';
       if (fileObj.truncated && fileObj.raw_url) {
         const rawRes = await fetch(fileObj.raw_url);
         if (rawRes.ok) rawText = await rawRes.text();
       }
-      if (!rawText.trim()) return {};
+      if (!rawText.trim()) return { store: {}, deletedTests: {} };
       const parsed = JSON.parse(rawText);
-      return (parsed && parsed.store && typeof parsed.store === 'object') ? parsed.store : {};
+      return {
+        store: (parsed && parsed.store && typeof parsed.store === 'object') ? parsed.store : {},
+        deletedTests: (parsed && parsed.deletedTests && typeof parsed.deletedTests === 'object') ? parsed.deletedTests : {}
+      };
     }
 
-    async function pushStoreToGist(cfg, store) {
+    async function pushStoreToGist(cfg, store, deletedTests = {}) {
       const payloadStr = JSON.stringify({
         format: 'nta-cbt-library-backup-v1',
         updatedAt: new Date().toISOString(),
-        store
+        store,
+        deletedTests
       }, null, 2);
 
       const body = JSON.stringify({
@@ -5373,26 +5424,33 @@ EXACT V2.2 JSON SCHEMA:
       try {
         const gistId = await resolveSyncGistId(cfg);
         let finalStore = getSavedStore();
+        let finalDeleted = getDeletedTombstones();
 
         if (mode === 'pull') {
           if (!gistId) {
             throw new Error('No cloud sync Gist found yet. Push from your first device first.');
           }
-          const remoteStore = await fetchRemoteGistStore(cfg, gistId);
-          finalStore = smartMergeSavedStores(finalStore, remoteStore);
+          const remote = await fetchRemoteGistPayload(cfg, gistId);
+          const merged = smartMergeSavedStores(finalStore, remote.store, finalDeleted, remote.deletedTests);
+          finalStore = merged.store;
+          finalDeleted = merged.deletedTests;
           writeSavedStore(finalStore);
+          writeDeletedTombstones(finalDeleted);
           renderSavedTestsList();
         } else if (mode === 'push') {
-          await pushStoreToGist(cfg, finalStore);
+          await pushStoreToGist(cfg, finalStore, finalDeleted);
         } else {
-          // Smart Merge: pull if Gist exists, merge newest per test ID, then push back
+          // Smart Merge: pull if Gist exists, merge newest updates + deletion tombstones, then push back
           if (gistId) {
-            const remoteStore = await fetchRemoteGistStore(cfg, gistId);
-            finalStore = smartMergeSavedStores(finalStore, remoteStore);
+            const remote = await fetchRemoteGistPayload(cfg, gistId);
+            const merged = smartMergeSavedStores(finalStore, remote.store, finalDeleted, remote.deletedTests);
+            finalStore = merged.store;
+            finalDeleted = merged.deletedTests;
             writeSavedStore(finalStore);
+            writeDeletedTombstones(finalDeleted);
             renderSavedTestsList();
           }
-          await pushStoreToGist(cfg, finalStore);
+          await pushStoreToGist(cfg, finalStore, finalDeleted);
         }
 
         cfg.lastSyncedAt = Date.now();
