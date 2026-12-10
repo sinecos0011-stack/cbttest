@@ -1,3 +1,0 @@
--keepclassmembers class com.ntacbt.jeepro.MainActivity$AndroidBridge {
-    @android.webkit.JavascriptInterface <methods>;
-}
