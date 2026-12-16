@@ -1634,23 +1634,35 @@
     </div>
   </div>
 
-  <!-- Merge Multiple Tests Modal -->
+  <!-- Merge Multiple Tests Modal (Library Revision & Multi-JSON) -->
   <div id="merge-tests-modal" class="no-print hidden fixed inset-0 z-[57] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
     <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
       <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between gap-2">
         <div>
-          <h3 class="font-extrabold text-sm sm:text-base leading-tight">&#8853; Merge Multiple Tests Into One</h3>
-          <p class="text-[11px] text-blue-200">Combine saved tests and/or multiple .json files into a single mock test with clean Q.1–Q.N numbering.</p>
+          <h3 class="font-extrabold text-sm sm:text-base leading-tight">&#8853; Merge Tests for Easy Revision</h3>
+          <p class="text-[11px] text-blue-200">Combine multiple tests from your Library (or .json files) into 1 unified revision test or Mistake Sheet.</p>
         </div>
         <button id="btn-close-merge-modal" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm text-slate-700">
-        <!-- Source 1: Upload Multiple .json Files -->
+        <!-- Source 1: Saved Tests Library Checklist (Primary) -->
         <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Select Tests from Saved Library</span>
+            <div class="flex items-center gap-2">
+              <button id="btn-merge-select-completed" type="button" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">Completed Only</button>
+              <button id="btn-merge-select-all-saved" type="button" class="text-xs font-bold text-[#003366] hover:underline">Toggle All</button>
+            </div>
+          </div>
+          <div id="merge-saved-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Source 2: Optional External .json Files -->
+        <div class="space-y-2 pt-2 border-t border-slate-200">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Upload .json Files to Merge</span>
-            <button id="btn-merge-add-files" type="button" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-xs font-bold transition">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Optional: Add Extra .json Files</span>
+            <button id="btn-merge-add-files" type="button" class="px-3 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-xs font-bold transition">
               + Add .json Files
             </button>
             <input id="merge-files-input" type="file" multiple accept=".json,application/json,text/plain" class="hidden" />
@@ -1658,20 +1670,22 @@
           <div id="merge-uploaded-list" class="space-y-1.5"></div>
         </div>
 
-        <!-- Source 2: Saved Tests Library Checklist -->
-        <div class="space-y-2 pt-2 border-t border-slate-200">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Select from Saved Tests Library</span>
-            <button id="btn-merge-select-all-saved" type="button" class="text-xs font-bold text-[#003366] hover:underline">Toggle All</button>
-          </div>
-          <div id="merge-saved-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- Merge Configuration -->
+        <!-- Revision Filter & Merge Configuration -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
           <div class="sm:col-span-2">
+            <label for="merge-revision-filter" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Questions to Include (Revision Filter)</label>
+            <select id="merge-revision-filter" class="w-full px-3 py-2 rounded-xl border-2 border-blue-200 focus:border-[#003366] outline-none text-xs sm:text-sm font-bold bg-blue-50/40 text-[#003366]">
+              <option value="ALL">All Questions (Combine Full Tests)</option>
+              <option value="MISTAKES_UNATTEMPTED">Mistakes &amp; Unattempted Only (Wrong + Skipped + Tagged)</option>
+              <option value="INCORRECT">Incorrect Answers Only</option>
+              <option value="TAGGED">Tagged / Noted Mistakes Only</option>
+              <option value="OVERTIME">Slow / Time-Trap Questions Only (&gt; Ideal Time)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
             <label for="merge-title-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Merged Test Title</label>
-            <input id="merge-title-input" type="text" placeholder="Merged JEE Mock Test" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-semibold bg-white" />
+            <input id="merge-title-input" type="text" placeholder="Merged Revision Test" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-semibold bg-white" />
           </div>
 
           <div>
@@ -1701,6 +1715,13 @@
               <span>Shuffle questions inside sections</span>
             </label>
           </div>
+
+          <div class="sm:col-span-2">
+            <label class="w-full flex items-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200 text-xs font-semibold text-amber-950">
+              <input id="merge-delete-originals-cb" type="checkbox" class="w-4 h-4 accent-[#003366] rounded cursor-pointer" />
+              <span>Remove original selected tests from Saved Library after saving merged copy (keeps library clean)</span>
+            </label>
+          </div>
         </div>
 
         <!-- Live Merge Summary -->
@@ -1713,13 +1734,18 @@
         </div>
       </div>
 
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
-        <button id="btn-merge-download-json" type="button" disabled class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-400 text-xs sm:text-sm font-bold cursor-not-allowed transition">
-          &#8681; Download Merged .json
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-merge-download-json" type="button" disabled class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-400 text-xs font-bold cursor-not-allowed transition">
+          &#8681; Download .json
         </button>
-        <button id="btn-merge-start" type="button" disabled class="px-5 py-2 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition">
-          Start Merged Test &rarr;
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-merge-save-library" type="button" disabled class="px-4 py-2 rounded-xl bg-slate-200 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition">
+            Save to Library &amp; Revise
+          </button>
+          <button id="btn-merge-start" type="button" disabled class="px-4 py-2 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition">
+            Re-Attempt Now &rarr;
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -5139,30 +5165,74 @@ EXACT V2.2 JSON SCHEMA:
     document.getElementById('btn-load-another').addEventListener('click', () => { stopTimer(); renderSavedTestsList(); switchView('view-launcher'); });
 
     /*************************************************************************
-     * 11B. MERGE MULTIPLE TESTS ENGINE
+     * 11B. MERGE MULTIPLE TESTS ENGINE (LIBRARY REVISION + MULTI-JSON)
      *************************************************************************/
     const mergeModalEl = document.getElementById('merge-tests-modal');
     const mergeFilesInput = document.getElementById('merge-files-input');
+    const mergeRevisionFilterEl = document.getElementById('merge-revision-filter');
     const mergeTitleInput = document.getElementById('merge-title-input');
     const mergeDurationInput = document.getElementById('merge-duration-input');
     const mergeSecBLimitEl = document.getElementById('merge-secb-limit');
     const mergeOrderModeEl = document.getElementById('merge-order-mode');
     const mergeShuffleCb = document.getElementById('merge-shuffle-cb');
+    const mergeDeleteOriginalsCb = document.getElementById('merge-delete-originals-cb');
 
     let mergeUploadedTests = [];
     let mergeSelectedSavedIds = new Set();
     let mergeTitleManuallyEdited = false;
     let mergeDurationManuallyEdited = false;
 
-    function getSelectedMergeSources() {
+    function isEntryQuestionCorrect(testObj, q, userResp) {
+      if (userResp === null || userResp === undefined || userResp === '') return false;
+      if (q.type === 'mcq') return Number(userResp) === q.answer;
+      const val = Number(userResp);
+      if (isNaN(val)) return false;
+      if (q.range) return val >= q.range[0] && val <= q.range[1];
+      return Math.abs(val - q.answer) <= (testObj?.meta?.tolerance ?? 0.02);
+    }
+
+    function getEntryQuestionOutcome(entry, q) {
+      const sess = entry?.session;
+      if (!sess) {
+        return { status: 'not_visited', response: null, result: 'UNATTEMPTED', timeSec: 0, visits: 0, tags: [], note: '' };
+      }
+      const st = sess.qState?.[q.id] || { status: 'not_visited', response: null };
+      const isAttempted = (st.status === 'answered' || st.status === 'answered_marked') && st.response !== null;
+      let result = 'UNATTEMPTED';
+      if (isAttempted) {
+        result = isEntryQuestionCorrect(entry.test, q, st.response) ? 'CORRECT' : 'INCORRECT';
+      }
+      return {
+        status: st.status,
+        response: st.response,
+        result,
+        timeSec: Number(sess.timeSpentSec?.[q.id] || 0),
+        visits: Number(sess.visitCount?.[q.id] || 0),
+        tags: Array.isArray(sess.mistakeTags?.[q.id]) ? [...sess.mistakeTags[q.id]] : [],
+        note: typeof sess.mistakeNotes?.[q.id] === 'string' ? sess.mistakeNotes[q.id] : ''
+      };
+    }
+
+    function passesRevisionFilter(filterMode, q, outcome) {
+      if (filterMode === 'ALL') return true;
+      if (filterMode === 'INCORRECT') return outcome.result === 'INCORRECT';
+      if (filterMode === 'TAGGED') return outcome.tags.length > 0 || outcome.note.trim().length > 0;
+      if (filterMode === 'OVERTIME') return outcome.timeSec > (q.idealTimeSec || 90);
+      // MISTAKES_UNATTEMPTED
+      return outcome.result !== 'CORRECT' || outcome.tags.length > 0 || outcome.note.trim().length > 0;
+    }
+
+    function getSelectedMergeEntries() {
       const store = getSavedStore();
-      const sources = [];
-      mergeUploadedTests.forEach((item) => sources.push(item.test));
+      const entries = [];
       mergeSelectedSavedIds.forEach((id) => {
         const entry = store[id];
-        if (entry) sources.push(entry.fullTest || entry.test);
+        if (entry) entries.push({ sourceType: 'saved', savedId: id, test: entry.test, fullTest: entry.fullTest || entry.test, session: entry.session });
       });
-      return sources;
+      mergeUploadedTests.forEach((item) => {
+        entries.push({ sourceType: 'upload', savedId: null, test: item.test, fullTest: item.test, session: null });
+      });
+      return entries;
     }
 
     function shuffleInPlace(arr) {
@@ -5173,25 +5243,34 @@ EXACT V2.2 JSON SCHEMA:
       return arr;
     }
 
-    function buildMergedRawTestObject() {
-      const sources = getSelectedMergeSources();
-      if (sources.length < 2) return null;
+    function buildMergedBundle() {
+      const entries = getSelectedMergeEntries();
+      const filterMode = mergeRevisionFilterEl.value;
+      const minRequired = (filterMode === 'ALL') ? 2 : 1;
+      if (entries.length < minRequired) return null;
 
       const orderMode = mergeOrderModeEl.value;
       const doShuffle = mergeShuffleCb.checked;
-      const secBChoice = mergeSecBLimitEl.value;
-      const secBLimit = secBChoice === '5' ? 5 : 9999;
+      const secBLimit = mergeSecBLimitEl.value === '5' ? 5 : 9999;
 
-      const allQs = [];
-      sources.forEach((src) => {
-        (src.questions || []).forEach((q) => allQs.push({ ...q }));
+      const items = [];
+      entries.forEach((entry) => {
+        const srcTest = entry.session ? entry.test : (entry.fullTest || entry.test);
+        (srcTest.questions || []).forEach((q) => {
+          const outcome = getEntryQuestionOutcome(entry, q);
+          if (passesRevisionFilter(filterMode, q, outcome)) {
+            items.push({ q: { ...q }, outcome, sourceTitle: srcTest.meta.title });
+          }
+        });
       });
 
-      let orderedQs = [];
+      if (items.length === 0) return { empty: true, entries, items: [] };
+
+      let ordered = [];
       if (orderMode === 'GROUP_SUBJECT') {
         const subPriority = ['Physics', 'Chemistry', 'Mathematics'];
         const foundSubs = [];
-        allQs.forEach(q => { if (!foundSubs.includes(q.subject)) foundSubs.push(q.subject); });
+        items.forEach(it => { if (!foundSubs.includes(it.q.subject)) foundSubs.push(it.q.subject); });
         foundSubs.sort((a, b) => {
           const ia = subPriority.indexOf(a);
           const ib = subPriority.indexOf(b);
@@ -5202,45 +5281,129 @@ EXACT V2.2 JSON SCHEMA:
         });
         foundSubs.forEach((sub) => {
           ['A', 'B'].forEach((sec) => {
-            const bucket = allQs.filter(q => q.subject === sub && q.section === sec);
+            const bucket = items.filter(it => it.q.subject === sub && it.q.section === sec);
             if (doShuffle) shuffleInPlace(bucket);
-            orderedQs.push(...bucket);
+            ordered.push(...bucket);
           });
         });
       } else {
-        orderedQs = doShuffle ? shuffleInPlace([...allQs]) : allQs;
+        ordered = doShuffle ? shuffleInPlace([...items]) : items;
       }
 
-      // Sequentially renumber Q.1 .. Q.N to avoid duplicate ID collisions
-      const renumberedQs = orderedQs.map((q, idx) => ({ ...q, id: idx + 1 }));
+      const renumberedQs = [];
+      const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {};
+      let totalTimeSpent = 0;
 
-      const baseMs = sources[0]?.meta?.markingScheme || {
+      ordered.forEach((it, idx) => {
+        const newId = idx + 1;
+        renumberedQs.push({ ...it.q, id: newId });
+        qState[newId] = { status: it.outcome.status, response: it.outcome.response };
+        timeSpentSec[newId] = it.outcome.timeSec;
+        visitCount[newId] = it.outcome.visits;
+        mistakeTags[newId] = it.outcome.tags;
+        mistakeNotes[newId] = it.outcome.note;
+        totalTimeSpent += it.outcome.timeSec;
+      });
+
+      const baseMs = entries[0]?.test?.meta?.markingScheme || {
         A: { correct: 4, incorrect: -1, unattempted: 0 },
         B: { correct: 4, incorrect: -1, unattempted: 0 }
       };
 
-      const title = mergeTitleInput.value.trim() || `Merged Mock Test (${sources.length} Tests • ${renumberedQs.length} Qs)`;
+      const filterLabelMap = {
+        ALL: 'Merged Revision',
+        MISTAKES_UNATTEMPTED: 'Mistakes & Unattempted Revision',
+        INCORRECT: 'Incorrect Only Revision',
+        TAGGED: 'Tagged Mistakes Revision',
+        OVERTIME: 'Time-Trap Revision'
+      };
+      const defaultTitle = `${filterLabelMap[filterMode] || 'Merged Test'} (${entries.length} Test${entries.length === 1 ? '' : 's'} • ${renumberedQs.length} Qs)`;
+      const title = mergeTitleInput.value.trim() || defaultTitle;
       const durationMinutes = Math.max(5, Math.min(600, Number(mergeDurationInput.value) || 180));
       const slug = `merged-${Date.now().toString(36)}-${renumberedQs.length}q`;
 
-      return {
+      const rawTest = {
         meta: {
           id: slug,
           title,
           durationMinutes,
           sectionBAttemptLimit: secBLimit,
           markingScheme: baseMs,
-          tolerance: sources[0]?.meta?.tolerance ?? 0.02
+          tolerance: entries[0]?.test?.meta?.tolerance ?? 0.02
         },
         questions: renumberedQs
       };
+
+      const candidateName = entries.find(e => e.session?.candidateName)?.session?.candidateName || 'JEE Candidate';
+      const secBNegative = entries.some(e => e.session?.secBNegative) || baseMs.B.incorrect < 0;
+      const mergedSession = {
+        testId: slug,
+        phase: 'result',
+        candidateName,
+        currentIndex: 0,
+        timeLeft: 0,
+        timeSpent: totalTimeSpent,
+        practiceMode: false,
+        secBNegative,
+        qState,
+        timeSpentSec,
+        visitCount,
+        mistakeTags,
+        mistakeNotes,
+        submittedAt: new Date().toISOString(),
+        updatedAt: Date.now()
+      };
+
+      return { empty: false, entries, rawTest, mergedSession };
     }
 
     function renderMergeModalLists() {
-      // 1. Uploaded Files List
+      // 1. Saved Tests Checklist (Primary)
+      const store = getSavedStore();
+      const entries = Object.values(store).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
+      const savedContainer = document.getElementById('merge-saved-list');
+      if (entries.length === 0) {
+        savedContainer.innerHTML = `<div class="text-[11px] text-slate-400 italic px-2.5 py-2 bg-slate-50 rounded-lg border border-slate-200">No saved tests in library yet. You can still merge external .json files below.</div>`;
+      } else {
+        savedContainer.innerHTML = entries.map((entry) => {
+          const t = entry.test;
+          const id = entry.test.meta.id;
+          const checked = mergeSelectedSavedIds.has(id);
+          const isDone = entry.session?.phase === 'result';
+          let mistakeCnt = 0;
+          t.questions.forEach(q => {
+            const out = getEntryQuestionOutcome(entry, q);
+            if (out.result !== 'CORRECT') mistakeCnt++;
+          });
+          const statusPill = isDone
+            ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold shrink-0">Score: ${entry.session.finalScore ?? '—'}/${t.meta.totalMarks}</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">In Progress</span>`;
+          return `
+            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer transition ${
+              checked ? 'border-[#003366] bg-blue-50/60' : 'border-slate-200 bg-white hover:bg-slate-50'
+            }">
+              <input type="checkbox" data-merge-saved-id="${escapeHtml(id)}" ${checked ? 'checked' : ''} class="merge-saved-cb w-4 h-4 accent-[#003366] rounded cursor-pointer shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-slate-900 text-xs truncate">${escapeHtml(t.meta.title)}</div>
+                <div class="text-[11px] text-slate-500">${t.questions.length} Qs &bull; ${mistakeCnt} Wrong/Skip &bull; ${escapeHtml(t.subjects.join(', '))}</div>
+              </div>
+              ${statusPill}
+            </label>`;
+        }).join('');
+        savedContainer.querySelectorAll('.merge-saved-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.dataset.mergeSavedId;
+            if (cb.checked) mergeSelectedSavedIds.add(id);
+            else mergeSelectedSavedIds.delete(id);
+            renderMergeModalLists();
+          });
+        });
+      }
+
+      // 2. Uploaded Files List
       const upContainer = document.getElementById('merge-uploaded-list');
       if (mergeUploadedTests.length === 0) {
-        upContainer.innerHTML = `<div class="text-[11px] text-slate-400 italic px-2 py-1.5 bg-slate-50 rounded-lg border border-dashed border-slate-200">No external .json files added yet. Click "+ Add .json Files" to pick 2 or more JSON mock tests.</div>`;
+        upContainer.innerHTML = `<div class="text-[11px] text-slate-400 italic px-2.5 py-1.5 bg-slate-50 rounded-lg border border-dashed border-slate-200">Optional: click "+ Add .json Files" to include external mock tests.</div>`;
       } else {
         upContainer.innerHTML = mergeUploadedTests.map((item, idx) => `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-blue-50/70 border border-blue-200 text-xs">
@@ -5258,74 +5421,71 @@ EXACT V2.2 JSON SCHEMA:
         });
       }
 
-      // 2. Saved Tests Checklist
-      const store = getSavedStore();
-      const entries = Object.values(store).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
-      const savedContainer = document.getElementById('merge-saved-list');
-      if (entries.length === 0) {
-        savedContainer.innerHTML = `<div class="text-[11px] text-slate-400 italic px-2 py-1.5 bg-slate-50 rounded-lg border border-slate-200">No saved tests in library yet.</div>`;
-      } else {
-        savedContainer.innerHTML = entries.map((entry) => {
-          const t = entry.fullTest || entry.test;
-          const id = entry.test.meta.id;
-          const checked = mergeSelectedSavedIds.has(id);
-          return `
-            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer transition ${
-              checked ? 'border-[#003366] bg-blue-50/60' : 'border-slate-200 bg-white hover:bg-slate-50'
-            }">
-              <input type="checkbox" data-merge-saved-id="${escapeHtml(id)}" ${checked ? 'checked' : ''} class="merge-saved-cb w-4 h-4 accent-[#003366] rounded cursor-pointer shrink-0" />
-              <div class="min-w-0 flex-1">
-                <div class="font-bold text-slate-900 text-xs truncate">${escapeHtml(t.meta.title)}</div>
-                <div class="text-[11px] text-slate-500">${t.questions.length} Qs &bull; ${escapeHtml(t.subjects.join(', '))} &bull; ${t.meta.durationMinutes}m</div>
-              </div>
-            </label>`;
-        }).join('');
-        savedContainer.querySelectorAll('.merge-saved-cb').forEach(cb => {
-          cb.addEventListener('change', () => {
-            const id = cb.dataset.mergeSavedId;
-            if (cb.checked) mergeSelectedSavedIds.add(id);
-            else mergeSelectedSavedIds.delete(id);
-            renderMergeModalLists();
-          });
-        });
-      }
-
       updateMergeSummaryUI();
     }
 
     function updateMergeSummaryUI() {
-      const sources = getSelectedMergeSources();
-      const totalQs = sources.reduce((acc, s) => acc + s.questions.length, 0);
-      const totalMins = Math.min(600, sources.reduce((acc, s) => acc + (s.meta.durationMinutes || 60), 0));
+      const entries = getSelectedMergeEntries();
+      const filterMode = mergeRevisionFilterEl.value;
+      const minRequired = (filterMode === 'ALL') ? 2 : 1;
+      const bundle = buildMergedBundle();
 
-      if (!mergeTitleManuallyEdited && sources.length >= 2) {
-        mergeTitleInput.value = `Merged Mock Test (${sources.length} Tests • ${totalQs} Qs)`;
+      const totalQs = bundle && !bundle.empty ? bundle.rawTest.questions.length : 0;
+      const suggestedMins = Math.max(5, Math.min(600, Math.round(totalQs * 2.4) || entries.reduce((acc, e) => acc + (e.test.meta.durationMinutes || 60), 0)));
+
+      if (!mergeTitleManuallyEdited && bundle && !bundle.empty) {
+        mergeTitleInput.value = bundle.rawTest.meta.title;
       }
-      if (!mergeDurationManuallyEdited && sources.length >= 1) {
-        mergeDurationInput.value = Math.max(5, totalMins);
+      if (!mergeDurationManuallyEdited && totalQs > 0) {
+        mergeDurationInput.value = suggestedMins;
       }
 
       const subCounts = {};
-      sources.forEach(s => s.questions.forEach(q => { subCounts[q.subject] = (subCounts[q.subject] || 0) + 1; }));
+      if (bundle && !bundle.empty) {
+        bundle.rawTest.questions.forEach(q => { subCounts[q.subject] = (subCounts[q.subject] || 0) + 1; });
+      }
       const breakdown = Object.entries(subCounts).map(([k, v]) => `${k}: ${v}`).join(' • ');
 
-      const ready = sources.length >= 2;
-      document.getElementById('merge-summary-title').textContent = ready
-        ? `Ready to merge ${sources.length} tests (${totalQs} questions)`
-        : `Select at least 2 tests to merge (${sources.length} selected)`;
-      document.getElementById('merge-summary-sub').textContent = breakdown || 'Choose from your Saved Library or add .json files above.';
+      const ready = Boolean(bundle && !bundle.empty && totalQs > 0);
+      if (entries.length < minRequired) {
+        document.getElementById('merge-summary-title').textContent = `Select at least ${minRequired} test${minRequired === 1 ? '' : 's'} (${entries.length} selected)`;
+        document.getElementById('merge-summary-sub').textContent = 'Check tests from your Saved Library or add .json files above.';
+      } else if (bundle && bundle.empty) {
+        document.getElementById('merge-summary-title').textContent = '0 questions match this revision filter';
+        document.getElementById('merge-summary-sub').textContent = 'Try switching the Revision Filter to "All Questions" or "Mistakes & Unattempted Only".';
+      } else {
+        document.getElementById('merge-summary-title').textContent = `Ready: ${entries.length} test${entries.length === 1 ? '' : 's'} → ${totalQs} questions`;
+        document.getElementById('merge-summary-sub').textContent = breakdown;
+      }
       document.getElementById('merge-summary-badge').textContent = `${totalQs} Qs`;
 
+      const saveBtnEl = document.getElementById('btn-merge-save-library');
       const startBtnEl = document.getElementById('btn-merge-start');
       const dlBtnEl = document.getElementById('btn-merge-download-json');
-      startBtnEl.disabled = !ready;
-      dlBtnEl.disabled = !ready;
+      [saveBtnEl, startBtnEl, dlBtnEl].forEach(b => { b.disabled = !ready; });
+
+      saveBtnEl.className = ready
+        ? 'px-4 py-2 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition'
+        : 'px-4 py-2 rounded-xl bg-slate-200 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition';
       startBtnEl.className = ready
-        ? 'px-5 py-2 rounded-xl bg-[#16a34a] hover:bg-green-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition'
-        : 'px-5 py-2 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition';
+        ? 'px-4 py-2 rounded-xl bg-[#16a34a] hover:bg-green-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition'
+        : 'px-4 py-2 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition';
       dlBtnEl.className = ready
-        ? 'px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer transition'
-        : 'px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-400 text-xs sm:text-sm font-bold cursor-not-allowed transition';
+        ? 'px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition'
+        : 'px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-400 text-xs font-bold cursor-not-allowed transition';
+    }
+
+    function cleanupOriginalLibraryTestsIfChecked() {
+      if (!mergeDeleteOriginalsCb.checked || mergeSelectedSavedIds.size === 0) return;
+      const store = getSavedStore();
+      const deleted = getDeletedTombstones();
+      const now = Date.now();
+      mergeSelectedSavedIds.forEach((id) => {
+        delete store[id];
+        deleted[id] = now;
+      });
+      writeSavedStore(store);
+      writeDeletedTombstones(deleted);
     }
 
     function openMergeModal() {
@@ -5333,11 +5493,13 @@ EXACT V2.2 JSON SCHEMA:
       mergeSelectedSavedIds = new Set();
       mergeTitleManuallyEdited = false;
       mergeDurationManuallyEdited = false;
+      mergeRevisionFilterEl.value = 'ALL';
       mergeTitleInput.value = '';
       mergeDurationInput.value = '180';
       mergeSecBLimitEl.value = 'ALL';
       mergeOrderModeEl.value = 'GROUP_SUBJECT';
       mergeShuffleCb.checked = false;
+      mergeDeleteOriginalsCb.checked = false;
       renderMergeModalLists();
       mergeModalEl.classList.remove('hidden');
     }
@@ -5349,6 +5511,12 @@ EXACT V2.2 JSON SCHEMA:
 
     mergeTitleInput.addEventListener('input', () => { mergeTitleManuallyEdited = mergeTitleInput.value.trim().length > 0; });
     mergeDurationInput.addEventListener('input', () => { mergeDurationManuallyEdited = true; });
+    [mergeRevisionFilterEl, mergeSecBLimitEl, mergeOrderModeEl, mergeShuffleCb].forEach(el => {
+      el.addEventListener('change', () => {
+        if (el === mergeRevisionFilterEl) mergeTitleManuallyEdited = false;
+        updateMergeSummaryUI();
+      });
+    });
 
     document.getElementById('btn-merge-add-files').addEventListener('click', () => mergeFilesInput.click());
     mergeFilesInput.addEventListener('change', async (e) => {
@@ -5379,19 +5547,54 @@ EXACT V2.2 JSON SCHEMA:
       renderMergeModalLists();
     });
 
+    document.getElementById('btn-merge-select-completed').addEventListener('click', () => {
+      const store = getSavedStore();
+      mergeSelectedSavedIds.clear();
+      Object.entries(store).forEach(([id, entry]) => {
+        if (entry?.session?.phase === 'result') mergeSelectedSavedIds.add(id);
+      });
+      renderMergeModalLists();
+    });
+
     document.getElementById('btn-merge-download-json').addEventListener('click', () => {
-      const rawMerged = buildMergedRawTestObject();
-      if (!rawMerged) return;
-      const safeFile = rawMerged.meta.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'merged_mock_test';
-      downloadFile(JSON.stringify(rawMerged, null, 2), `${safeFile}.json`, 'application/json');
+      const bundle = buildMergedBundle();
+      if (!bundle || bundle.empty) return;
+      const safeFile = bundle.rawTest.meta.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'merged_revision_test';
+      downloadFile(JSON.stringify(bundle.rawTest, null, 2), `${safeFile}.json`, 'application/json');
       showToast('Merged test JSON downloaded!', 'success');
     });
 
+    document.getElementById('btn-merge-save-library').addEventListener('click', () => {
+      const bundle = buildMergedBundle();
+      if (!bundle || bundle.empty) return;
+      try {
+        const validated = parseAndValidateTest(bundle.rawTest);
+        cleanupOriginalLibraryTestsIfChecked();
+        loadedFullTest = validated;
+        activeTest = validated;
+        session = ensureSessionV2Fields(bundle.mergedSession, validated);
+        lastEvaluation = evaluateExam();
+        session.finalScore = lastEvaluation.totalScore;
+        persistCurrentSession();
+        renderSavedTestsList();
+        scheduleAutoCloudSync();
+        mergeModalEl.classList.add('hidden');
+        showToast(`Saved "${validated.meta.title}" to Library!`, 'success');
+        openResultDashboard();
+        setAnalyticsTab('mistakes');
+      } catch (err) {
+        showToast(`Merge failed: ${err.message}`, 'error');
+      }
+    });
+
     document.getElementById('btn-merge-start').addEventListener('click', () => {
-      const rawMerged = buildMergedRawTestObject();
-      if (!rawMerged) return;
+      const bundle = buildMergedBundle();
+      if (!bundle || bundle.empty) return;
+      cleanupOriginalLibraryTestsIfChecked();
+      renderSavedTestsList();
+      if (mergeDeleteOriginalsCb.checked) scheduleAutoCloudSync();
       mergeModalEl.classList.add('hidden');
-      handleLoadTest(rawMerged);
+      handleLoadTest(bundle.rawTest);
     });
 
     /*************************************************************************
