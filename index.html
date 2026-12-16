@@ -116,6 +116,17 @@
       transform: scale(1.07);
       z-index: 5;
     }
+    .nta-starred-dot::before {
+      content: '★';
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      font-size: 10px;
+      line-height: 1;
+      color: #f59e0b;
+      text-shadow: 0 0 2px #ffffff, 0 0 2px #ffffff;
+      pointer-events: none;
+    }
 
     /* Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -347,6 +358,8 @@
       #diagram-zoom-modal,
       #cloud-sync-modal,
       #merge-tests-modal,
+      #master-analytics-modal,
+      #flashcards-modal,
       #toast-container {
         display: none !important;
       }
@@ -711,6 +724,14 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-open-master-analytics" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
+            <span>&#128202;</span>
+            <span>Master Analytics</span>
+          </button>
+          <button id="btn-open-flashcards" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
+            <span>&#9889;</span>
+            <span>Flashcards</span>
+          </button>
           <button id="btn-open-cloud-sync" type="button" class="px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
             <span>&#9729;</span>
             <span id="btn-cloud-sync-label">Cloud Sync</span>
@@ -971,6 +992,10 @@
 
               <div class="space-y-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
                 <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input id="opt-study-mode" type="checkbox" class="w-4 h-4 accent-[#003366] rounded cursor-pointer" />
+                  <span><strong>Study Mode (Instant Check &amp; Formula Hint):</strong> Check answers live with hints &amp; solutions (untimed).</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
                   <input id="opt-practice-mode" type="checkbox" class="w-4 h-4 accent-[#003366] rounded cursor-pointer" />
                   <span><strong>Practice Mode (No Timer):</strong> Track time spent without countdown auto-submit.</span>
                 </label>
@@ -1016,6 +1041,7 @@
             <div class="flex items-center gap-2 min-w-0">
               <div id="exam-header-title" class="text-xs sm:text-sm font-extrabold truncate">Mock Test</div>
               <span id="exam-scope-badge" class="hidden shrink-0 px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wide"></span>
+              <span id="exam-study-badge" class="hidden shrink-0 px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wide">Study Mode</span>
             </div>
             <div class="text-[11px] text-blue-200 truncate">Candidate: <span id="exam-candidate-name" class="font-semibold text-white">JEE Candidate</span></div>
           </div>
@@ -1062,6 +1088,10 @@
             <span id="q-type-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700"></span>
           </div>
           <div class="flex items-center gap-2">
+            <button id="btn-star-q" type="button" title="Star / Bookmark this question for revision" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-slate-600 text-xs font-bold transition">
+              <span id="btn-star-q-icon">&#9734;</span>
+              <span id="btn-star-q-label">Star</span>
+            </button>
             <button id="btn-toggle-qtimer" title="Click to show/hide per-question live timer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-200/80 hover:bg-slate-200 text-slate-700 text-xs font-mono font-semibold transition">
               <span>&#9201;</span>
               <span id="live-q-timer-text">00:00</span>
@@ -1112,6 +1142,24 @@
                 <button type="button" data-key="CLEAR" class="vkey py-2.5 rounded-xl bg-red-100 hover:bg-red-200 border border-red-300 text-red-900 font-bold text-xs uppercase tracking-wide">Clear All</button>
               </div>
             </div>
+          </div>
+
+          <!-- Study Mode Interactive Panel (Instant Check + Formula Hint + Solution) -->
+          <div id="study-mode-panel" class="hidden pt-3 border-t border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-study-check" type="button" class="px-4 py-2 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                &#10003; Check Answer
+              </button>
+              <button id="btn-study-hint" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold transition">
+                &#128161; Formula Hint
+              </button>
+              <button id="btn-study-solution" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#003366] text-xs sm:text-sm font-bold transition">
+                Show Solution
+              </button>
+            </div>
+            <div id="study-feedback-box" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm font-semibold"></div>
+            <div id="study-hint-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950"></div>
+            <div id="study-solution-box" class="hidden p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm text-slate-800 space-y-2.5"></div>
           </div>
         </div>
 
@@ -1188,6 +1236,9 @@
           <p class="text-xs text-blue-200 mt-0.5">Candidate: <span id="res-candidate-name" class="font-bold text-white"></span> &bull; <span id="res-submitted-date"></span></p>
         </div>
         <div class="no-print flex flex-wrap items-center gap-2">
+          <button id="btn-res-flashcards" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition">
+            &#9889; Flashcards
+          </button>
           <button id="btn-print-mistakes" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
             PDF Report
           </button>
@@ -1463,6 +1514,7 @@
               <button data-mfilter="TIME_TRAPS" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">Time Traps</button>
               <button data-mfilter="OVERTIME_CORRECT" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">Overtime Correct</button>
               <button data-mfilter="UNATTEMPTED" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">Unattempted</button>
+              <button data-mfilter="STARRED" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">&#9733; Starred</button>
               <button data-mfilter="TAGGED" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">Tagged Mistakes</button>
               <button data-mfilter="CORRECT" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">Correct Only</button>
               <button data-mfilter="ALL" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200/80 text-slate-700 hover:bg-slate-200">All Questions</button>
@@ -1678,6 +1730,7 @@
               <option value="ALL">All Questions (Combine Full Tests)</option>
               <option value="MISTAKES_UNATTEMPTED">Mistakes &amp; Unattempted Only (Wrong + Skipped + Tagged)</option>
               <option value="INCORRECT">Incorrect Answers Only</option>
+              <option value="STARRED">&#9733; Starred / Bookmarked Questions Only</option>
               <option value="TAGGED">Tagged / Noted Mistakes Only</option>
               <option value="OVERTIME">Slow / Time-Trap Questions Only (&gt; Ideal Time)</option>
             </select>
@@ -1857,6 +1910,187 @@
             <li>Click <strong>Sync Now (Merge)</strong> — it automatically creates/finds your private <code>nta_cbt_library_sync.json</code> Gist!</li>
           </ol>
         </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- All-Time Cross-Test Analytics (Master Weakness Map) Modal -->
+  <div id="master-analytics-modal" class="no-print hidden fixed inset-0 z-[56] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
+    <div class="bg-slate-50 rounded-2xl shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base leading-tight">&#128202; All-Time Master Analytics &amp; Weakness Map</h3>
+          <p class="text-[11px] text-blue-200">Combined performance, score trend, and weakest JEE chapters across your entire Saved Tests Library.</p>
+        </div>
+        <button id="btn-close-master-analytics" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+
+      <div id="master-analytics-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <!-- Empty State -->
+        <div id="master-empty-state" class="hidden py-12 text-center bg-white rounded-2xl border border-slate-200 space-y-2">
+          <div class="text-2xl">&#128202;</div>
+          <div class="text-sm font-extrabold text-slate-800">No completed tests in Library yet</div>
+          <p class="text-xs text-slate-500 max-w-sm mx-auto">Complete at least one mock test (or try the built-in 9-question sample test) to unlock your All-Time Master Weakness Map.</p>
+        </div>
+
+        <!-- Populated Dashboard -->
+        <div id="master-content-wrap" class="space-y-5">
+          <!-- KPI Row -->
+          <div id="master-kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+
+          <!-- Trend Chart + Subject Aggregate -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs sm:text-sm font-extrabold text-[#003366]">Score % &amp; Accuracy % Trend (Recent Tests)</h4>
+                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#1e3a8a] inline-block"></span>Score %</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>Accuracy %</span>
+                </div>
+              </div>
+              <div id="master-trend-svg" class="w-full overflow-x-auto"></div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs overflow-hidden">
+              <h4 class="text-xs sm:text-sm font-extrabold text-[#003366] mb-2">All-Time Subject Summary</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-slate-100 text-slate-700">
+                    <tr>
+                      <th class="px-2.5 py-2 font-bold">Subject</th>
+                      <th class="px-2 py-2 font-bold text-center">C/W/T</th>
+                      <th class="px-2 py-2 font-bold">Acc</th>
+                      <th class="px-2 py-2 font-bold text-right">Avg/Ideal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="master-sub-tbody" class="divide-y divide-slate-200"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Master Chapter Weakness Matrix -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-4 py-3 bg-slate-100/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-xs sm:text-sm font-extrabold text-[#003366]">Master Chapter Weakness Map (All Tests Combined)</h4>
+                <p class="text-[11px] text-slate-500">Click "Revise &rarr;" on any chapter to launch an instant Study Mode drill of your missed &amp; starred questions.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="master-sub-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none"></select>
+                <select id="master-sort-select" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white text-slate-800 outline-none">
+                  <option value="MARKS_LOST">Weakest First (Marks Lost)</option>
+                  <option value="ACCURACY">Lowest Accuracy</option>
+                  <option value="SLOWEST">Slowest vs Ideal</option>
+                  <option value="MOST_SEEN">Most Questions Seen</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-100 text-slate-700 sticky top-0 z-10">
+                  <tr>
+                    <th class="px-3 py-2 font-bold">Chapter</th>
+                    <th class="px-2.5 py-2 font-bold">Subject</th>
+                    <th class="px-2 py-2 font-bold text-center">Seen</th>
+                    <th class="px-2 py-2 font-bold text-center">C / W</th>
+                    <th class="px-2.5 py-2 font-bold">Accuracy</th>
+                    <th class="px-2.5 py-2 font-bold">Lost</th>
+                    <th class="px-2.5 py-2 font-bold">Avg/Ideal</th>
+                    <th class="px-2.5 py-2 font-bold">Status</th>
+                    <th class="px-3 py-2 font-bold text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="master-chap-tbody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto Formula & Reagent Flashcards Modal -->
+  <div id="flashcards-modal" class="no-print hidden fixed inset-0 z-[56] flex items-center justify-center p-3 sm:p-5 bg-slate-900/70">
+    <div class="bg-slate-50 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-5 py-3.5 bg-[#003366] text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base leading-tight">&#9889; Formula &amp; Reagent Flashcards</h3>
+          <p class="text-[11px] text-blue-200">Rapid-fire active recall from your Library's key formulas, Organic schemes &amp; mistakes. (Space = Flip, &larr;/&rarr; = Navigate)</p>
+        </div>
+        <button id="btn-close-flashcards" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="px-4 py-2.5 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-source-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold bg-slate-50 text-slate-800 outline-none">
+            <option value="MISTAKES_STARRED">Mistakes &amp; &#9733; Starred</option>
+            <option value="STARRED">&#9733; Starred Only</option>
+            <option value="ALL_LIBRARY">All Library Questions</option>
+            <option value="ORGANIC_REAGENTS">Organic &amp; Reagent Cards</option>
+            <option value="CURRENT_TEST">Current Test Only</option>
+          </select>
+          <select id="fc-subject-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold bg-slate-50 text-slate-800 outline-none">
+            <option value="ALL">All Subjects</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fc-progress-badge" class="px-2.5 py-1 rounded-full bg-blue-100 text-[#003366] font-extrabold text-[11px]">0 / 0</span>
+          <span id="fc-mastered-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">0 Got It</span>
+          <button id="btn-fc-shuffle" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 font-bold text-slate-700 transition">Shuffle</button>
+        </div>
+      </div>
+
+      <!-- Card Stage -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col justify-between gap-4">
+        <div id="fc-empty-box" class="hidden py-12 text-center bg-white rounded-2xl border border-slate-200 space-y-2">
+          <div class="text-2xl">&#9889;</div>
+          <div class="text-sm font-extrabold text-slate-800">No flashcards match this filter</div>
+          <p class="text-xs text-slate-500">Try switching the filter to <strong>All Library Questions</strong> or complete a test first.</p>
+        </div>
+
+        <div id="fc-card-shell" class="bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <!-- Card Header Meta -->
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="fc-card-sub" class="px-2 py-0.5 rounded bg-blue-100 text-[#003366] font-extrabold"></span>
+              <span id="fc-card-topic" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold"></span>
+              <span id="fc-card-diff" class="px-2 py-0.5 rounded border font-bold text-[11px]"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="fc-card-source" class="text-[11px] text-slate-500 truncate max-w-[180px]"></span>
+              <button id="btn-fc-star" type="button" class="px-2 py-0.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-xs font-bold transition">&#9734; Star</button>
+            </div>
+          </div>
+
+          <!-- Front Face -->
+          <div id="fc-front-face" class="p-5 sm:p-6 space-y-4">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Question / Prompt (Recall Formula, Concept or Product)</div>
+            <div id="fc-front-q" class="text-sm sm:text-base text-slate-900 font-medium leading-relaxed"></div>
+            <div id="fc-front-visual" class="hidden p-3 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center gap-2 overflow-x-auto"></div>
+            <div id="fc-front-note-hint" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 font-semibold"></div>
+          </div>
+
+          <!-- Back Face (Revealed on Flip) -->
+          <div id="fc-back-face" class="hidden border-t-2 border-dashed border-blue-200 bg-blue-50/35 p-5 sm:p-6 space-y-3.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#003366]">Answer, Key Formula &amp; Solution</div>
+            <div id="fc-back-formula" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950"></div>
+            <div id="fc-back-answer" class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950"></div>
+            <div id="fc-back-note" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900"></div>
+            <div id="fc-back-solution" class="text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Controls -->
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <button id="btn-fc-prev" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">&larr; Prev</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-fc-flip" type="button" class="px-5 py-2 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs sm:text-sm font-extrabold shadow-sm transition">Flip / Show Formula</button>
+          <button id="btn-fc-gotit" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">&#10003; Got It</button>
+        </div>
+        <button id="btn-fc-next" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition">Next &rarr;</button>
       </div>
     </div>
   </div>
@@ -3104,11 +3338,15 @@ EXACT V2.2 JSON SCHEMA:
       if (!sess.visitCount) sess.visitCount = {};
       if (!sess.mistakeTags) sess.mistakeTags = {};
       if (!sess.mistakeNotes) sess.mistakeNotes = {};
+      if (!sess.starred || typeof sess.starred !== 'object') sess.starred = {};
+      if (!sess.studyChecked || typeof sess.studyChecked !== 'object') sess.studyChecked = {};
+      if (typeof sess.studyMode !== 'boolean') sess.studyMode = false;
       test.questions.forEach(q => {
         if (sess.timeSpentSec[q.id] === undefined) sess.timeSpentSec[q.id] = 0;
         if (sess.visitCount[q.id] === undefined) sess.visitCount[q.id] = 0;
         if (!Array.isArray(sess.mistakeTags[q.id])) sess.mistakeTags[q.id] = [];
         if (typeof sess.mistakeNotes[q.id] !== 'string') sess.mistakeNotes[q.id] = '';
+        if (typeof sess.starred[q.id] !== 'boolean') sess.starred[q.id] = false;
       });
       return sess;
     }
@@ -3193,8 +3431,12 @@ EXACT V2.2 JSON SCHEMA:
     const declCheckbox = document.getElementById('declaration-checkbox');
     const startBtn = document.getElementById('btn-start-exam');
     const nameInput = document.getElementById('candidate-name-input');
+    const optStudyMode = document.getElementById('opt-study-mode');
     const optPractice = document.getElementById('opt-practice-mode');
     const optSecBNeg = document.getElementById('opt-secb-neg');
+    optStudyMode.addEventListener('change', () => {
+      if (optStudyMode.checked) optPractice.checked = true;
+    });
     const slicerDurationInput = document.getElementById('slicer-duration-input');
 
     function updateStartBtn() {
@@ -3424,6 +3666,7 @@ EXACT V2.2 JSON SCHEMA:
       customDurationMinutes = test.meta.durationMinutes;
 
       declCheckbox.checked = false;
+      optStudyMode.checked = false;
       optPractice.checked = false;
       optSecBNeg.checked = test.meta.markingScheme.B.incorrect < 0;
 
@@ -3442,18 +3685,20 @@ EXACT V2.2 JSON SCHEMA:
       const finalMins = Math.max(5, Math.min(600, Number(slicerDurationInput.value) || customDurationMinutes));
       activeTest = buildSlicedTest(loadedFullTest, selectedSubjects, finalMins);
 
-      const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {};
+      const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {}, starred = {}, studyChecked = {};
       activeTest.questions.forEach(q => {
         qState[q.id] = { status: 'not_visited', response: null };
         timeSpentSec[q.id] = 0;
         visitCount[q.id] = 0;
         mistakeTags[q.id] = [];
         mistakeNotes[q.id] = '';
+        starred[q.id] = false;
       });
       const firstId = activeTest.questions[0].id;
       qState[firstId].status = 'not_answered';
       visitCount[firstId] = 1;
 
+      const isStudy = optStudyMode.checked;
       session = {
         testId: activeTest.meta.id,
         selectedSubjects: [...activeTest.subjects],
@@ -3463,13 +3708,16 @@ EXACT V2.2 JSON SCHEMA:
         currentIndex: 0,
         timeLeft: activeTest.meta.durationMinutes * 60,
         timeSpent: 0,
-        practiceMode: optPractice.checked,
+        practiceMode: optPractice.checked || isStudy,
+        studyMode: isStudy,
         secBNegative: optSecBNeg.checked,
         qState,
         timeSpentSec,
         visitCount,
         mistakeTags,
         mistakeNotes,
+        starred,
+        studyChecked,
         updatedAt: Date.now()
       };
       persistCurrentSession();
@@ -3490,7 +3738,9 @@ EXACT V2.2 JSON SCHEMA:
     function isAnyExamModalOpen() {
       return !modalEl.classList.contains('hidden') ||
         !document.getElementById('qpaper-modal').classList.contains('hidden') ||
-        !zoomModalEl.classList.contains('hidden');
+        !zoomModalEl.classList.contains('hidden') ||
+        !document.getElementById('master-analytics-modal').classList.contains('hidden') ||
+        !document.getElementById('flashcards-modal').classList.contains('hidden');
     }
 
     function updateLiveQTimerUI() {
@@ -3520,6 +3770,7 @@ EXACT V2.2 JSON SCHEMA:
       } else {
         scopeEl.classList.add('hidden');
       }
+      document.getElementById('exam-study-badge').classList.toggle('hidden', !session.studyMode);
       document.getElementById('exam-candidate-name').textContent = session.candidateName;
       document.getElementById('palette-candidate-name').textContent = session.candidateName;
       document.getElementById('palette-test-subtitle').textContent = activeTest.meta.isSliced
@@ -3726,7 +3977,8 @@ EXACT V2.2 JSON SCHEMA:
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = q.id;
-          btn.className = `nta-badge ${getStatusClass(st.status)} ${isCompact ? 'h-8 text-[11px]' : 'h-9 text-xs'} w-full cursor-pointer ${isActive ? 'nta-active-ring' : ''}`;
+          const isStarred = Boolean(session.starred && session.starred[q.id]);
+          btn.className = `nta-badge ${getStatusClass(st.status)} ${isCompact ? 'h-8 text-[11px]' : 'h-9 text-xs'} w-full cursor-pointer ${isActive ? 'nta-active-ring' : ''} ${isStarred ? 'nta-starred-dot' : ''}`;
           btn.addEventListener('click', () => { navigateToQuestion(globalIdx); closeMobilePalette(); });
           grid.appendChild(btn);
         });
@@ -3751,6 +4003,7 @@ EXACT V2.2 JSON SCHEMA:
       document.getElementById('q-section-badge').textContent = `${q.subject} • Section ${q.section}`;
       document.getElementById('q-type-badge').textContent = q.type === 'mcq' ? 'Single Choice MCQ' : 'Numerical Value';
       document.getElementById('q-marking-badge').textContent = `Marks: +${ms.correct}, ${ms.incorrect}`;
+      updateExamStarButtonUI(q.id);
       updateLiveQTimerUI();
 
       document.getElementById('q-text').innerHTML = preprocessInlineSmiles(q.question);
@@ -3811,6 +4064,7 @@ EXACT V2.2 JSON SCHEMA:
         numInput.value = draftResponse !== null ? String(draftResponse) : '';
       }
 
+      renderStudyModeForQuestion(q);
       renderMath(document.getElementById('question-scroll-area'));
 
       document.getElementById('btn-prev-q').disabled = session.currentIndex === 0;
@@ -3822,6 +4076,129 @@ EXACT V2.2 JSON SCHEMA:
       renderPalette();
       document.getElementById('question-scroll-area').scrollTop = 0;
     }
+
+    function updateExamStarButtonUI(qid) {
+      const btn = document.getElementById('btn-star-q');
+      const icon = document.getElementById('btn-star-q-icon');
+      const lbl = document.getElementById('btn-star-q-label');
+      const isStar = Boolean(session?.starred?.[qid]);
+      icon.innerHTML = isStar ? '&#9733;' : '&#9734;';
+      lbl.textContent = isStar ? 'Starred' : 'Star';
+      btn.className = isStar
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-400 bg-amber-100 text-amber-900 text-xs font-extrabold transition'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-slate-600 text-xs font-bold transition';
+    }
+
+    document.getElementById('btn-star-q').addEventListener('click', () => {
+      if (!activeTest || !session) return;
+      const q = activeTest.questions[session.currentIndex];
+      if (!session.starred) session.starred = {};
+      session.starred[q.id] = !session.starred[q.id];
+      persistCurrentSession();
+      updateExamStarButtonUI(q.id);
+      renderPalette();
+      showToast(session.starred[q.id] ? `★ Starred Q.${q.id} for revision` : `Removed star from Q.${q.id}`, 'info');
+    });
+
+    function renderStudyModeForQuestion(q) {
+      const panel = document.getElementById('study-mode-panel');
+      const fbBox = document.getElementById('study-feedback-box');
+      const hintBox = document.getElementById('study-hint-box');
+      const solBox = document.getElementById('study-solution-box');
+      const hintBtn = document.getElementById('btn-study-hint');
+      const solBtn = document.getElementById('btn-study-solution');
+
+      if (!session?.studyMode) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      fbBox.classList.add('hidden');
+      hintBox.classList.add('hidden');
+      solBox.classList.add('hidden');
+      hintBtn.classList.toggle('hidden', !q.keyFormula);
+      solBtn.textContent = 'Show Solution';
+
+      hintBox.innerHTML = q.keyFormula ? `<strong>&#128161; Formula / Shortcut Hint:</strong> ${preprocessInlineSmiles(q.keyFormula)}` : '';
+      solBox.innerHTML = `
+        <div class="font-extrabold text-[#003366]">Step-by-Step Solution</div>
+        <div class="leading-relaxed">${preprocessInlineSmiles(q.solution)}</div>
+        ${q.solutionReactionScheme ? `<div class="pt-1">${buildReactionSchemeHtml(q.solutionReactionScheme, false)}</div>` : ''}
+        ${q.solutionSvg ? `<div class="pt-1 flex justify-center">${q.solutionSvg}</div>` : ''}`;
+
+      if (session.studyChecked && session.studyChecked[q.id]) {
+        applyStudyCheckFeedback(q, session.qState[q.id]?.response, true);
+      }
+    }
+
+    function applyStudyCheckFeedback(q, resp, alreadySaved = false) {
+      const fbBox = document.getElementById('study-feedback-box');
+      const solBox = document.getElementById('study-solution-box');
+      const solBtn = document.getElementById('btn-study-solution');
+      const ok = isAnswerCorrect(q, resp);
+
+      if (!alreadySaved && resp !== null) {
+        if (!canSaveSectionB(q)) return;
+        session.qState[q.id].response = resp;
+        session.qState[q.id].status = 'answered';
+        if (!session.studyChecked) session.studyChecked = {};
+        session.studyChecked[q.id] = true;
+        persistCurrentSession();
+        renderSubjectTabs();
+        renderPalette();
+      }
+
+      if (q.type === 'mcq') {
+        const labels = document.getElementById('mcq-options-container').querySelectorAll('label');
+        labels.forEach((lbl, idx) => {
+          const num = idx + 1;
+          lbl.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-500', 'bg-red-50');
+          if (num === q.answer) {
+            lbl.classList.add('border-emerald-500', 'bg-emerald-50');
+          } else if (Number(resp) === num && num !== q.answer) {
+            lbl.classList.add('border-red-500', 'bg-red-50');
+          }
+        });
+      }
+
+      const corrLabel = q.type === 'mcq' ? `Option (${q.answer})` : String(q.answer);
+      fbBox.className = ok
+        ? 'p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs sm:text-sm font-bold'
+        : 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs sm:text-sm font-bold';
+      fbBox.innerHTML = ok
+        ? `&#10003; Correct! Answer is <strong>${corrLabel}</strong>.${q.keyFormula ? `<div class="mt-1 font-normal text-emerald-950"><strong>Key Formula:</strong> ${preprocessInlineSmiles(q.keyFormula)}</div>` : ''}`
+        : `&#10007; Incorrect — Correct answer is <strong>${corrLabel}</strong>.${q.keyFormula ? `<div class="mt-1 font-normal text-red-950"><strong>Key Formula:</strong> ${preprocessInlineSmiles(q.keyFormula)}</div>` : ''}`;
+      fbBox.classList.remove('hidden');
+
+      solBox.classList.remove('hidden');
+      solBtn.textContent = 'Hide Solution';
+      renderMath(document.getElementById('study-mode-panel'));
+    }
+
+    document.getElementById('btn-study-check').addEventListener('click', () => {
+      if (!activeTest || !session) return;
+      const q = activeTest.questions[session.currentIndex];
+      const val = getNormalizedDraft(q);
+      if (val === null) {
+        showToast('Select an option or enter a numerical value first.', 'info');
+        return;
+      }
+      applyStudyCheckFeedback(q, val, false);
+    });
+
+    document.getElementById('btn-study-hint').addEventListener('click', () => {
+      const hintBox = document.getElementById('study-hint-box');
+      hintBox.classList.toggle('hidden');
+      if (!hintBox.classList.contains('hidden')) renderMath(hintBox);
+    });
+
+    document.getElementById('btn-study-solution').addEventListener('click', () => {
+      const solBox = document.getElementById('study-solution-box');
+      const solBtn = document.getElementById('btn-study-solution');
+      solBox.classList.toggle('hidden');
+      solBtn.textContent = solBox.classList.contains('hidden') ? 'Show Solution' : 'Hide Solution';
+      if (!solBox.classList.contains('hidden')) renderMath(solBox);
+    });
 
     function navigateToQuestion(newIdx) {
       if (!activeTest || newIdx < 0 || newIdx >= activeTest.questions.length) return;
@@ -4514,11 +4891,13 @@ EXACT V2.2 JSON SCHEMA:
         const tags = session.mistakeTags[d.q.id] || [];
         if (mistakeTagFilter !== 'ALL' && !tags.includes(mistakeTagFilter)) return false;
 
-        if (mistakeStatusFilter === 'MISTAKES_UNATTEMPTED') return d.result !== 'CORRECT';
+        const isStarred = Boolean(session.starred && session.starred[d.q.id]);
+        if (mistakeStatusFilter === 'MISTAKES_UNATTEMPTED') return d.result !== 'CORRECT' || isStarred;
         if (mistakeStatusFilter === 'INCORRECT') return d.result === 'INCORRECT';
         if (mistakeStatusFilter === 'TIME_TRAPS') return d.quad.key === 'TIME_TRAP';
         if (mistakeStatusFilter === 'OVERTIME_CORRECT') return d.quad.key === 'OVERTIME_CORRECT';
         if (mistakeStatusFilter === 'UNATTEMPTED') return d.result === 'UNATTEMPTED';
+        if (mistakeStatusFilter === 'STARRED') return isStarred;
         if (mistakeStatusFilter === 'TAGGED') return tags.length > 0 || (session.mistakeNotes[d.q.id] || '').trim().length > 0;
         if (mistakeStatusFilter === 'CORRECT') return d.result === 'CORRECT';
         return true;
@@ -4593,6 +4972,11 @@ EXACT V2.2 JSON SCHEMA:
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${quad.pillClass}">${quad.label}</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-rev-star-qid="${q.id}" class="rev-star-btn px-2 py-0.5 rounded-lg border text-[11px] font-bold transition ${
+                  session.starred?.[q.id]
+                    ? 'bg-amber-100 border-amber-400 text-amber-900'
+                    : 'bg-white border-slate-300 text-slate-600 hover:bg-amber-50'
+                }">${session.starred?.[q.id] ? '&#9733; Starred' : '&#9734; Star'}</button>
                 <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-lg border ${timeDeltaCls}">
                   Spent: ${formatShortTime(timeSec)} | Ideal: ${formatShortTime(idealSec)} (${formatDelta(deltaSec)})
                 </span>
@@ -4637,7 +5021,22 @@ EXACT V2.2 JSON SCHEMA:
           </article>`;
       }).join('');
 
-      // Attach interactive tag & note persistence listeners
+      // Attach interactive star, tag & note persistence listeners
+      container.querySelectorAll('.rev-star-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.revStarQid);
+          if (!session.starred) session.starred = {};
+          session.starred[qid] = !session.starred[qid];
+          persistCurrentSession();
+          scheduleAutoCloudSync();
+          const on = session.starred[qid];
+          btn.innerHTML = on ? '&#9733; Starred' : '&#9734; Star';
+          btn.className = `rev-star-btn px-2 py-0.5 rounded-lg border text-[11px] font-bold transition ${
+            on ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-600 hover:bg-amber-50'
+          }`;
+        });
+      });
+
       container.querySelectorAll('.mistake-tag-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const qid = Number(btn.dataset.qid);
@@ -4702,6 +5101,7 @@ EXACT V2.2 JSON SCHEMA:
       // MISTAKES_NOTED: Wrong + Unattempted + Tagged/Noted
       return ev.details.filter(d =>
         d.result !== 'CORRECT' ||
+        Boolean(session.starred && session.starred[d.q.id]) ||
         (session.mistakeTags[d.q.id] || []).length > 0 ||
         (session.mistakeNotes[d.q.id] || '').trim().length > 0
       );
@@ -5194,7 +5594,7 @@ EXACT V2.2 JSON SCHEMA:
     function getEntryQuestionOutcome(entry, q) {
       const sess = entry?.session;
       if (!sess) {
-        return { status: 'not_visited', response: null, result: 'UNATTEMPTED', timeSec: 0, visits: 0, tags: [], note: '' };
+        return { status: 'not_visited', response: null, result: 'UNATTEMPTED', timeSec: 0, visits: 0, tags: [], note: '', starred: false };
       }
       const st = sess.qState?.[q.id] || { status: 'not_visited', response: null };
       const isAttempted = (st.status === 'answered' || st.status === 'answered_marked') && st.response !== null;
@@ -5209,17 +5609,19 @@ EXACT V2.2 JSON SCHEMA:
         timeSec: Number(sess.timeSpentSec?.[q.id] || 0),
         visits: Number(sess.visitCount?.[q.id] || 0),
         tags: Array.isArray(sess.mistakeTags?.[q.id]) ? [...sess.mistakeTags[q.id]] : [],
-        note: typeof sess.mistakeNotes?.[q.id] === 'string' ? sess.mistakeNotes[q.id] : ''
+        note: typeof sess.mistakeNotes?.[q.id] === 'string' ? sess.mistakeNotes[q.id] : '',
+        starred: Boolean(sess.starred?.[q.id])
       };
     }
 
     function passesRevisionFilter(filterMode, q, outcome) {
       if (filterMode === 'ALL') return true;
       if (filterMode === 'INCORRECT') return outcome.result === 'INCORRECT';
+      if (filterMode === 'STARRED') return outcome.starred;
       if (filterMode === 'TAGGED') return outcome.tags.length > 0 || outcome.note.trim().length > 0;
       if (filterMode === 'OVERTIME') return outcome.timeSec > (q.idealTimeSec || 90);
-      // MISTAKES_UNATTEMPTED
-      return outcome.result !== 'CORRECT' || outcome.tags.length > 0 || outcome.note.trim().length > 0;
+      // MISTAKES_UNATTEMPTED (also includes starred)
+      return outcome.result !== 'CORRECT' || outcome.starred || outcome.tags.length > 0 || outcome.note.trim().length > 0;
     }
 
     function getSelectedMergeEntries() {
@@ -5291,7 +5693,7 @@ EXACT V2.2 JSON SCHEMA:
       }
 
       const renumberedQs = [];
-      const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {};
+      const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {}, starred = {};
       let totalTimeSpent = 0;
 
       ordered.forEach((it, idx) => {
@@ -5302,6 +5704,7 @@ EXACT V2.2 JSON SCHEMA:
         visitCount[newId] = it.outcome.visits;
         mistakeTags[newId] = it.outcome.tags;
         mistakeNotes[newId] = it.outcome.note;
+        starred[newId] = Boolean(it.outcome.starred);
         totalTimeSpent += it.outcome.timeSec;
       });
 
@@ -5314,6 +5717,7 @@ EXACT V2.2 JSON SCHEMA:
         ALL: 'Merged Revision',
         MISTAKES_UNATTEMPTED: 'Mistakes & Unattempted Revision',
         INCORRECT: 'Incorrect Only Revision',
+        STARRED: 'Starred Questions Revision',
         TAGGED: 'Tagged Mistakes Revision',
         OVERTIME: 'Time-Trap Revision'
       };
@@ -5350,6 +5754,7 @@ EXACT V2.2 JSON SCHEMA:
         visitCount,
         mistakeTags,
         mistakeNotes,
+        starred,
         submittedAt: new Date().toISOString(),
         updatedAt: Date.now()
       };
@@ -5595,6 +6000,599 @@ EXACT V2.2 JSON SCHEMA:
       if (mergeDeleteOriginalsCb.checked) scheduleAutoCloudSync();
       mergeModalEl.classList.add('hidden');
       handleLoadTest(bundle.rawTest);
+    });
+
+    /*************************************************************************
+     * 11C. ALL-TIME CROSS-TEST ANALYTICS (MASTER WEAKNESS MAP)
+     *************************************************************************/
+    const masterModalEl = document.getElementById('master-analytics-modal');
+    const masterSubFilterEl = document.getElementById('master-sub-filter');
+    const masterSortSelectEl = document.getElementById('master-sort-select');
+    let cachedMasterData = null;
+
+    function computeAllTimeMasterAnalytics() {
+      const store = getSavedStore();
+      const completed = Object.values(store)
+        .filter(e => e && e.test && e.session && e.session.phase === 'result')
+        .sort((a, b) => (a.session.updatedAt || 0) - (b.session.updatedAt || 0));
+
+      let totalQsAttempted = 0, totalCorrect = 0, totalWrong = 0, totalTimeSec = 0, totalStarred = 0;
+      const bySubject = {};
+      const byChapter = {};
+      const trendPoints = [];
+
+      completed.forEach((entry) => {
+        const test = entry.test;
+        const sess = entry.session;
+        const msA = test.meta?.markingScheme?.A || { correct: 4, incorrect: -1 };
+        const msB = {
+          correct: test.meta?.markingScheme?.B?.correct ?? 4,
+          incorrect: sess.secBNegative ? -1 : (test.meta?.markingScheme?.B?.incorrect ?? 0)
+        };
+
+        let tCorrect = 0, tAtt = 0, tScore = 0;
+        const maxMarks = Math.max(1, Number(test.meta?.totalMarks) || (test.questions.length * 4));
+
+        test.questions.forEach((q) => {
+          const out = getEntryQuestionOutcome(entry, q);
+          const ms = q.section === 'B' ? msB : msA;
+          const idealSec = Number(q.idealTimeSec) || defaultIdealTimeForSubject(q.subject);
+          if (out.starred) totalStarred++;
+          totalTimeSec += out.timeSec;
+
+          if (!bySubject[q.subject]) {
+            bySubject[q.subject] = { subject: q.subject, total: 0, attempted: 0, correct: 0, wrong: 0, time: 0, ideal: 0 };
+          }
+          const subObj = bySubject[q.subject];
+          subObj.total++;
+          subObj.time += out.timeSec;
+          subObj.ideal += idealSec;
+
+          const chKey = `${q.subject}|||${q.topic || 'General'}`;
+          if (!byChapter[chKey]) {
+            byChapter[chKey] = {
+              subject: q.subject, topic: q.topic || 'General',
+              total: 0, attempted: 0, correct: 0, wrong: 0,
+              marksLost: 0, time: 0, ideal: 0,
+              weakQuestions: []
+            };
+          }
+          const ch = byChapter[chKey];
+          ch.total++;
+          ch.time += out.timeSec;
+          ch.ideal += idealSec;
+
+          let qMarks = 0;
+          if (out.result === 'CORRECT') {
+            qMarks = ms.correct;
+            totalQsAttempted++; totalCorrect++;
+            tAtt++; tCorrect++;
+            subObj.attempted++; subObj.correct++;
+            ch.attempted++; ch.correct++;
+          } else if (out.result === 'INCORRECT') {
+            qMarks = ms.incorrect;
+            totalQsAttempted++; totalWrong++;
+            tAtt++;
+            subObj.attempted++; subObj.wrong++;
+            ch.attempted++; ch.wrong++;
+          }
+          tScore += qMarks;
+          ch.marksLost += (ms.correct - qMarks);
+
+          if (out.result !== 'CORRECT' || out.starred) {
+            ch.weakQuestions.push({ ...q });
+          }
+        });
+
+        const scorePct = Math.max(0, Math.min(100, (tScore / maxMarks) * 100));
+        const accPct = tAtt > 0 ? (tCorrect / tAtt) * 100 : 0;
+        trendPoints.push({
+          title: test.meta.title,
+          scorePct,
+          accPct
+        });
+      });
+
+      const chapters = Object.values(byChapter).map(ch => {
+        const accuracy = ch.attempted > 0 ? (ch.correct / ch.attempted) * 100 : null;
+        const avgTime = ch.total > 0 ? ch.time / ch.total : 0;
+        const avgIdeal = ch.total > 0 ? ch.ideal / ch.total : 1;
+        const speedRatio = avgTime / avgIdeal;
+        let diagnosis = { label: 'Moderate', cls: 'bg-blue-100 text-blue-800' };
+        if (ch.attempted === 0) diagnosis = { label: 'Untested', cls: 'bg-slate-200 text-slate-700' };
+        else if (accuracy < 55 || (ch.wrong >= 2 && accuracy < 68)) diagnosis = { label: 'Weak — Revise', cls: 'bg-red-100 text-red-800' };
+        else if (accuracy >= 75 && speedRatio > 1.25) diagnosis = { label: 'Needs Speed', cls: 'bg-amber-100 text-amber-800' };
+        else if (accuracy >= 75) diagnosis = { label: 'Strong', cls: 'bg-emerald-100 text-emerald-800' };
+        return { ...ch, accuracy, avgTime, avgIdeal, speedRatio, diagnosis };
+      });
+
+      const avgScorePct = trendPoints.length > 0
+        ? trendPoints.reduce((s, p) => s + p.scorePct, 0) / trendPoints.length
+        : 0;
+      const overallAcc = totalQsAttempted > 0 ? (totalCorrect / totalQsAttempted) * 100 : 0;
+
+      return {
+        completedCount: completed.length,
+        totalQsAttempted, totalCorrect, totalWrong,
+        overallAcc, avgScorePct, totalTimeSec, totalStarred,
+        subjects: Object.values(bySubject),
+        chapters,
+        trendPoints: trendPoints.slice(-12)
+      };
+    }
+
+    function launchChapterStudyDrill(subject, topic) {
+      if (!cachedMasterData) return;
+      const ch = cachedMasterData.chapters.find(c => c.subject === subject && c.topic === topic);
+      if (!ch || ch.weakQuestions.length === 0) {
+        showToast('No missed or starred questions found for this chapter!', 'info');
+        return;
+      }
+      const deduped = [];
+      const seen = new Set();
+      ch.weakQuestions.forEach(q => {
+        const key = `${q.question.slice(0, 120)}|||${q.answer}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          deduped.push({ ...q, id: deduped.length + 1 });
+        }
+      });
+
+      const drillRaw = {
+        meta: {
+          id: `drill-${subject.toLowerCase().slice(0, 4)}-${Date.now().toString(36)}`,
+          title: `Chapter Drill: ${topic} (${deduped.length} Qs)`,
+          durationMinutes: Math.max(10, Math.round(deduped.length * 2.5)),
+          sectionBAttemptLimit: 9999,
+          markingScheme: {
+            A: { correct: 4, incorrect: -1, unattempted: 0 },
+            B: { correct: 4, incorrect: -1, unattempted: 0 }
+          },
+          tolerance: 0.02
+        },
+        questions: deduped
+      };
+
+      const parsed = parseAndValidateTest(drillRaw);
+      loadedFullTest = parsed;
+      activeTest = parsed;
+      const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {}, starred = {}, studyChecked = {};
+      parsed.questions.forEach(q => {
+        qState[q.id] = { status: 'not_visited', response: null };
+        timeSpentSec[q.id] = 0; visitCount[q.id] = 0;
+        mistakeTags[q.id] = []; mistakeNotes[q.id] = ''; starred[q.id] = false;
+      });
+      qState[1].status = 'not_answered';
+      visitCount[1] = 1;
+
+      session = {
+        testId: parsed.meta.id,
+        selectedSubjects: [...parsed.subjects],
+        customDurationMinutes: parsed.meta.durationMinutes,
+        phase: 'exam',
+        candidateName: nameInput.value.trim() || 'JEE Candidate',
+        currentIndex: 0,
+        timeLeft: parsed.meta.durationMinutes * 60,
+        timeSpent: 0,
+        practiceMode: true,
+        studyMode: true,
+        secBNegative: true,
+        qState, timeSpentSec, visitCount, mistakeTags, mistakeNotes, starred, studyChecked,
+        updatedAt: Date.now()
+      };
+      persistCurrentSession();
+      masterModalEl.classList.add('hidden');
+      showToast(`Started Study Mode drill for "${topic}" (${deduped.length} Qs)!`, 'success');
+      enterExamView();
+    }
+
+    function renderMasterChapterTable() {
+      if (!cachedMasterData) return;
+      const subF = masterSubFilterEl.value;
+      const sortM = masterSortSelectEl.value;
+      let list = cachedMasterData.chapters.filter(c => subF === 'ALL' || c.subject === subF);
+      if (sortM === 'MARKS_LOST') list.sort((a, b) => b.marksLost - a.marksLost);
+      else if (sortM === 'ACCURACY') list.sort((a, b) => (a.accuracy ?? -1) - (b.accuracy ?? -1));
+      else if (sortM === 'SLOWEST') list.sort((a, b) => b.speedRatio - a.speedRatio);
+      else list.sort((a, b) => b.total - a.total);
+
+      const tbody = document.getElementById('master-chap-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400">No chapters match this filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 font-bold text-slate-900">${escapeHtml(c.topic)}</td>
+          <td class="px-2.5 py-2 text-slate-600 font-semibold">${escapeHtml(c.subject)}</td>
+          <td class="px-2 py-2 text-center">${c.total}</td>
+          <td class="px-2 py-2 text-center"><span class="text-emerald-700 font-bold">${c.correct}</span> / <span class="text-red-600 font-bold">${c.wrong}</span></td>
+          <td class="px-2.5 py-2 font-semibold">${c.accuracy !== null ? c.accuracy.toFixed(0) + '%' : '—'}</td>
+          <td class="px-2.5 py-2 font-bold ${c.marksLost > 0 ? 'text-red-600' : 'text-emerald-700'}">${c.marksLost > 0 ? '-' + c.marksLost : '0'}</td>
+          <td class="px-2.5 py-2 font-mono text-[11px]">${formatShortTime(c.avgTime)}/${formatShortTime(c.avgIdeal)}</td>
+          <td class="px-2.5 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.diagnosis.cls}">${c.diagnosis.label}</span></td>
+          <td class="px-3 py-2 text-right">
+            ${c.weakQuestions.length > 0
+              ? `<button type="button" data-drill-sub="${escapeHtml(c.subject)}" data-drill-topic="${escapeHtml(c.topic)}" class="master-drill-btn px-2.5 py-1 rounded-lg bg-[#003366] hover:bg-[#1e3a8a] text-white text-[11px] font-bold transition">Revise (${c.weakQuestions.length}) &rarr;</button>`
+              : `<span class="text-[11px] text-emerald-700 font-bold">Mastered</span>`}
+          </td>
+        </tr>`).join('');
+
+      tbody.querySelectorAll('.master-drill-btn').forEach(btn => {
+        btn.addEventListener('click', () => launchChapterStudyDrill(btn.dataset.drillSub, btn.dataset.drillTopic));
+      });
+    }
+
+    function openMasterAnalyticsModal() {
+      cachedMasterData = computeAllTimeMasterAnalytics();
+      const emptyEl = document.getElementById('master-empty-state');
+      const wrapEl = document.getElementById('master-content-wrap');
+
+      if (cachedMasterData.completedCount === 0) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        masterModalEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+
+      const d = cachedMasterData;
+      document.getElementById('master-kpi-grid').innerHTML = `
+        <div class="bg-[#003366] text-white rounded-2xl p-3.5 shadow-xs">
+          <div class="text-[10px] uppercase font-bold text-blue-200">Completed Tests</div>
+          <div class="text-2xl font-extrabold mt-1">${d.completedCount}</div>
+          <div class="text-[11px] text-blue-200">${d.chapters.length} Chapters Covered</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs">
+          <div class="text-[10px] uppercase font-bold text-slate-500">All-Time Accuracy</div>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">${d.overallAcc.toFixed(1)}%</div>
+          <div class="text-[11px] text-slate-500">${d.totalCorrect}C / ${d.totalWrong}W</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs">
+          <div class="text-[10px] uppercase font-bold text-slate-500">Avg Score %</div>
+          <div class="text-2xl font-extrabold text-[#003366] mt-1">${d.avgScorePct.toFixed(1)}%</div>
+          <div class="text-[11px] text-slate-500">${d.totalQsAttempted} Qs Attempted</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs">
+          <div class="text-[10px] uppercase font-bold text-slate-500">Total Practice Time</div>
+          <div class="text-2xl font-extrabold text-slate-800 mt-1">${formatTime(d.totalTimeSec)}</div>
+          <div class="text-[11px] text-slate-500">Across all tests</div>
+        </div>
+        <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200 shadow-xs">
+          <div class="text-[10px] uppercase font-bold text-amber-800">&#9733; Starred Qs</div>
+          <div class="text-2xl font-extrabold text-amber-900 mt-1">${d.totalStarred}</div>
+          <div class="text-[11px] text-amber-700">Saved for revision</div>
+        </div>`;
+
+      // SVG Trend Chart
+      const pts = d.trendPoints;
+      const W = 500, H = 175, padL = 36, padR = 18, padT = 16, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const stepX = pts.length > 1 ? plotW / (pts.length - 1) : 0;
+      const getX = (i) => pts.length === 1 ? padL + plotW / 2 : padL + i * stepX;
+      const getY = (val) => padT + plotH - (Math.max(0, Math.min(100, val)) / 100) * plotH;
+
+      const gridLines = [0, 25, 50, 75, 100].map(v => {
+        const y = getY(v);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748b">${v}%</text>`;
+      }).join('');
+
+      const scorePoly = pts.map((p, i) => `${getX(i)},${getY(p.scorePct)}`).join(' ');
+      const accPoly = pts.map((p, i) => `${getX(i)},${getY(p.accPct)}`).join(' ');
+      const dotsAndLabels = pts.map((p, i) => {
+        const x = getX(i);
+        return `
+          <circle cx="${x}" cy="${getY(p.scorePct)}" r="4" fill="#1e3a8a"><title>${escapeHtml(p.title)}: Score ${p.scorePct.toFixed(1)}%</title></circle>
+          <circle cx="${x}" cy="${getY(p.accPct)}" r="3.5" fill="#10b981"><title>${escapeHtml(p.title)}: Acc ${p.accPct.toFixed(1)}%</title></circle>
+          <text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#475569">T${i + 1}</text>`;
+      }).join('');
+
+      document.getElementById('master-trend-svg').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+          ${gridLines}
+          ${pts.length > 1 ? `<polyline fill="none" stroke="#1e3a8a" stroke-width="2.4" points="${scorePoly}"/>` : ''}
+          ${pts.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" points="${accPoly}"/>` : ''}
+          ${dotsAndLabels}
+        </svg>`;
+
+      // Subject Aggregate Table
+      document.getElementById('master-sub-tbody').innerHTML = d.subjects.map(s => {
+        const acc = s.attempted > 0 ? `${((s.correct / s.attempted) * 100).toFixed(0)}%` : '—';
+        const avgY = s.total > 0 ? s.time / s.total : 0;
+        const avgI = s.total > 0 ? s.ideal / s.total : 0;
+        return `
+          <tr>
+            <td class="px-2.5 py-2 font-bold text-slate-900">${escapeHtml(s.subject)}</td>
+            <td class="px-2 py-2 text-center"><span class="text-emerald-700 font-bold">${s.correct}</span>/<span class="text-red-600 font-bold">${s.wrong}</span>/${s.total}</td>
+            <td class="px-2 py-2 font-bold text-[#003366]">${acc}</td>
+            <td class="px-2 py-2 text-right font-mono text-[11px]">${formatShortTime(avgY)}/${formatShortTime(avgI)}</td>
+          </tr>`;
+      }).join('');
+
+      masterSubFilterEl.innerHTML = `<option value="ALL">All Subjects</option>` +
+        d.subjects.map(s => `<option value="${escapeHtml(s.subject)}">${escapeHtml(s.subject)}</option>`).join('');
+      masterSortSelectEl.value = 'MARKS_LOST';
+      renderMasterChapterTable();
+      masterModalEl.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-master-analytics').addEventListener('click', openMasterAnalyticsModal);
+    document.getElementById('btn-close-master-analytics').addEventListener('click', () => masterModalEl.classList.add('hidden'));
+    masterModalEl.addEventListener('click', (e) => { if (e.target === masterModalEl) masterModalEl.classList.add('hidden'); });
+    masterSubFilterEl.addEventListener('change', renderMasterChapterTable);
+    masterSortSelectEl.addEventListener('change', renderMasterChapterTable);
+
+    /*************************************************************************
+     * 11D. AUTO FORMULA & REAGENT FLASHCARDS ENGINE
+     *************************************************************************/
+    const fcModalEl = document.getElementById('flashcards-modal');
+    const fcSourceEl = document.getElementById('fc-source-filter');
+    const fcSubjectEl = document.getElementById('fc-subject-filter');
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcGotItCount = 0;
+
+    function buildFlashcardPool() {
+      const store = getSavedStore();
+      const entries = Object.values(store).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
+      const pool = [];
+
+      if (entries.length === 0) {
+        const sampleParsed = parseAndValidateTest(SAMPLE_TEST);
+        sampleParsed.questions.forEach(q => {
+          pool.push({
+            q,
+            testId: null,
+            sourceTitle: 'Sample Deck',
+            result: 'UNATTEMPTED',
+            starred: false,
+            note: '',
+            tags: []
+          });
+        });
+        return pool;
+      }
+
+      const seen = new Set();
+      entries.forEach(entry => {
+        const t = entry.test;
+        t.questions.forEach(q => {
+          const dedupKey = `${q.subject}|||${q.question.slice(0, 100)}|||${q.answer}`;
+          if (seen.has(dedupKey)) return;
+          seen.add(dedupKey);
+          const out = getEntryQuestionOutcome(entry, q);
+          pool.push({
+            q,
+            testId: t.meta.id,
+            sourceTitle: t.meta.title,
+            result: out.result,
+            starred: out.starred,
+            note: out.note,
+            tags: out.tags
+          });
+        });
+      });
+      return pool;
+    }
+
+    function rebuildFlashcardDeck() {
+      const pool = buildFlashcardPool();
+      const srcMode = fcSourceEl.value;
+      const subMode = fcSubjectEl.value;
+
+      // Refresh subject dropdown dynamically
+      const subs = [...new Set(pool.map(c => c.q.subject))];
+      const prevSub = subMode;
+      fcSubjectEl.innerHTML = `<option value="ALL">All Subjects</option>` +
+        subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (subs.includes(prevSub)) fcSubjectEl.value = prevSub;
+
+      fcDeck = pool.filter(card => {
+        if (fcSubjectEl.value !== 'ALL' && card.q.subject !== fcSubjectEl.value) return false;
+        if (srcMode === 'STARRED') return card.starred;
+        if (srcMode === 'MISTAKES_STARRED') return card.result !== 'CORRECT' || card.starred || card.tags.length > 0 || card.note.trim().length > 0;
+        if (srcMode === 'ORGANIC_REAGENTS') {
+          const q = card.q;
+          return q.subject.toLowerCase().includes('chem') && (
+            Boolean(q.reactionScheme) || Boolean(q.smiles) ||
+            (Array.isArray(q.molecules) && q.molecules.length > 0) ||
+            String(q.question + ' ' + q.keyFormula).includes('\\ce{')
+          );
+        }
+        if (srcMode === 'CURRENT_TEST') return activeTest && card.testId === activeTest.meta.id;
+        return true;
+      });
+
+      fcIndex = 0;
+      fcFlipped = false;
+      fcGotItCount = 0;
+      renderCurrentFlashcard();
+    }
+
+    function renderCurrentFlashcard() {
+      const emptyBox = document.getElementById('fc-empty-box');
+      const cardShell = document.getElementById('fc-card-shell');
+      const progBadge = document.getElementById('fc-progress-badge');
+      const gotBadge = document.getElementById('fc-mastered-badge');
+
+      gotBadge.textContent = `${fcGotItCount} Got It`;
+
+      if (fcDeck.length === 0) {
+        progBadge.textContent = '0 / 0';
+        emptyBox.classList.remove('hidden');
+        cardShell.classList.add('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      cardShell.classList.remove('hidden');
+      fcIndex = Math.max(0, Math.min(fcDeck.length - 1, fcIndex));
+      const card = fcDeck[fcIndex];
+      const q = card.q;
+
+      progBadge.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById('fc-card-sub').textContent = q.subject;
+      document.getElementById('fc-card-topic').textContent = q.topic || 'General';
+      const diffEl = document.getElementById('fc-card-diff');
+      diffEl.textContent = q.difficulty;
+      diffEl.className = q.difficulty === 'Easy'
+        ? 'px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-700 font-bold text-[11px]'
+        : q.difficulty === 'Hard'
+          ? 'px-2 py-0.5 rounded border border-red-200 bg-red-50 text-red-700 font-bold text-[11px]'
+          : 'px-2 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-700 font-bold text-[11px]';
+      document.getElementById('fc-card-source').textContent = card.sourceTitle;
+
+      const starBtn = document.getElementById('btn-fc-star');
+      starBtn.innerHTML = card.starred ? '&#9733; Starred' : '&#9734; Star';
+      starBtn.className = card.starred
+        ? 'px-2 py-0.5 rounded-lg border border-amber-400 bg-amber-100 text-amber-900 text-xs font-extrabold transition'
+        : 'px-2 py-0.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-slate-600 text-xs font-bold transition';
+
+      // Front Face
+      document.getElementById('fc-front-q').innerHTML = preprocessInlineSmiles(q.question);
+      const visEl = document.getElementById('fc-front-visual');
+      if (hasQuestionVisuals(q)) {
+        visEl.innerHTML = buildQuestionVisualsHtml(q, false);
+        visEl.classList.remove('hidden');
+      } else {
+        visEl.innerHTML = '';
+        visEl.classList.add('hidden');
+      }
+
+      const tagHintEl = document.getElementById('fc-front-note-hint');
+      if (card.tags.length > 0) {
+        tagHintEl.textContent = `Past Error Tags: ${card.tags.join(', ')}`;
+        tagHintEl.classList.remove('hidden');
+      } else {
+        tagHintEl.classList.add('hidden');
+      }
+
+      // Back Face
+      const formulaEl = document.getElementById('fc-back-formula');
+      if (q.keyFormula) {
+        formulaEl.innerHTML = `<strong>&#9889; Key Formula / Shortcut:</strong> ${preprocessInlineSmiles(q.keyFormula)}`;
+        formulaEl.classList.remove('hidden');
+      } else {
+        formulaEl.classList.add('hidden');
+      }
+
+      const ansEl = document.getElementById('fc-back-answer');
+      if (q.type === 'mcq' && q.options[q.answer - 1] !== undefined) {
+        ansEl.innerHTML = `<div class="font-extrabold text-emerald-900 mb-1">Correct Answer: (${q.answer})</div><div class="flex items-start gap-2">${buildOptionContentHtml(q.options[q.answer - 1], q.answer, false)}</div>`;
+      } else {
+        ansEl.innerHTML = `<strong>Correct Answer:</strong> <span class="font-mono font-extrabold">${escapeHtml(q.answer)}</span>`;
+      }
+
+      const noteEl = document.getElementById('fc-back-note');
+      if (card.note.trim()) {
+        noteEl.innerHTML = `<strong>My Mistake Note:</strong> ${escapeHtml(card.note)}`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      document.getElementById('fc-back-solution').innerHTML = `
+        <div><strong>Solution:</strong> ${preprocessInlineSmiles(q.solution)}</div>
+        ${q.solutionReactionScheme ? `<div class="pt-1">${buildReactionSchemeHtml(q.solutionReactionScheme, false)}</div>` : ''}
+        ${q.solutionSvg ? `<div class="pt-1 flex justify-center">${q.solutionSvg}</div>` : ''}`;
+
+      document.getElementById('fc-back-face').classList.toggle('hidden', !fcFlipped);
+      document.getElementById('btn-fc-flip').textContent = fcFlipped ? 'Hide Answer' : 'Flip / Show Formula';
+      renderMath(cardShell);
+    }
+
+    function openFlashcardsModal(defaultSource = 'MISTAKES_STARRED') {
+      fcSourceEl.value = defaultSource;
+      fcSubjectEl.value = 'ALL';
+      rebuildFlashcardDeck();
+      if (fcDeck.length === 0 && defaultSource !== 'ALL_LIBRARY') {
+        fcSourceEl.value = 'ALL_LIBRARY';
+        rebuildFlashcardDeck();
+      }
+      fcModalEl.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-flashcards').addEventListener('click', () => openFlashcardsModal('MISTAKES_STARRED'));
+    document.getElementById('btn-res-flashcards').addEventListener('click', () => openFlashcardsModal('CURRENT_TEST'));
+    document.getElementById('btn-close-flashcards').addEventListener('click', () => fcModalEl.classList.add('hidden'));
+    fcModalEl.addEventListener('click', (e) => { if (e.target === fcModalEl) fcModalEl.classList.add('hidden'); });
+    fcSourceEl.addEventListener('change', rebuildFlashcardDeck);
+    fcSubjectEl.addEventListener('change', rebuildFlashcardDeck);
+
+    document.getElementById('btn-fc-flip').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-prev').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-next').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-gotit').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcGotItCount++;
+      fcDeck.splice(fcIndex, 1);
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    });
+    document.getElementById('btn-fc-shuffle').addEventListener('click', () => {
+      if (fcDeck.length < 2) return;
+      shuffleInPlace(fcDeck);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+      showToast('Flashcard deck shuffled!', 'info');
+    });
+    document.getElementById('btn-fc-star').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      const card = fcDeck[fcIndex];
+      card.starred = !card.starred;
+      if (card.testId) {
+        const store = getSavedStore();
+        if (store[card.testId]?.session) {
+          if (!store[card.testId].session.starred) store[card.testId].session.starred = {};
+          store[card.testId].session.starred[card.q.id] = card.starred;
+          store[card.testId].session.updatedAt = Date.now();
+          writeSavedStore(store);
+          if (session && activeTest && activeTest.meta.id === card.testId) {
+            if (!session.starred) session.starred = {};
+            session.starred[card.q.id] = card.starred;
+          }
+          scheduleAutoCloudSync();
+        }
+      }
+      renderCurrentFlashcard();
+    });
+
+    // Keyboard shortcuts while Flashcards modal is open
+    window.addEventListener('keydown', (e) => {
+      if (fcModalEl.classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        fcFlipped = !fcFlipped;
+        renderCurrentFlashcard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (fcDeck.length > 0) { fcIndex = (fcIndex + 1) % fcDeck.length; fcFlipped = false; renderCurrentFlashcard(); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (fcDeck.length > 0) { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; renderCurrentFlashcard(); }
+      }
     });
 
     /*************************************************************************
