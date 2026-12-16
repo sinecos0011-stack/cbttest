@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nta-jee-cbt-v2.0-darkpro';
+const CACHE_NAME = 'nta-jee-cbt-v2.0-resume-merge';
 const ASSETS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

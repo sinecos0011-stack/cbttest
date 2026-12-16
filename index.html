@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#003366" />
+  <meta id="meta-theme-color" name="theme-color" content="#2D4D42" />
   <meta name="description" content="NTA JEE (Main) CBT Engine v2.0 — Mock Test Runner, Dedicated Study Mode, Spaced Repetition Flashcards, Organic Chemistry (SMILES + mhchem) &amp; Master Analytics." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -347,6 +347,16 @@
     }
     html.dark #zoom-modal-stage {
       background: #0f172a !important;
+    }
+
+    /* Active Study Tab Pill (Crisp in Both Light & Dark Mode) */
+    .study-tab-active {
+      background-color: #ffffff !important;
+      color: #2D4D42 !important;
+    }
+    html.dark .study-tab-active {
+      background-color: #6FA68F !important;
+      color: #111815 !important;
     }
 
     /* Study Mode Specific Helpers */
@@ -1266,9 +1276,14 @@
 
         <!-- Study Packs Grid -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between px-0.5">
+          <div class="flex items-center justify-between px-0.5 gap-2">
             <h2 class="text-[11px] font-extrabold uppercase tracking-wider study-muted">Saved Study Packs</h2>
-            <span id="study-pack-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--study-accent-soft);color:var(--study-accent)">0 Packs</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-study-merge-packs" type="button" class="px-2.5 py-0.5 rounded-lg study-surface-2 border text-[11px] font-extrabold transition">
+                &#8853; Merge
+              </button>
+              <span id="study-pack-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--study-accent-soft);color:var(--study-accent)">0 Packs</span>
+            </div>
           </div>
           <div id="study-packs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
@@ -1541,6 +1556,59 @@
         <button id="btn-debrief-hub" type="button" class="w-full py-2 rounded-xl study-surface-2 border text-xs font-bold transition">
           Done &rarr; Study Hub
         </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MERGE SAVED STUDY PACKS MODAL -->
+  <div id="study-merge-modal" data-mode="study" class="no-print hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
+    <div class="study-surface border rounded-2xl shadow-2xl max-w-lg w-full max-h-[86vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 study-header flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm">&#8853; Merge Study Packs</h3>
+          <p class="text-[10px] opacity-80">Combine multiple Study Packs into one deduplicated revision pack.</p>
+        </div>
+        <button id="btn-close-study-merge" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold study-muted uppercase text-[10px]">1. Select Packs to Merge</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-smerge-all" type="button" class="px-2 py-0.5 rounded study-surface-2 border text-[10px] font-bold">All</button>
+              <button id="btn-smerge-none" type="button" class="px-2 py-0.5 rounded study-surface-2 border text-[10px] font-bold">Clear</button>
+            </div>
+          </div>
+          <div id="study-merge-pack-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label for="smerge-filter" class="text-[10px] font-extrabold study-muted uppercase">2. Filter Questions</label>
+            <select id="smerge-filter" class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
+              <option value="ALL">All Questions (Deduplicated)</option>
+              <option value="UNMASTERED">Unmastered Only (Not Got It)</option>
+              <option value="STARRED">&#9733; Starred Only</option>
+              <option value="REDO_SHAKY">Re-do &amp; Shaky Only</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="smerge-title" class="text-[10px] font-extrabold study-muted uppercase">3. Merged Pack Title</label>
+            <input id="smerge-title" type="text" placeholder="Merged Revision Pack" class="w-full px-2.5 py-1.5 rounded-lg border text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+          <input id="smerge-remove-orig" type="checkbox" class="accent-emerald-600" />
+          <span>Remove original packs after merging</span>
+        </label>
+
+        <div id="smerge-preview-count" class="text-[11px] font-bold study-muted"></div>
+      </div>
+      <div class="px-4 py-3 border-t flex items-center justify-end gap-2" style="border-color:var(--study-border)">
+        <button id="btn-smerge-save" type="button" class="px-3.5 py-2 rounded-xl study-surface-2 border text-xs font-extrabold transition">Save to Library</button>
+        <button id="btn-smerge-save-start" type="button" class="px-3.5 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Save &amp; Practice &rarr;</button>
       </div>
     </div>
   </div>
@@ -3820,6 +3888,7 @@ EXACT V2.0 JSON SCHEMA:
       const isStudy = viewId === 'view-study-hub' || viewId === 'view-study-runner';
       document.documentElement.dataset.mode = isStudy ? 'study' : 'mock';
       document.body.dataset.mode = isStudy ? 'study' : 'mock';
+      if (typeof syncThemeColorMeta === 'function') syncThemeColorMeta();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -7978,6 +8047,15 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
      *************************************************************************/
     const THEME_STORAGE_KEY = 'nta_cbt_theme_v1';
 
+    function syncThemeColorMeta() {
+      const metaEl = document.getElementById('meta-theme-color') || document.querySelector('meta[name="theme-color"]');
+      if (!metaEl) return;
+      const isStudy = document.documentElement.dataset.mode === 'study';
+      const isDark = document.documentElement.classList.contains('dark');
+      const color = isStudy ? (isDark ? '#15231E' : '#2D4D42') : '#003366';
+      metaEl.setAttribute('content', color);
+    }
+
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
@@ -7986,6 +8064,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         btn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
       });
       try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeColorMeta();
       if (typeof renderSmilesInElement === 'function') {
         renderSmilesInElement(document.body);
       }
@@ -8148,12 +8227,12 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       return meta.leitner[hashStudyQuestion(q)] || null;
     }
     function rateStudyLeitner(q, box) {
-      // box: 1 = Re-do (1d), 2 = Shaky (3d), 3 = Got It (7d)
-      const days = box === 1 ? 1 : (box === 2 ? 3 : 7);
+      // box: 1 = Re-do (due immediately in Due Today!), 2 = Shaky (3d), 3 = Got It (7d)
+      const offsetMs = box === 1 ? 0 : (box === 2 ? 3 : 7) * 24 * 60 * 60 * 1000;
       const meta = getStudyMeta();
       meta.leitner[hashStudyQuestion(q)] = {
         box,
-        nextDue: Date.now() + days * 24 * 60 * 60 * 1000,
+        nextDue: Date.now() + offsetMs,
         updatedAt: Date.now()
       };
       writeStudyMeta(meta);
@@ -8227,12 +8306,13 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       libPanel.classList.toggle('hidden', tab !== 'library');
       fcPanel.classList.toggle('hidden', tab !== 'flashcards');
       if (tab === 'library') {
-        libBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#2D4D42] shadow-xs transition';
-        fcBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition';
+        libBtn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold study-tab-active shadow-xs transition';
+        fcBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition';
+        renderDailyGoalStrip();
         renderStudyHub();
       } else {
-        fcBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#2D4D42] shadow-xs transition';
-        libBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition';
+        fcBtn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold study-tab-active shadow-xs transition';
+        libBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition';
         rebuildStudyFlashcards();
       }
     }
@@ -8277,11 +8357,16 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         return;
       }
 
+      const savedSessions = typeof getStudySessionsMap === 'function' ? getStudySessionsMap() : {};
       grid.innerHTML = filtered.map(pack => {
         const qs = pack.test.questions || [];
         const mastered = qs.filter(q => (meta.leitner[hashStudyQuestion(q)]?.box || 0) >= 3).length;
         const pct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
         const subs = (pack.test.subjects || []).join(' • ');
+        const sess = savedSessions['pack:' + pack.id];
+        const hasResume = sess && (sess.index > 0 || Object.keys(sess.checked || {}).length > 0);
+        const resumeNum = hasResume ? Math.min(qs.length, (sess.index || 0) + 1) : 1;
+        const solvedInSess = hasResume ? Object.keys(sess.checked || {}).length : 0;
         return `
           <div class="study-surface border rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
             <div class="space-y-1.5">
@@ -8289,7 +8374,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
                 <h3 class="text-sm font-extrabold leading-snug">${escapeHtml(pack.test.meta.title)}</h3>
                 <button type="button" data-del-pack="${escapeHtml(pack.id)}" title="Delete Study Pack" class="study-del-pack-btn text-xs study-muted hover:text-red-500 px-1.5 py-0.5 rounded">&times;</button>
               </div>
-              <div class="text-[11px] study-muted font-semibold">${escapeHtml(subs)} &bull; ${qs.length} Qs</div>
+              <div class="text-[11px] study-muted font-semibold">${escapeHtml(subs)} &bull; ${qs.length} Qs${hasResume ? ` &bull; ${solvedInSess} done` : ''}</div>
               <div class="pt-1">
                 <div class="flex items-center justify-between text-[10px] font-bold study-muted mb-1">
                   <span>Mastery</span>
@@ -8300,9 +8385,10 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
                 </div>
               </div>
             </div>
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" data-open-pack="${escapeHtml(pack.id)}" class="study-open-pack-btn flex-1 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Practice &rarr;</button>
-              <button type="button" data-fc-pack="${escapeHtml(pack.id)}" class="study-fc-pack-btn px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#9889;</button>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button type="button" data-open-pack="${escapeHtml(pack.id)}" class="study-open-pack-btn flex-1 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">${hasResume ? `Resume Q${resumeNum} &rarr;` : 'Practice &rarr;'}</button>
+              ${hasResume ? `<button type="button" data-reset-pack="${escapeHtml(pack.id)}" title="Restart from Q1" class="study-reset-pack-btn px-2.5 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#8634;</button>` : ''}
+              <button type="button" data-fc-pack="${escapeHtml(pack.id)}" title="Flashcards" class="study-fc-pack-btn px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#9889;</button>
             </div>
           </div>`;
       }).join('');
@@ -8312,10 +8398,19 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           const p = getStudyPacks()[btn.dataset.openPack];
           if (!p) return;
           startStudyRunnerDeck({
+            deckKey: 'pack:' + p.id,
             title: p.test.meta.title,
             subtitle: `${(p.test.subjects || []).join(' • ')} • Study Pack (${p.test.questions.length} Qs)`,
             questions: p.test.questions
           });
+        });
+      });
+
+      grid.querySelectorAll('.study-reset-pack-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearStudySessionProgress('pack:' + btn.dataset.resetPack);
+          renderStudyHub();
+          showToast('Pack progress reset to Q1.', 'info');
         });
       });
 
@@ -8388,6 +8483,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           const t = entry.fullTest || entry.test;
           studyImportModal.classList.add('hidden');
           startStudyRunnerDeck({
+            deckKey: 'mock:' + m.test.meta.id,
             title: t.meta.title,
             subtitle: `Mock Test in Study Mode (Read-Only) • ${t.questions.length} Qs`,
             questions: t.questions
@@ -8574,8 +8670,38 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     }
 
     // Verified helper bridge for Study Mode (works even when activeTest is null)
+    const STUDY_SESSIONS_KEY = 'nta_cbt_study_sessions_v1';
+    function getStudySessionsMap() {
+      try {
+        const raw = localStorage.getItem(STUDY_SESSIONS_KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        return p && typeof p === 'object' ? p : {};
+      } catch (e) { return {}; }
+    }
+    function saveCurrentStudySessionProgress() {
+      if (!srDeck || !srDeck.deckKey) return;
+      const map = getStudySessionsMap();
+      map[srDeck.deckKey] = {
+        index: srIndex,
+        responses: srResponses,
+        checked: srChecked,
+        times: srTimes,
+        leitnerSession: srLeitnerSession,
+        padNotes: srPadNotes,
+        updatedAt: Date.now()
+      };
+      try { localStorage.setItem(STUDY_SESSIONS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function clearStudySessionProgress(deckKey) {
+      if (!deckKey) return;
+      const map = getStudySessionsMap();
+      delete map[deckKey];
+      try { localStorage.setItem(STUDY_SESSIONS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
     function formatRichText(s) {
-      return preprocessInlineSmiles(String(s ?? ''));
+      const txt = String(s ?? '').replace(/\*([A-Za-z0-9][A-Za-z0-9,\-\s]{0,30})\*/g, '<em>$1</em>');
+      return preprocessInlineSmiles(txt);
     }
     function isResponseCorrect(q, userResp, tol = 0.02) {
       if (userResp === null || userResp === undefined || String(userResp).trim() === '') return false;
@@ -8639,18 +8765,28 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       }, 1000);
     }
 
-    function startStudyRunnerDeck({ title, subtitle, questions }) {
+    function startStudyRunnerDeck({ deckKey = null, title, subtitle, questions, forceRestart = false }) {
       if (!questions || questions.length === 0) {
         showToast('No questions available in this deck yet.', 'info');
         return;
       }
-      srDeck = { title, subtitle, questions };
-      srIndex = 0;
-      srResponses = {};
-      srChecked = {};
-      srTimes = {};
-      srLeitnerSession = {};
-      srPadNotes = {};
+      srDeck = { deckKey, title, subtitle, questions };
+      const saved = (!forceRestart && deckKey) ? getStudySessionsMap()[deckKey] : null;
+      if (saved && typeof saved === 'object') {
+        srIndex = Math.max(0, Math.min(questions.length - 1, Number(saved.index) || 0));
+        srResponses = saved.responses && typeof saved.responses === 'object' ? { ...saved.responses } : {};
+        srChecked = saved.checked && typeof saved.checked === 'object' ? { ...saved.checked } : {};
+        srTimes = saved.times && typeof saved.times === 'object' ? { ...saved.times } : {};
+        srLeitnerSession = saved.leitnerSession && typeof saved.leitnerSession === 'object' ? { ...saved.leitnerSession } : {};
+        srPadNotes = saved.padNotes && typeof saved.padNotes === 'object' ? { ...saved.padNotes } : {};
+      } else {
+        srIndex = 0;
+        srResponses = {};
+        srChecked = {};
+        srTimes = {};
+        srLeitnerSession = {};
+        srPadNotes = {};
+      }
       srRevealStage = 0;
       srStepCursor = 0;
       document.getElementById('sr-deck-title').textContent = title;
@@ -8677,6 +8813,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           srIndex = Number(b.dataset.srIdx);
           srRevealStage = 0;
           srStepCursor = 0;
+          saveCurrentStudySessionProgress();
           renderStudyRunnerQuestion();
         });
       });
@@ -8693,6 +8830,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       srTimes[srIndex] = srQElapsedSec;
       stopStudyQuestionTimer();
       recordDailySolve(hashStudyQuestion(q));
+      saveCurrentStudySessionProgress();
       if (navigator.vibrate) navigator.vibrate(ok ? 12 : [20, 30, 20]);
       renderStudyRunnerQuestion();
     }
@@ -9033,7 +9171,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       document.getElementById('btn-pad-close').addEventListener('click', () => toggleScratchpad(false));
 
       const padTa = document.getElementById('sr-pad-textarea');
-      padTa.addEventListener('input', () => { srPadNotes[srIndex] = padTa.value; });
+      padTa.addEventListener('input', () => { srPadNotes[srIndex] = padTa.value; saveCurrentStudySessionProgress(); });
       document.querySelectorAll('.pad-sym-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const sym = btn.textContent;
@@ -9299,7 +9437,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     });
     document.getElementById('btn-smart-mistakes').addEventListener('click', () => {
       const p = collectAllStudyAndMockQuestions().mockMistakesList;
-      startStudyRunnerDeck({ title: 'Mock Mistakes Harvester', subtitle: `Read-Only • ${p.length} Missed Qs`, questions: p.map(x => x.q) });
+      startStudyRunnerDeck({ deckKey: 'smart:mistakes', title: 'Mock Mistakes Harvester', subtitle: `Read-Only • ${p.length} Missed Qs`, questions: p.map(x => x.q) });
     });
 
     // Import / Use Mock Modal Listeners
@@ -9324,7 +9462,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     document.getElementById('btn-study-load-pasted').addEventListener('click', () => importStudyPackFromText(document.getElementById('study-json-paste').value));
 
     // Runner Navigation & Controls
-    document.getElementById('btn-sr-back').addEventListener('click', () => { stopStudyQuestionTimer(); openStudyHub('library'); });
+    document.getElementById('btn-sr-back').addEventListener('click', () => { stopStudyQuestionTimer(); saveCurrentStudySessionProgress(); openStudyHub('library'); renderDailyGoalStrip(); renderStudyHub(); });
     document.getElementById('btn-sr-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.toggle('hidden'));
     document.getElementById('btn-sr-close-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.add('hidden'));
     document.getElementById('btn-sr-star').addEventListener('click', () => {
@@ -9368,6 +9506,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       srIndex = Math.max(0, Math.min(srDeck.questions.length - 1, srIndex + delta));
       srRevealStage = 0;
       srStepCursor = 0;
+      saveCurrentStudySessionProgress();
       renderStudyRunnerQuestion();
     };
     document.getElementById('btn-sr-prev').addEventListener('click', () => advanceRunner(-1));
@@ -9379,6 +9518,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       rateStudyLeitner(q, box);
       srLeitnerSession[srIndex] = box;
       recordDailySolve(hashStudyQuestion(q));
+      saveCurrentStudySessionProgress();
       if (navigator.vibrate) navigator.vibrate(15);
       showToast(msg, box === 3 ? 'success' : 'info');
       setTimeout(() => advanceRunner(1), 260);
@@ -9449,6 +9589,146 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       else if (e.code === 'ArrowRight') { if (sfcDeck.length) { sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } }
       else if (e.code === 'ArrowLeft') { if (sfcDeck.length) { sfcIndex = (sfcIndex - 1 + sfcDeck.length) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } }
     });
+
+
+    // -----------------------------------------------------------------------
+    // MERGE SAVED STUDY PACKS MODAL CONTROLLER
+    // -----------------------------------------------------------------------
+    const studyMergeModal = document.getElementById('study-merge-modal');
+    let selectedStudyMergeIds = new Set();
+
+    function getFilteredMergedStudyQuestions() {
+      const packs = getStudyPacks();
+      const meta = getStudyMeta();
+      const filterMode = document.getElementById('smerge-filter').value;
+      const seen = new Set();
+      const out = [];
+      selectedStudyMergeIds.forEach(id => {
+        const p = packs[id];
+        if (!p || !p.test || !Array.isArray(p.test.questions)) return;
+        p.test.questions.forEach(q => {
+          const h = hashStudyQuestion(q);
+          if (seen.has(h)) return;
+          const lt = meta.leitner[h];
+          const starred = Boolean(meta.stars[h]?.val);
+          if (filterMode === 'UNMASTERED' && lt && lt.box >= 3) return;
+          if (filterMode === 'STARRED' && !starred) return;
+          if (filterMode === 'REDO_SHAKY' && (!lt || lt.box >= 3)) return;
+          seen.add(h);
+          out.push({ ...q, id: out.length + 1 });
+        });
+      });
+      return out;
+    }
+
+    function updateStudyMergePreview() {
+      const qs = getFilteredMergedStudyQuestions();
+      const el = document.getElementById('smerge-preview-count');
+      if (el) el.textContent = `${selectedStudyMergeIds.size} pack${selectedStudyMergeIds.size === 1 ? '' : 's'} selected • ${qs.length} deduplicated question${qs.length === 1 ? '' : 's'} ready`;
+    }
+
+    function renderStudyMergeList() {
+      const listEl = document.getElementById('study-merge-pack-list');
+      const packs = Object.values(getStudyPacks()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      if (packs.length === 0) {
+        listEl.innerHTML = `<div class="py-4 text-center study-muted">No saved Study Packs yet.</div>`;
+        updateStudyMergePreview();
+        return;
+      }
+      listEl.innerHTML = packs.map(p => {
+        const checked = selectedStudyMergeIds.has(p.id);
+        return `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition" style="background:${checked ? 'var(--study-accent-soft)' : 'var(--study-bg)'};border-color:${checked ? 'var(--study-accent)' : 'var(--study-border)'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" class="smerge-cb accent-emerald-600" value="${escapeHtml(p.id)}" ${checked ? 'checked' : ''} />
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold truncate">${escapeHtml(p.test.meta.title)}</div>
+                <div class="text-[10px] study-muted">${escapeHtml((p.test.subjects || []).join(' • '))} &bull; ${p.test.questions.length} Qs</div>
+              </div>
+            </div>
+          </label>`;
+      }).join('');
+      listEl.querySelectorAll('.smerge-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedStudyMergeIds.add(cb.value);
+          else selectedStudyMergeIds.delete(cb.value);
+          renderStudyMergeList();
+        });
+      });
+      updateStudyMergePreview();
+    }
+
+    function executeStudyPackMerge(openImmediately) {
+      if (selectedStudyMergeIds.size < 2) {
+        showToast('Select at least 2 Study Packs to merge.', 'info');
+        return;
+      }
+      const qs = getFilteredMergedStudyQuestions();
+      if (qs.length === 0) {
+        showToast('No questions match the selected merge filter.', 'info');
+        return;
+      }
+      const titleIn = document.getElementById('smerge-title').value.trim();
+      const title = titleIn || `Merged Study Pack (${qs.length} Qs)`;
+      const packId = 'study-merged-' + Date.now().toString(36);
+      const rawObj = {
+        meta: {
+          id: packId,
+          title,
+          durationMinutes: Math.max(15, Math.round(qs.length * 2)),
+          sectionBAttemptLimit: 9999,
+          markingScheme: { A: { correct: 4, incorrect: -1, unattempted: 0 }, B: { correct: 4, incorrect: -1, unattempted: 0 } },
+          tolerance: 0.02
+        },
+        questions: qs
+      };
+      const parsed = parseAndValidateTest(rawObj);
+      parsed.meta.id = packId;
+      const packs = getStudyPacks();
+      const del = getStudyDeletedTombstones();
+      if (document.getElementById('smerge-remove-orig').checked) {
+        selectedStudyMergeIds.forEach(id => {
+          delete packs[id];
+          del[id] = Date.now();
+          clearStudySessionProgress('pack:' + id);
+        });
+        writeStudyDeletedTombstones(del);
+      }
+      packs[packId] = { id: packId, test: parsed, updatedAt: Date.now() };
+      writeStudyPacks(packs);
+      studyMergeModal.classList.add('hidden');
+      renderStudyHub();
+      showToast(`Merged ${qs.length} Qs into "${title}"!`, 'success');
+      scheduleAutoCloudSync();
+      if (openImmediately) {
+        startStudyRunnerDeck({
+          deckKey: 'pack:' + packId,
+          title: parsed.meta.title,
+          subtitle: `${(parsed.subjects || []).join(' • ')} • Merged Pack (${qs.length} Qs)`,
+          questions: parsed.questions
+        });
+      }
+    }
+
+    document.getElementById('btn-study-merge-packs').addEventListener('click', () => {
+      const packs = Object.values(getStudyPacks());
+      if (packs.length < 2) {
+        showToast('Add at least 2 Study Packs to merge them.', 'info');
+        return;
+      }
+      selectedStudyMergeIds = new Set(packs.map(p => p.id));
+      document.getElementById('smerge-title').value = '';
+      document.getElementById('smerge-remove-orig').checked = false;
+      renderStudyMergeList();
+      studyMergeModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-study-merge').addEventListener('click', () => studyMergeModal.classList.add('hidden'));
+    studyMergeModal.addEventListener('click', (e) => { if (e.target === studyMergeModal) studyMergeModal.classList.add('hidden'); });
+    document.getElementById('btn-smerge-all').addEventListener('click', () => { selectedStudyMergeIds = new Set(Object.keys(getStudyPacks())); renderStudyMergeList(); });
+    document.getElementById('btn-smerge-none').addEventListener('click', () => { selectedStudyMergeIds = new Set(); renderStudyMergeList(); });
+    document.getElementById('smerge-filter').addEventListener('change', updateStudyMergePreview);
+    document.getElementById('btn-smerge-save').addEventListener('click', () => executeStudyPackMerge(false));
+    document.getElementById('btn-smerge-save-start').addEventListener('click', () => executeStudyPackMerge(true));
 
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
