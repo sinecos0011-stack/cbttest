@@ -346,6 +346,7 @@
       #pdf-builder-modal,
       #diagram-zoom-modal,
       #cloud-sync-modal,
+      #merge-tests-modal,
       #toast-container {
         display: none !important;
       }
@@ -782,13 +783,16 @@
             </button>
           </div>
 
-          <!-- Sample Test + Download Strip -->
+          <!-- Sample Test + Merge + Download Strip -->
           <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
             <button id="btn-load-sample" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              &#9654; Try Built-in Sample Test (9 Qs)
+              &#9654; Try Sample Test (9 Qs)
+            </button>
+            <button id="btn-launcher-merge" type="button" class="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-xs sm:text-sm font-bold transition">
+              &#8853; Merge Tests
             </button>
             <button id="btn-download-sample" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition">
-              &#8681; Download v2 Sample JSON
+              &#8681; Sample JSON
             </button>
           </div>
         </div>
@@ -812,6 +816,9 @@
                 </button>
                 <button id="btn-lib-import-backup" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-200/70 border border-slate-300 text-slate-700 text-[11px] font-semibold transition">
                   &#8679; Restore
+                </button>
+                <button id="btn-open-merge-modal" type="button" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-[11px] font-bold transition">
+                  &#8853; Merge
                 </button>
                 <input id="library-import-input" type="file" accept=".json,application/json" class="hidden" />
               </div>
@@ -891,7 +898,7 @@
                   id="slicer-duration-input"
                   type="number"
                   min="5"
-                  max="360"
+                  max="600"
                   step="1"
                   value="180"
                   class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-mono font-bold bg-white text-center"
@@ -999,9 +1006,9 @@
   <!-- ===================================================================== -->
   <!-- VIEW 3: AUTHENTIC NTA CBT EXAM INTERFACE + PRECISION TIME TRACKER     -->
   <!-- ===================================================================== -->
-  <div id="view-exam" class="hidden min-h-screen flex flex-col bg-slate-100">
+  <div id="view-exam" class="hidden h-[100dvh] overflow-hidden flex flex-col bg-slate-100">
     <!-- Top Bar -->
-    <header class="bg-[#003366] text-white sticky top-0 z-30 shadow-md">
+    <header class="bg-[#003366] text-white shrink-0 z-30 shadow-md">
       <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="px-2 py-1 rounded-md bg-white text-[#003366] font-extrabold text-xs tracking-wider shrink-0">NTA CBT</div>
@@ -1044,11 +1051,11 @@
     </header>
 
     <!-- Main Split Layout -->
-    <div class="flex-1 flex relative overflow-hidden">
+    <div class="flex-1 min-h-0 flex relative overflow-hidden">
       <!-- Left: Question Workspace -->
-      <main class="w-full lg:w-[72%] flex flex-col bg-white border-r border-slate-200">
+      <main class="w-full lg:w-[72%] h-full min-h-0 flex flex-col bg-white border-r border-slate-200">
         <!-- Question Header with Subtle Toggleable Live Time on Q -->
-        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="shrink-0 px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <h2 id="q-number-heading" class="text-base sm:text-lg font-extrabold text-[#003366]">Question No. 1</h2>
             <span id="q-section-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800"></span>
@@ -1064,7 +1071,7 @@
         </div>
 
         <!-- Scrollable Question Body -->
-        <div id="question-scroll-area" class="flex-1 overflow-y-auto px-4 sm:px-7 py-5 space-y-5">
+        <div id="question-scroll-area" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-7 py-5 space-y-5">
           <div id="q-text" class="text-slate-900 text-sm sm:text-base leading-relaxed font-medium"></div>
           <div id="q-diagram" class="hidden my-3 p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center justify-center gap-3 overflow-x-auto"></div>
           <div id="mcq-options-container" class="space-y-3 pt-1"></div>
@@ -1109,7 +1116,7 @@
         </div>
 
         <!-- Bottom Action Bar -->
-        <div class="bg-slate-50 border-t border-slate-200 px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="shrink-0 bg-slate-50 border-t border-slate-200 px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-save-next" class="px-4 py-2.5 rounded-xl bg-[#16a34a] hover:bg-green-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">Save &amp; Next</button>
             <button id="btn-clear-resp" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">Clear Response</button>
@@ -1127,7 +1134,7 @@
       <div id="palette-backdrop" class="hidden fixed inset-0 bg-slate-900/50 z-40 lg:hidden"></div>
 
       <!-- Right Panel: NTA Question Palette -->
-      <aside id="palette-sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-80 max-w-[88vw] lg:w-[28%] bg-slate-50 flex flex-col border-l border-slate-200 transform translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <aside id="palette-sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-80 max-w-[88vw] lg:w-[28%] h-full min-h-0 overflow-hidden bg-slate-50 flex flex-col border-l border-slate-200 transform translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
         <div class="p-3.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="palette-avatar" class="w-10 h-10 rounded-full bg-[#003366] text-white font-bold text-sm flex items-center justify-center shrink-0">C</div>
@@ -1152,7 +1159,7 @@
           <span id="palette-secb-badge" class="hidden bg-white/20 px-2 py-0.5 rounded text-[10px]"></span>
         </div>
 
-        <div id="palette-grids-container" class="flex-1 overflow-y-auto p-3.5 space-y-4"></div>
+        <div id="palette-grids-container" class="flex-1 min-h-0 overflow-y-auto p-3 space-y-3.5"></div>
 
         <div class="p-3 bg-white border-t border-slate-200 space-y-2">
           <div class="flex lg:hidden gap-2">
@@ -1622,6 +1629,96 @@
         </button>
         <button id="btn-execute-pdf-print" type="button" class="px-5 py-2 rounded-xl bg-[#003366] hover:bg-[#1e3a8a] text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
           &#128424; Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Merge Multiple Tests Modal -->
+  <div id="merge-tests-modal" class="no-print hidden fixed inset-0 z-[57] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base leading-tight">&#8853; Merge Multiple Tests Into One</h3>
+          <p class="text-[11px] text-blue-200">Combine saved tests and/or multiple .json files into a single mock test with clean Q.1–Q.N numbering.</p>
+        </div>
+        <button id="btn-close-merge-modal" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+        <!-- Source 1: Upload Multiple .json Files -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Upload .json Files to Merge</span>
+            <button id="btn-merge-add-files" type="button" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-xs font-bold transition">
+              + Add .json Files
+            </button>
+            <input id="merge-files-input" type="file" multiple accept=".json,application/json,text/plain" class="hidden" />
+          </div>
+          <div id="merge-uploaded-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Source 2: Saved Tests Library Checklist -->
+        <div class="space-y-2 pt-2 border-t border-slate-200">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. Select from Saved Tests Library</span>
+            <button id="btn-merge-select-all-saved" type="button" class="text-xs font-bold text-[#003366] hover:underline">Toggle All</button>
+          </div>
+          <div id="merge-saved-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Merge Configuration -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+          <div class="sm:col-span-2">
+            <label for="merge-title-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Merged Test Title</label>
+            <input id="merge-title-input" type="text" placeholder="Merged JEE Mock Test" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-semibold bg-white" />
+          </div>
+
+          <div>
+            <label for="merge-duration-input" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Duration (Minutes)</label>
+            <input id="merge-duration-input" type="number" min="5" max="600" value="180" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-mono font-bold bg-white" />
+          </div>
+
+          <div>
+            <label for="merge-secb-limit" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Section B Rule</label>
+            <select id="merge-secb-limit" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-semibold bg-white">
+              <option value="ALL">All Compulsory (No Cap)</option>
+              <option value="5">Standard JEE (Any 5 / subject)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="merge-order-mode" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Question Order</label>
+            <select id="merge-order-mode" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#003366] outline-none text-xs sm:text-sm font-semibold bg-white">
+              <option value="GROUP_SUBJECT">Group by Subject &amp; Section</option>
+              <option value="KEEP_ORDER">Keep Test-by-Test Order</option>
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <label class="w-full flex items-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+              <input id="merge-shuffle-cb" type="checkbox" class="w-4 h-4 accent-[#003366] rounded cursor-pointer" />
+              <span>Shuffle questions inside sections</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Merge Summary -->
+        <div id="merge-summary-box" class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div>
+            <div id="merge-summary-title" class="font-extrabold text-[#003366]">Select at least 2 tests to merge</div>
+            <div id="merge-summary-sub" class="text-slate-600 mt-0.5">Choose from your Saved Library or add .json files above.</div>
+          </div>
+          <span id="merge-summary-badge" class="px-2.5 py-1 rounded-full bg-white border border-blue-200 text-[#003366] font-extrabold">0 Qs</span>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
+        <button id="btn-merge-download-json" type="button" disabled class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-400 text-xs sm:text-sm font-bold cursor-not-allowed transition">
+          &#8681; Download Merged .json
+        </button>
+        <button id="btn-merge-start" type="button" disabled class="px-5 py-2 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition">
+          Start Merged Test &rarr;
         </button>
       </div>
     </div>
@@ -2741,7 +2838,11 @@ EXACT V2.2 JSON SCHEMA:
       const durationMinutes = Number(rawMeta.durationMinutes) > 0 ? Number(rawMeta.durationMinutes) : 180;
       const tolerance = Number(rawMeta.tolerance) >= 0 ? Number(rawMeta.tolerance) : 0.02;
       const rawLimit = rawMeta.sectionBAttemptLimit ?? rawMeta.sectionBMaxAttempt;
-      const sectionBAttemptLimit = Number(rawLimit) > 0 ? Number(rawLimit) : 5;
+      const hasExplicitLimit = rawLimit !== undefined && rawLimit !== null && rawLimit !== '';
+      const parsedLimit = Number(rawLimit);
+      let sectionBAttemptLimit = hasExplicitLimit
+        ? (parsedLimit > 0 ? parsedLimit : 9999)
+        : 5;
 
       const ms = rawMeta.markingScheme || {};
       const markingScheme = {
@@ -2821,6 +2922,11 @@ EXACT V2.2 JSON SCHEMA:
           solutionReactionScheme: q.solutionReactionScheme && typeof q.solutionReactionScheme === 'object' ? q.solutionReactionScheme : null
         };
       });
+
+      if (!hasExplicitLimit) {
+        const maxSecBInAnySub = Math.max(0, ...subjects.map(sub => questions.filter(q => q.subject === sub && q.section === 'B').length));
+        if (maxSecBInAnySub > 10) sectionBAttemptLimit = 9999;
+      }
 
       let computedTotalMarks = 0;
       let totalAttemptable = 0;
@@ -3245,8 +3351,8 @@ EXACT V2.2 JSON SCHEMA:
       }).join('') + `
         <tr class="bg-blue-50 font-extrabold text-[#003366]">
           <td class="px-4 py-2.5">Total (${escapeHtml(meta.scopeLabel)})</td>
-          <td class="px-4 py-2.5">${totalA} MCQs</td>
-          <td class="px-4 py-2.5">${totalB} Numerical (Max ${totalCapB} attemptable)</td>
+          <td class="px-4 py-2.5">${totalA > 0 ? `${totalA} MCQs` : '—'}</td>
+          <td class="px-4 py-2.5">${totalB === 0 ? '—' : (totalCapB < totalB ? `${totalB} Numerical (Attempt any ${totalCapB})` : `${totalB} Numerical`)}</td>
           <td class="px-4 py-2.5 text-right">${meta.totalMarks}</td>
         </tr>`;
 
@@ -3270,7 +3376,7 @@ EXACT V2.2 JSON SCHEMA:
 
     slicerDurationInput.addEventListener('input', () => {
       const val = Number(slicerDurationInput.value);
-      if (!isNaN(val) && val >= 5 && val <= 360) {
+      if (!isNaN(val) && val >= 5 && val <= 600) {
         customDurationMinutes = Math.round(val);
         isDurationManuallyEdited = true;
         refreshInstructionsPreview();
@@ -3307,7 +3413,7 @@ EXACT V2.2 JSON SCHEMA:
 
     startBtn.addEventListener('click', () => {
       if (!declCheckbox.checked || !loadedFullTest || selectedSubjects.length === 0) return;
-      const finalMins = Math.max(5, Math.min(360, Number(slicerDurationInput.value) || customDurationMinutes));
+      const finalMins = Math.max(5, Math.min(600, Number(slicerDurationInput.value) || customDurationMinutes));
       activeTest = buildSlicedTest(loadedFullTest, selectedSubjects, finalMins);
 
       const qState = {}, timeSpentSec = {}, visitCount = {}, mistakeTags = {}, mistakeNotes = {};
@@ -3584,21 +3690,28 @@ EXACT V2.2 JSON SCHEMA:
               : `Section B — Numerical (${secQs.length})`);
         block.innerHTML = `<div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">${label}</div>`;
 
+        const isCompact = subQs.length > 45;
         const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-5 gap-2';
+        grid.className = isCompact ? 'grid grid-cols-6 gap-1.5' : 'grid grid-cols-5 gap-2';
         secQs.forEach(q => {
           const st = session.qState[q.id];
           const globalIdx = activeTest.questions.findIndex(item => item.id === q.id);
+          const isActive = q.id === currentQ.id;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = q.id;
-          btn.className = `nta-badge ${getStatusClass(st.status)} h-9 w-full text-xs cursor-pointer ${q.id === currentQ.id ? 'nta-active-ring' : ''}`;
+          btn.className = `nta-badge ${getStatusClass(st.status)} ${isCompact ? 'h-8 text-[11px]' : 'h-9 text-xs'} w-full cursor-pointer ${isActive ? 'nta-active-ring' : ''}`;
           btn.addEventListener('click', () => { navigateToQuestion(globalIdx); closeMobilePalette(); });
           grid.appendChild(btn);
         });
         block.appendChild(grid);
         gridsContainer.appendChild(block);
       });
+
+      const activeBtn = gridsContainer.querySelector('.nta-active-ring');
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ block: 'nearest' });
+      }
     }
 
     function renderCurrentQuestion() {
@@ -5024,6 +5137,262 @@ EXACT V2.2 JSON SCHEMA:
 
     document.getElementById('btn-retake-test').addEventListener('click', () => { if (loadedFullTest || activeTest) openInstructionsView(loadedFullTest || activeTest); });
     document.getElementById('btn-load-another').addEventListener('click', () => { stopTimer(); renderSavedTestsList(); switchView('view-launcher'); });
+
+    /*************************************************************************
+     * 11B. MERGE MULTIPLE TESTS ENGINE
+     *************************************************************************/
+    const mergeModalEl = document.getElementById('merge-tests-modal');
+    const mergeFilesInput = document.getElementById('merge-files-input');
+    const mergeTitleInput = document.getElementById('merge-title-input');
+    const mergeDurationInput = document.getElementById('merge-duration-input');
+    const mergeSecBLimitEl = document.getElementById('merge-secb-limit');
+    const mergeOrderModeEl = document.getElementById('merge-order-mode');
+    const mergeShuffleCb = document.getElementById('merge-shuffle-cb');
+
+    let mergeUploadedTests = [];
+    let mergeSelectedSavedIds = new Set();
+    let mergeTitleManuallyEdited = false;
+    let mergeDurationManuallyEdited = false;
+
+    function getSelectedMergeSources() {
+      const store = getSavedStore();
+      const sources = [];
+      mergeUploadedTests.forEach((item) => sources.push(item.test));
+      mergeSelectedSavedIds.forEach((id) => {
+        const entry = store[id];
+        if (entry) sources.push(entry.fullTest || entry.test);
+      });
+      return sources;
+    }
+
+    function shuffleInPlace(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildMergedRawTestObject() {
+      const sources = getSelectedMergeSources();
+      if (sources.length < 2) return null;
+
+      const orderMode = mergeOrderModeEl.value;
+      const doShuffle = mergeShuffleCb.checked;
+      const secBChoice = mergeSecBLimitEl.value;
+      const secBLimit = secBChoice === '5' ? 5 : 9999;
+
+      const allQs = [];
+      sources.forEach((src) => {
+        (src.questions || []).forEach((q) => allQs.push({ ...q }));
+      });
+
+      let orderedQs = [];
+      if (orderMode === 'GROUP_SUBJECT') {
+        const subPriority = ['Physics', 'Chemistry', 'Mathematics'];
+        const foundSubs = [];
+        allQs.forEach(q => { if (!foundSubs.includes(q.subject)) foundSubs.push(q.subject); });
+        foundSubs.sort((a, b) => {
+          const ia = subPriority.indexOf(a);
+          const ib = subPriority.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b);
+        });
+        foundSubs.forEach((sub) => {
+          ['A', 'B'].forEach((sec) => {
+            const bucket = allQs.filter(q => q.subject === sub && q.section === sec);
+            if (doShuffle) shuffleInPlace(bucket);
+            orderedQs.push(...bucket);
+          });
+        });
+      } else {
+        orderedQs = doShuffle ? shuffleInPlace([...allQs]) : allQs;
+      }
+
+      // Sequentially renumber Q.1 .. Q.N to avoid duplicate ID collisions
+      const renumberedQs = orderedQs.map((q, idx) => ({ ...q, id: idx + 1 }));
+
+      const baseMs = sources[0]?.meta?.markingScheme || {
+        A: { correct: 4, incorrect: -1, unattempted: 0 },
+        B: { correct: 4, incorrect: -1, unattempted: 0 }
+      };
+
+      const title = mergeTitleInput.value.trim() || `Merged Mock Test (${sources.length} Tests • ${renumberedQs.length} Qs)`;
+      const durationMinutes = Math.max(5, Math.min(600, Number(mergeDurationInput.value) || 180));
+      const slug = `merged-${Date.now().toString(36)}-${renumberedQs.length}q`;
+
+      return {
+        meta: {
+          id: slug,
+          title,
+          durationMinutes,
+          sectionBAttemptLimit: secBLimit,
+          markingScheme: baseMs,
+          tolerance: sources[0]?.meta?.tolerance ?? 0.02
+        },
+        questions: renumberedQs
+      };
+    }
+
+    function renderMergeModalLists() {
+      // 1. Uploaded Files List
+      const upContainer = document.getElementById('merge-uploaded-list');
+      if (mergeUploadedTests.length === 0) {
+        upContainer.innerHTML = `<div class="text-[11px] text-slate-400 italic px-2 py-1.5 bg-slate-50 rounded-lg border border-dashed border-slate-200">No external .json files added yet. Click "+ Add .json Files" to pick 2 or more JSON mock tests.</div>`;
+      } else {
+        upContainer.innerHTML = mergeUploadedTests.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-blue-50/70 border border-blue-200 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 truncate">${escapeHtml(item.test.meta.title)}</div>
+              <div class="text-[11px] text-slate-500">${item.test.questions.length} Qs &bull; ${escapeHtml(item.test.subjects.join(', '))} &bull; ${item.test.meta.durationMinutes}m</div>
+            </div>
+            <button type="button" data-rm-up="${idx}" class="merge-rm-up px-2 py-1 rounded-lg bg-white hover:bg-red-50 border border-slate-300 hover:border-red-300 text-red-600 font-bold text-xs shrink-0">&times;</button>
+          </div>`).join('');
+        upContainer.querySelectorAll('.merge-rm-up').forEach(btn => {
+          btn.addEventListener('click', () => {
+            mergeUploadedTests.splice(Number(btn.dataset.rmUp), 1);
+            renderMergeModalLists();
+          });
+        });
+      }
+
+      // 2. Saved Tests Checklist
+      const store = getSavedStore();
+      const entries = Object.values(store).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
+      const savedContainer = document.getElementById('merge-saved-list');
+      if (entries.length === 0) {
+        savedContainer.innerHTML = `<div class="text-[11px] text-slate-400 italic px-2 py-1.5 bg-slate-50 rounded-lg border border-slate-200">No saved tests in library yet.</div>`;
+      } else {
+        savedContainer.innerHTML = entries.map((entry) => {
+          const t = entry.fullTest || entry.test;
+          const id = entry.test.meta.id;
+          const checked = mergeSelectedSavedIds.has(id);
+          return `
+            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border cursor-pointer transition ${
+              checked ? 'border-[#003366] bg-blue-50/60' : 'border-slate-200 bg-white hover:bg-slate-50'
+            }">
+              <input type="checkbox" data-merge-saved-id="${escapeHtml(id)}" ${checked ? 'checked' : ''} class="merge-saved-cb w-4 h-4 accent-[#003366] rounded cursor-pointer shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-slate-900 text-xs truncate">${escapeHtml(t.meta.title)}</div>
+                <div class="text-[11px] text-slate-500">${t.questions.length} Qs &bull; ${escapeHtml(t.subjects.join(', '))} &bull; ${t.meta.durationMinutes}m</div>
+              </div>
+            </label>`;
+        }).join('');
+        savedContainer.querySelectorAll('.merge-saved-cb').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.dataset.mergeSavedId;
+            if (cb.checked) mergeSelectedSavedIds.add(id);
+            else mergeSelectedSavedIds.delete(id);
+            renderMergeModalLists();
+          });
+        });
+      }
+
+      updateMergeSummaryUI();
+    }
+
+    function updateMergeSummaryUI() {
+      const sources = getSelectedMergeSources();
+      const totalQs = sources.reduce((acc, s) => acc + s.questions.length, 0);
+      const totalMins = Math.min(600, sources.reduce((acc, s) => acc + (s.meta.durationMinutes || 60), 0));
+
+      if (!mergeTitleManuallyEdited && sources.length >= 2) {
+        mergeTitleInput.value = `Merged Mock Test (${sources.length} Tests • ${totalQs} Qs)`;
+      }
+      if (!mergeDurationManuallyEdited && sources.length >= 1) {
+        mergeDurationInput.value = Math.max(5, totalMins);
+      }
+
+      const subCounts = {};
+      sources.forEach(s => s.questions.forEach(q => { subCounts[q.subject] = (subCounts[q.subject] || 0) + 1; }));
+      const breakdown = Object.entries(subCounts).map(([k, v]) => `${k}: ${v}`).join(' • ');
+
+      const ready = sources.length >= 2;
+      document.getElementById('merge-summary-title').textContent = ready
+        ? `Ready to merge ${sources.length} tests (${totalQs} questions)`
+        : `Select at least 2 tests to merge (${sources.length} selected)`;
+      document.getElementById('merge-summary-sub').textContent = breakdown || 'Choose from your Saved Library or add .json files above.';
+      document.getElementById('merge-summary-badge').textContent = `${totalQs} Qs`;
+
+      const startBtnEl = document.getElementById('btn-merge-start');
+      const dlBtnEl = document.getElementById('btn-merge-download-json');
+      startBtnEl.disabled = !ready;
+      dlBtnEl.disabled = !ready;
+      startBtnEl.className = ready
+        ? 'px-5 py-2 rounded-xl bg-[#16a34a] hover:bg-green-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer transition'
+        : 'px-5 py-2 rounded-xl bg-slate-300 text-slate-500 text-xs sm:text-sm font-extrabold cursor-not-allowed transition';
+      dlBtnEl.className = ready
+        ? 'px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer transition'
+        : 'px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-400 text-xs sm:text-sm font-bold cursor-not-allowed transition';
+    }
+
+    function openMergeModal() {
+      mergeUploadedTests = [];
+      mergeSelectedSavedIds = new Set();
+      mergeTitleManuallyEdited = false;
+      mergeDurationManuallyEdited = false;
+      mergeTitleInput.value = '';
+      mergeDurationInput.value = '180';
+      mergeSecBLimitEl.value = 'ALL';
+      mergeOrderModeEl.value = 'GROUP_SUBJECT';
+      mergeShuffleCb.checked = false;
+      renderMergeModalLists();
+      mergeModalEl.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-merge-modal').addEventListener('click', openMergeModal);
+    document.getElementById('btn-launcher-merge').addEventListener('click', openMergeModal);
+    document.getElementById('btn-close-merge-modal').addEventListener('click', () => mergeModalEl.classList.add('hidden'));
+    mergeModalEl.addEventListener('click', (e) => { if (e.target === mergeModalEl) mergeModalEl.classList.add('hidden'); });
+
+    mergeTitleInput.addEventListener('input', () => { mergeTitleManuallyEdited = mergeTitleInput.value.trim().length > 0; });
+    mergeDurationInput.addEventListener('input', () => { mergeDurationManuallyEdited = true; });
+
+    document.getElementById('btn-merge-add-files').addEventListener('click', () => mergeFilesInput.click());
+    mergeFilesInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      let added = 0;
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const parsed = parseAndValidateTest(text);
+          mergeUploadedTests.push({ filename: file.name, test: parsed });
+          added++;
+        } catch (err) {
+          showToast(`Skipped "${file.name}": ${err.message}`, 'error');
+        }
+      }
+      mergeFilesInput.value = '';
+      if (added > 0) {
+        renderMergeModalLists();
+        showToast(`Added ${added} test file${added === 1 ? '' : 's'} to merge list.`, 'success');
+      }
+    });
+
+    document.getElementById('btn-merge-select-all-saved').addEventListener('click', () => {
+      const ids = Object.keys(getSavedStore());
+      if (ids.length === 0) return;
+      if (mergeSelectedSavedIds.size === ids.length) mergeSelectedSavedIds.clear();
+      else ids.forEach(id => mergeSelectedSavedIds.add(id));
+      renderMergeModalLists();
+    });
+
+    document.getElementById('btn-merge-download-json').addEventListener('click', () => {
+      const rawMerged = buildMergedRawTestObject();
+      if (!rawMerged) return;
+      const safeFile = rawMerged.meta.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'merged_mock_test';
+      downloadFile(JSON.stringify(rawMerged, null, 2), `${safeFile}.json`, 'application/json');
+      showToast('Merged test JSON downloaded!', 'success');
+    });
+
+    document.getElementById('btn-merge-start').addEventListener('click', () => {
+      const rawMerged = buildMergedRawTestObject();
+      if (!rawMerged) return;
+      mergeModalEl.classList.add('hidden');
+      handleLoadTest(rawMerged);
+    });
 
     /*************************************************************************
      * 12A. GITHUB GIST CLOUD SYNC & FULL LIBRARY BACKUP / RESTORE

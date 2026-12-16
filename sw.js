@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nta-jee-cbt-v2.5-cleanui';
+const CACHE_NAME = 'nta-jee-cbt-v2.6-merge-fix';
 const APP_SHELL = [
   './',
   './index.html',
