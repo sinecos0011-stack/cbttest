@@ -891,37 +891,31 @@
   <!-- VIEW 1: HOME / JSON LOADER SCREEN                                     -->
   <!-- ===================================================================== -->
   <div id="view-launcher" class="min-h-screen flex flex-col bg-slate-50">
-    <header class="bg-[#003366] text-white shadow-md">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-base tracking-tight">
-            NTA
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">NTA JEE (Main) CBT</h1>
-              <span class="px-2 py-0.5 rounded-full bg-white/15 text-blue-100 text-[10px] font-bold tracking-wider">v2.0</span>
+    <header class="bg-[#003366] text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xs shrink-0">NTA</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">NTA CBT</h1>
+              <span class="px-1.5 py-0.5 rounded-full bg-white/15 text-blue-100 text-[9px] font-bold">v2.0</span>
             </div>
-            <p class="text-[11px] text-blue-200/90">Mock Test Engine &bull; Analytics &amp; Mistake Sheet</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-open-study-hub" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#3B6E5C] hover:bg-[#49846f] text-white border border-emerald-200/30 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
-            <span>&#127807;</span>
-            <span>Study Mode</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-open-study-hub" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#3B6E5C] hover:bg-[#49846f] text-white border border-emerald-200/30 text-[11px] font-extrabold transition inline-flex items-center gap-1">
+            <span>&#127807;</span><span>Study</span>
           </button>
-          <button id="btn-open-master-analytics" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
-            <span>&#128202;</span>
-            <span>Master Analytics</span>
+          <button id="btn-open-master-analytics" type="button" title="Master Analytics" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold transition inline-flex items-center gap-1">
+            <span>&#128202;</span><span class="hidden sm:inline">Analytics</span>
           </button>
-          <button id="btn-open-cloud-sync" type="button" class="px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
-            <span>&#9729;</span>
-            <span id="btn-cloud-sync-label">Cloud Sync</span>
+          <button id="btn-open-cloud-sync" type="button" title="Cloud Sync" class="px-2.5 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 text-[11px] font-extrabold transition inline-flex items-center gap-1">
+            <span>&#9729;</span><span id="btn-cloud-sync-label" class="hidden sm:inline">Sync</span>
           </button>
-          <button id="btn-open-schema-modal" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
-            Prompts &amp; Schema
+          <button id="btn-open-schema-modal" type="button" title="Prompts &amp; Schema" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-semibold transition">
+            Prompts
           </button>
-          <button id="btn-theme-toggle" type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+          <button id="btn-theme-toggle" type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
             &#127769;
           </button>
         </div>
@@ -1035,167 +1029,209 @@
 
 
   <!-- ===================================================================== -->
-  <!-- VIEW 5: DEDICATED STUDY MODE HUB (CALM SAGE / EUCALYPTUS PALETTE)     -->
+  <!-- VIEW 5: DEDICATED STUDY MODE HUB (ANDROID-FIRST COMPACT SAGE THEME)   -->
   <!-- ===================================================================== -->
   <div id="view-study-hub" data-mode="study" class="hidden min-h-screen flex flex-col study-shell">
-    <header class="study-header shadow-md sticky top-0 z-30">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5">
-          <button id="btn-study-back-mock" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
-            &larr; Mock Hub
+    <header class="study-header shadow-sm sticky top-0 z-30">
+      <!-- Slim 1-Row Top Bar -->
+      <div class="max-w-5xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button id="btn-study-back-mock" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold transition shrink-0">
+            &larr; Mock
           </button>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">&#127807; Study Mode</h1>
-              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold tracking-wider">v2.0</span>
-            </div>
-            <p class="text-[11px] opacity-80 hidden sm:block">Untimed Practice &bull; Spaced Repetition &bull; Flashcards &bull; Separate Library</p>
+          <div class="flex items-center gap-1 min-w-0">
+            <span class="text-sm font-extrabold truncate">&#127807; Study</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white/15 text-[9px] font-bold shrink-0">v2.0</span>
           </div>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button id="btn-study-cloud-sync" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1.5">
-            <span>&#9729;</span>
-            <span id="study-cloud-sync-label">Sync</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-study-timer-toggle" type="button" title="Study Focus Timer" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-extrabold font-mono transition inline-flex items-center gap-1">
+            <span>&#9201;</span><span id="study-timer-pill-text">25:00</span>
           </button>
-          <button id="btn-study-open-prompts" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
-            Prompts
+          <button id="btn-study-cloud-sync" type="button" title="Cloud Sync" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-bold transition inline-flex items-center gap-1">
+            <span>&#9729;</span><span id="study-cloud-sync-label" class="hidden sm:inline">Sync</span>
           </button>
-          <button type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+          <button type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
             &#127769;
           </button>
         </div>
       </div>
 
-      <!-- Segmented 2-Tab Navigation Bar -->
-      <div class="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-2">
-        <button id="study-tab-library" type="button" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#2D4D42] shadow-xs transition">
-          &#128218; Study Library
-        </button>
-        <button id="study-tab-flashcards" type="button" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
-          &#9889; Flashcards
+      <!-- Collapsible Study Timer Bar (Pomodoro / Stopwatch) -->
+      <div id="study-timer-drawer" class="hidden border-t border-white/15 bg-black/15">
+        <div class="max-w-5xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1">
+            <button type="button" data-timer-mode="25" class="study-tm-mode px-2 py-1 rounded-md bg-white text-[#2D4D42] font-extrabold text-[11px]">25m</button>
+            <button type="button" data-timer-mode="50" class="study-tm-mode px-2 py-1 rounded-md bg-white/10 text-white font-bold text-[11px]">50m</button>
+            <button type="button" data-timer-mode="up" class="study-tm-mode px-2 py-1 rounded-md bg-white/10 text-white font-bold text-[11px]">Stopwatch</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="study-timer-big" class="font-mono font-extrabold text-sm tracking-wider px-1">25:00</span>
+            <button id="btn-study-timer-start" type="button" class="px-2.5 py-1 rounded-md bg-emerald-300 text-slate-950 font-extrabold text-[11px]">Start</button>
+            <button id="btn-study-timer-reset" type="button" class="px-2 py-1 rounded-md bg-white/15 text-white font-bold text-[11px]">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 1-Row Tab Bar -->
+      <div class="max-w-5xl mx-auto px-3 pb-2 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <button id="study-tab-library" type="button" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-[#2D4D42] shadow-xs transition">
+            &#128218; Library
+          </button>
+          <button id="study-tab-flashcards" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition">
+            &#9889; Flashcards
+          </button>
+          <button id="btn-study-open-traps" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition">
+            &#128204; Traps
+          </button>
+        </div>
+        <button id="btn-study-open-prompts" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold transition">
+          Prompts
         </button>
       </div>
     </header>
 
-    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+    <main class="max-w-5xl w-full mx-auto px-3 py-3.5 flex-1">
       <!-- TAB 1: STUDY LIBRARY -->
-      <div id="study-panel-library" class="space-y-5">
-        <!-- Smart Decks Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button id="btn-smart-due" type="button" class="study-surface border rounded-2xl p-4 text-left hover:shadow-md transition flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider study-muted">Spaced Repetition</div>
-              <div class="text-sm sm:text-base font-extrabold mt-0.5">&#128257; Due Today</div>
-              <div id="smart-due-sub" class="text-[11px] study-muted mt-0.5">0 questions due</div>
-            </div>
-            <span id="smart-due-count" class="px-3 py-1.5 rounded-xl text-sm font-extrabold" style="background:var(--study-accent-soft);color:var(--study-accent)">0</span>
-          </button>
-
-          <button id="btn-smart-starred" type="button" class="study-surface border rounded-2xl p-4 text-left hover:shadow-md transition flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider study-muted">Bookmarked</div>
-              <div class="text-sm sm:text-base font-extrabold mt-0.5">&#9733; Starred Qs</div>
-              <div id="smart-starred-sub" class="text-[11px] study-muted mt-0.5">Across Study &amp; Mock</div>
-            </div>
-            <span id="smart-starred-count" class="px-3 py-1.5 rounded-xl text-sm font-extrabold" style="background:var(--study-warn-bg);color:var(--study-warn)">0</span>
-          </button>
-
-          <button id="btn-smart-mistakes" type="button" class="study-surface border rounded-2xl p-4 text-left hover:shadow-md transition flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider study-muted">Read-Only Harvester</div>
-              <div class="text-sm sm:text-base font-extrabold mt-0.5">&#127919; Mock Mistakes</div>
-              <div id="smart-mistakes-sub" class="text-[11px] study-muted mt-0.5">Wrong &amp; Unattempted</div>
-            </div>
-            <span id="smart-mistakes-count" class="px-3 py-1.5 rounded-xl text-sm font-extrabold" style="background:var(--study-wrong-bg);color:var(--study-wrong)">0</span>
+      <div id="study-panel-library" class="space-y-3.5">
+        <!-- Slim Daily Goal & Streak Strip -->
+        <div class="study-surface border rounded-xl px-3 py-2 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="daily-streak-badge" class="text-xs font-extrabold">&#128293; 0d</span>
+            <span class="opacity-30">&bull;</span>
+            <button id="btn-daily-goal-edit" type="button" title="Tap to change daily target" class="text-xs font-bold study-muted hover:underline">
+              <span id="daily-solved-text">0 / 20 Qs</span>
+            </button>
+          </div>
+          <div class="flex-1 max-w-[180px] h-1.5 rounded-full overflow-hidden" style="background:var(--study-surface-2)">
+            <div id="daily-goal-bar" class="h-full rounded-full transition-all duration-300" style="width:0%;background:var(--study-accent)"></div>
+          </div>
+          <button id="btn-10q-sprint" type="button" class="px-2.5 py-1 rounded-lg study-btn-primary text-[11px] font-extrabold shrink-0 transition">
+            &#9889; 10-Q Sprint
           </button>
         </div>
 
-        <!-- Filter & Action Toolbar -->
-        <div class="study-surface border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-1.5" id="study-subject-pills">
-            <button type="button" data-study-sub="ALL" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-extrabold study-btn-primary transition">All</button>
-            <button type="button" data-study-sub="Physics" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition">Physics</button>
-            <button type="button" data-study-sub="Chemistry" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition">Chemistry</button>
-            <button type="button" data-study-sub="Mathematics" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition">Maths</button>
+        <!-- Compact 3-Column Smart Decks Strip (Fits in 1 row on Android!) -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btn-smart-due" type="button" class="study-surface border rounded-xl p-2.5 text-left hover:shadow-sm transition flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs">&#128257;</span>
+              <span id="smart-due-count" class="px-2 py-0.5 rounded-lg text-xs font-extrabold" style="background:var(--study-accent-soft);color:var(--study-accent)">0</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Due Today</div>
+              <div id="smart-due-sub" class="text-[10px] study-muted truncate">Leitner queue</div>
+            </div>
+          </button>
+
+          <button id="btn-smart-starred" type="button" class="study-surface border rounded-xl p-2.5 text-left hover:shadow-sm transition flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs">&#9733;</span>
+              <span id="smart-starred-count" class="px-2 py-0.5 rounded-lg text-xs font-extrabold" style="background:var(--study-warn-bg);color:var(--study-warn)">0</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Starred</div>
+              <div id="smart-starred-sub" class="text-[10px] study-muted truncate">Bookmarked</div>
+            </div>
+          </button>
+
+          <button id="btn-smart-mistakes" type="button" class="study-surface border rounded-xl p-2.5 text-left hover:shadow-sm transition flex flex-col justify-between gap-1">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs">&#127919;</span>
+              <span id="smart-mistakes-count" class="px-2 py-0.5 rounded-lg text-xs font-extrabold" style="background:var(--study-wrong-bg);color:var(--study-wrong)">0</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Mistakes</div>
+              <div id="smart-mistakes-sub" class="text-[10px] study-muted truncate">From Mocks</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Clean 2-Row Filter & Action Toolbar (Zero Awkward Whitespace on Android!) -->
+        <div class="study-surface border rounded-xl p-2.5 space-y-2">
+          <div class="flex items-center gap-1.5">
+            <input id="study-search-input" type="text" placeholder="Search study packs..." class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+            <button id="btn-study-add-pack" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold study-btn-primary shrink-0 transition">
+              + JSON
+            </button>
+            <button id="btn-study-use-mock" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold study-surface-2 border shrink-0 transition">
+              &#128229; Mock
+            </button>
           </div>
-          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
-            <input id="study-search-input" type="text" placeholder="Search study packs..." class="px-3 py-1.5 rounded-xl border text-xs outline-none w-full sm:w-48" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
-            <button id="btn-study-add-pack" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold study-btn-primary shadow-xs transition">
-              + Add Study JSON
-            </button>
-            <button id="btn-study-use-mock" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold study-surface-2 border transition">
-              &#128229; Use Mock Test
-            </button>
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" id="study-subject-pills">
+            <button type="button" data-study-sub="ALL" class="study-sub-pill px-3 py-1 rounded-lg text-xs font-extrabold study-btn-primary shrink-0 transition">All</button>
+            <button type="button" data-study-sub="Physics" class="study-sub-pill px-3 py-1 rounded-lg text-xs font-bold study-surface-2 shrink-0 transition">Physics</button>
+            <button type="button" data-study-sub="Chemistry" class="study-sub-pill px-3 py-1 rounded-lg text-xs font-bold study-surface-2 shrink-0 transition">Chemistry</button>
+            <button type="button" data-study-sub="Mathematics" class="study-sub-pill px-3 py-1 rounded-lg text-xs font-bold study-surface-2 shrink-0 transition">Maths</button>
           </div>
         </div>
 
         <!-- Study Packs Grid -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider study-muted">Saved Study Packs (Synced Separately from Mock Tests)</h2>
-            <span id="study-pack-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:var(--study-accent-soft);color:var(--study-accent)">0 Packs</span>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-[11px] font-extrabold uppercase tracking-wider study-muted">Saved Study Packs</h2>
+            <span id="study-pack-count-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:var(--study-accent-soft);color:var(--study-accent)">0 Packs</span>
           </div>
-          <div id="study-packs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          <div id="study-packs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </div>
 
       <!-- TAB 2: EMBEDDED FLASHCARDS STUDIO -->
-      <div id="study-panel-flashcards" class="hidden max-w-3xl mx-auto space-y-4">
-        <div class="study-surface border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="sfc-source-filter" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
-              <option value="DUE_STARRED">Due Today &amp; &#9733; Starred</option>
-              <option value="STUDY_PACKS">Study Library Packs</option>
-              <option value="MOCK_MISTAKES">Mock Test Mistakes</option>
+      <div id="study-panel-flashcards" class="hidden max-w-3xl mx-auto space-y-3">
+        <div class="study-surface border rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="sfc-source-filter" class="px-2 py-1.5 rounded-lg border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
+              <option value="DUE_STARRED">Due &amp; &#9733; Starred</option>
+              <option value="STUDY_PACKS">Study Packs</option>
+              <option value="MOCK_MISTAKES">Mock Mistakes</option>
               <option value="ORGANIC_REAGENTS">Organic &amp; Reagents</option>
-              <option value="ALL_COMBINED">All Study + Mock Qs</option>
-              <option value="CURRENT_TEST">Current / Selected Test</option>
+              <option value="ALL_COMBINED">All Study + Mock</option>
+              <option value="CURRENT_TEST">Current Test</option>
             </select>
-            <select id="sfc-subject-filter" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
+            <select id="sfc-subject-filter" class="px-2 py-1.5 rounded-lg border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
               <option value="ALL">All Subjects</option>
             </select>
-            <button id="btn-sfc-shuffle" type="button" class="px-3 py-1.5 rounded-xl study-surface-2 border text-xs font-bold transition">&#128256; Shuffle</button>
+            <button id="btn-sfc-shuffle" type="button" class="px-2.5 py-1.5 rounded-lg study-surface-2 border text-xs font-bold transition">&#128256;</button>
           </div>
           <div class="flex items-center gap-2 text-xs font-bold study-muted">
-            <span id="sfc-counter">Card 0 / 0</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px]" style="background:var(--study-correct-bg);color:var(--study-correct)" id="sfc-gotit-badge">Mastered: 0</span>
+            <span id="sfc-counter">0 / 0</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px]" style="background:var(--study-correct-bg);color:var(--study-correct)" id="sfc-gotit-badge">Mastered: 0</span>
           </div>
         </div>
 
-        <div id="sfc-empty-state" class="hidden study-surface border rounded-2xl py-12 px-6 text-center space-y-2">
+        <div id="sfc-empty-state" class="hidden study-surface border rounded-2xl py-10 px-5 text-center space-y-2">
           <div class="text-2xl">&#9889;</div>
           <div class="text-sm font-extrabold">No flashcards match this filter</div>
-          <p class="text-xs study-muted max-w-sm mx-auto">Add a Study JSON pack, import a Mock Test, or switch the filter above to "All Study + Mock Qs".</p>
+          <p class="text-xs study-muted max-w-sm mx-auto">Add a Study JSON pack, use a Mock Test, or switch filter to "All Study + Mock".</p>
         </div>
 
-        <div id="sfc-stage" class="space-y-3.5">
-          <div id="sfc-card" class="study-surface border rounded-2xl shadow-sm p-5 sm:p-6 min-h-[290px] flex flex-col justify-between cursor-pointer transition">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color:var(--study-border)">
+        <div id="sfc-stage" class="space-y-2.5">
+          <div id="sfc-card" class="study-surface border rounded-2xl shadow-sm p-4 sm:p-6 min-h-[260px] flex flex-col justify-between cursor-pointer transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style="border-color:var(--study-border)">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span id="sfc-side-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background:var(--study-accent-soft);color:var(--study-accent)">Front &bull; Question</span>
+                <span id="sfc-side-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background:var(--study-accent-soft);color:var(--study-accent)">Front</span>
                 <span id="sfc-meta-badge" class="text-[11px] font-semibold study-muted"></span>
               </div>
               <button id="btn-sfc-star" type="button" class="px-2.5 py-1 rounded-lg border text-xs font-bold transition">&#9734; Star</button>
             </div>
-            <div id="sfc-body" class="py-4 text-sm leading-relaxed space-y-3"></div>
-            <div class="pt-2.5 border-t flex items-center justify-between text-[11px] study-muted" style="border-color:var(--study-border)">
-              <span id="sfc-source-label" class="truncate max-w-[260px]"></span>
-              <span>Tap card or press <kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]">Space</kbd> to flip</span>
+            <div id="sfc-body" class="py-3.5 text-sm leading-relaxed space-y-3"></div>
+            <div class="pt-2 border-t flex items-center justify-between text-[10px] study-muted" style="border-color:var(--study-border)">
+              <span id="sfc-source-label" class="truncate max-w-[180px]"></span>
+              <span>Tap card to flip &bull; Swipe &larr;/&rarr;</span>
             </div>
           </div>
 
-          <!-- Flashcard Controls + 3-Button Leitner -->
-          <div class="study-surface border rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <button id="btn-sfc-prev" type="button" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&larr; Prev</button>
-              <button id="btn-sfc-flip" type="button" class="px-4 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Flip Card</button>
-              <button id="btn-sfc-next" type="button" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">Next &rarr;</button>
+          <div class="study-surface border rounded-xl p-2.5 space-y-2">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-sfc-prev" type="button" class="py-2 rounded-lg study-surface-2 border text-xs font-bold transition">&larr; Prev</button>
+              <button id="btn-sfc-flip" type="button" class="py-2 rounded-lg study-btn-primary text-xs font-extrabold transition">Flip</button>
+              <button id="btn-sfc-next" type="button" class="py-2 rounded-lg study-surface-2 border text-xs font-bold transition">Next &rarr;</button>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="btn-sfc-redo" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-wrong-bg);color:var(--study-wrong);border-color:var(--study-border)">Re-do (1d)</button>
-              <button id="btn-sfc-shaky" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">Shaky (3d)</button>
-              <button id="btn-sfc-gotit" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Got It (7d)</button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-sfc-redo" type="button" class="py-2 rounded-lg text-xs font-bold border transition" style="background:var(--study-wrong-bg);color:var(--study-wrong);border-color:var(--study-border)">Re-do (1d)</button>
+              <button id="btn-sfc-shaky" type="button" class="py-2 rounded-lg text-xs font-bold border transition" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">Shaky (3d)</button>
+              <button id="btn-sfc-gotit" type="button" class="py-2 rounded-lg text-xs font-bold border transition" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Got It (7d)</button>
             </div>
           </div>
         </div>
@@ -1204,36 +1240,36 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 6: FULL-FOCUS STUDY PRACTICE RUNNER (UNTIMED + SCRATCHPAD)       -->
+  <!-- VIEW 6: FULL-FOCUS STUDY PRACTICE RUNNER (INSTANT TAP + SWIPE + PAD)  -->
   <!-- ===================================================================== -->
   <div id="view-study-runner" data-mode="study" class="hidden min-h-screen flex flex-col study-shell">
-    <header class="study-header shadow-md sticky top-0 z-30">
-      <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <button id="btn-sr-back" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition shrink-0">
-            &larr; Study Hub
+    <header class="study-header shadow-sm sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button id="btn-sr-back" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition shrink-0">
+            &larr;
           </button>
           <div class="min-w-0">
             <div id="sr-deck-title" class="text-xs sm:text-sm font-extrabold truncate">Study Session</div>
-            <div id="sr-deck-sub" class="text-[10px] opacity-80 truncate">Untimed Active Recall</div>
+            <div id="sr-deck-sub" class="text-[10px] opacity-75 truncate hidden sm:block">Swipe &larr;/&rarr; to navigate</div>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-sr-jump" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold transition">
-            Q <span id="sr-q-counter">1 / 1</span> &#9662;
+        <div class="flex items-center gap-1 shrink-0">
+          <span id="sr-speed-pulse" title="Time on this question" class="px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-emerald-50 text-emerald-800">00:00</span>
+          <button id="btn-sr-jump" type="button" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-extrabold transition">
+            <span id="sr-q-counter">1/1</span> &#9662;
           </button>
-          <button id="btn-sr-star" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
-            &#9734; Star
+          <button id="btn-sr-star" type="button" title="Star Question" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#9734;
           </button>
-          <button id="btn-sr-scratchpad" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
-            &#9999;&#65039; Pad
+          <button id="btn-sr-scratchpad" type="button" title="Rough-Work Pad (Draw / Text)" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#9999;&#65039;
           </button>
-          <button type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+          <button type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
             &#127769;
           </button>
         </div>
       </div>
-      <!-- Thin Progress Bar -->
       <div class="w-full h-1 bg-black/15">
         <div id="sr-progress-bar" class="h-full transition-all duration-200" style="width:0%;background:#a7f3d0"></div>
       </div>
@@ -1241,31 +1277,31 @@
 
     <!-- Collapsible Question Jump Drawer -->
     <div id="sr-jump-drawer" class="hidden border-b study-surface" style="border-color:var(--study-border)">
-      <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="max-w-5xl mx-auto px-3 py-2.5">
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider study-muted">Jump to Question</span>
           <button id="btn-sr-close-jump" type="button" class="text-xs font-bold study-muted hover:underline">Hide</button>
         </div>
-        <div id="sr-jump-grid" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto"></div>
+        <div id="sr-jump-grid" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
       </div>
     </div>
 
-    <main class="max-w-5xl w-full mx-auto px-4 py-5 flex-1 relative">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Main Question Stage -->
-        <div id="sr-main-col" class="lg:col-span-12 space-y-4">
-          <div class="study-surface border rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color:var(--study-border)">
+    <main class="max-w-5xl w-full mx-auto px-3 py-3.5 flex-1 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+        <!-- Main Question Stage (Swipeable Left/Right) -->
+        <div id="sr-main-col" class="lg:col-span-12 space-y-3">
+          <div id="sr-q-card" class="study-surface border rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5 select-text">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 border-b" style="border-color:var(--study-border)">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span id="sr-q-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold" style="background:var(--study-accent-soft);color:var(--study-accent)">Q1</span>
-                <span id="sr-q-subject" class="px-2.5 py-0.5 rounded-lg text-xs font-bold study-surface-2">Subject</span>
-                <span id="sr-q-topic" class="text-xs font-semibold study-muted">Topic</span>
+                <span id="sr-q-badge" class="px-2 py-0.5 rounded-md text-xs font-extrabold" style="background:var(--study-accent-soft);color:var(--study-accent)">Q1</span>
+                <span id="sr-q-subject" class="px-2 py-0.5 rounded-md text-[11px] font-bold study-surface-2">Subject</span>
+                <span id="sr-q-topic" class="text-[11px] font-semibold study-muted">Topic</span>
               </div>
-              <span id="sr-leitner-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+              <span id="sr-leitner-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
             </div>
 
-            <!-- Saved Trap Note Callout (Visible on Review) -->
-            <div id="sr-trap-banner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs font-semibold flex items-start gap-2" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">
+            <!-- Saved Trap Note Callout -->
+            <div id="sr-trap-banner" class="hidden rounded-xl px-3 py-2 border text-xs font-semibold flex items-start gap-2" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">
               <span>&#9888;&#65039;</span>
               <span id="sr-trap-banner-text"></span>
             </div>
@@ -1273,72 +1309,143 @@
             <!-- Question Stem + Diagrams -->
             <div id="sr-q-stem" class="text-sm sm:text-base leading-relaxed space-y-3"></div>
 
-            <!-- Options / Numerical Input -->
-            <div id="sr-options-area" class="space-y-2.5 pt-1"></div>
+            <!-- Options (Instant Evaluation on Tap!) / Numerical Input -->
+            <div id="sr-options-area" class="space-y-2 pt-0.5"></div>
 
-            <!-- Instant Check Feedback -->
-            <div id="sr-check-feedback" class="hidden rounded-xl p-3.5 border text-xs sm:text-sm font-bold"></div>
+            <!-- Instant Check Feedback Banner -->
+            <div id="sr-check-feedback" class="hidden rounded-xl p-3 border text-xs sm:text-sm font-bold"></div>
 
             <!-- Progressive 3-Stage Solution Reveal Box -->
-            <div id="sr-reveal-box" class="hidden rounded-xl p-4 border space-y-3 text-xs sm:text-sm" style="background:var(--study-bg);border-color:var(--study-border)">
+            <div id="sr-reveal-box" class="hidden rounded-xl p-3.5 border space-y-2.5 text-xs sm:text-sm" style="background:var(--study-bg);border-color:var(--study-border)">
               <div id="sr-hint-section" class="hidden space-y-1">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--study-warn)">&#128161; Formula / Concept Hint</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--study-warn)">&#128161; Formula / Concept Hint</div>
                 <div id="sr-hint-content" class="leading-relaxed"></div>
               </div>
               <div id="sr-step-section" class="hidden space-y-1.5 pt-2 border-t" style="border-color:var(--study-border)">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--study-accent)">&#129692; Step-by-Step Reveal</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--study-accent)">&#129692; Step-by-Step Reveal</div>
                 <div id="sr-step-content" class="leading-relaxed space-y-2"></div>
               </div>
             </div>
 
             <!-- 1-Line Trap / Shortcut Micro-Note -->
-            <div class="pt-3 border-t flex flex-col sm:flex-row items-stretch sm:items-center gap-2" style="border-color:var(--study-border)">
-              <input id="sr-trap-input" type="text" placeholder="Add 1-line trap / shortcut note (e.g., watch sign of W, hydride shift)..." class="flex-1 px-3 py-2 rounded-xl border text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
-              <button id="btn-sr-save-trap" type="button" class="px-3.5 py-2 rounded-xl study-surface-2 border text-xs font-bold transition shrink-0">Save Note</button>
+            <div class="pt-2.5 border-t flex items-center gap-1.5" style="border-color:var(--study-border)">
+              <input id="sr-trap-input" type="text" placeholder="1-line trap / shortcut note..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+              <button id="btn-sr-save-trap" type="button" class="px-3 py-1.5 rounded-lg study-surface-2 border text-xs font-bold transition shrink-0">Save</button>
             </div>
           </div>
 
-          <!-- Action Bar -->
-          <div class="study-surface border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btn-sr-check" type="button" class="px-4 py-2 rounded-xl study-btn-primary text-xs sm:text-sm font-extrabold shadow-xs transition">
-                &#10003; Check Answer
-              </button>
-              <button id="btn-sr-reveal" type="button" class="px-3.5 py-2 rounded-xl study-surface-2 border text-xs sm:text-sm font-bold transition">
-                &#128161; Formula Hint
-              </button>
+          <!-- Clean Compact 2-Row Action Card (Prev & Next UP on Row 1, No Check Answer button!) -->
+          <div class="study-surface border rounded-2xl p-2.5 space-y-2">
+            <div class="grid grid-cols-12 gap-1.5">
+              <button id="btn-sr-prev" type="button" class="col-span-3 py-2 rounded-xl study-surface-2 border text-xs font-extrabold transition">&larr; Prev</button>
+              <button id="btn-sr-reveal" type="button" class="col-span-6 py-2 rounded-xl study-surface-2 border text-xs font-extrabold transition">&#128161; Formula Hint</button>
+              <button id="btn-sr-next" type="button" class="col-span-3 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Next &rarr;</button>
             </div>
-
-            <!-- 3-Button Leitner + Prev/Next -->
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btn-sr-redo" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-wrong-bg);color:var(--study-wrong);border-color:var(--study-border)">Re-do (1d)</button>
-              <button id="btn-sr-shaky" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">Shaky (3d)</button>
-              <button id="btn-sr-gotit" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Got It (7d)</button>
-              <span class="mx-1 opacity-30">|</span>
-              <button id="btn-sr-prev" type="button" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&larr;</button>
-              <button id="btn-sr-next" type="button" class="px-3.5 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Next &rarr;</button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-sr-redo" type="button" class="py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-wrong-bg);color:var(--study-wrong);border-color:var(--study-border)">Re-do (1d)</button>
+              <button id="btn-sr-shaky" type="button" class="py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">Shaky (3d)</button>
+              <button id="btn-sr-gotit" type="button" class="py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Got It (7d)</button>
             </div>
           </div>
         </div>
 
-        <!-- Collapsible Rough-Work Scratchpad Panel -->
+        <!-- Collapsible Rough-Work Scratchpad Panel (DRAW + TEXT MODE for Android!) -->
         <div id="sr-scratchpad-panel" class="hidden lg:col-span-5 study-surface border rounded-2xl shadow-lg overflow-hidden study-scratchpad-overlay">
-          <div class="px-3.5 py-2.5 border-b flex items-center justify-between gap-2" style="border-color:var(--study-border)">
-            <span class="text-xs font-extrabold">&#9999;&#65039; Rough-Work Pad</span>
-            <div class="flex items-center gap-1.5">
-              <button id="btn-pad-pen" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-btn-primary">Pen</button>
-              <button id="btn-pad-eraser" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">Eraser</button>
-              <button id="btn-pad-translucent" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">50%</button>
-              <button id="btn-pad-clear" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">Clear</button>
-              <button id="btn-pad-close" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">&times;</button>
+          <div class="px-3 py-2 border-b flex flex-wrap items-center justify-between gap-1.5" style="border-color:var(--study-border)">
+            <div class="flex items-center gap-1">
+              <button id="btn-pad-mode-text" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary">&#128221; Text</button>
+              <button id="btn-pad-mode-draw" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">&#9999;&#65039; Draw</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <span id="pad-draw-tools" class="hidden inline-flex items-center gap-1">
+                <button id="btn-pad-pen" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold study-btn-primary">Pen</button>
+                <button id="btn-pad-eraser" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold study-surface-2 border">Eraser</button>
+                <button id="btn-pad-translucent" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold study-surface-2 border">50%</button>
+              </span>
+              <button id="btn-pad-clear" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold study-surface-2 border">Clear</button>
+              <button id="btn-pad-close" type="button" class="px-2 py-1 rounded-md text-[10px] font-bold study-surface-2 border">&times;</button>
             </div>
           </div>
-          <div class="relative w-full h-[360px] touch-none">
+
+          <!-- Text Rough-Work Mode (Default on Phone!) -->
+          <div id="sr-pad-text-wrap" class="p-2.5 space-y-2">
+            <div class="flex items-center gap-1 overflow-x-auto pb-0.5" id="pad-symbol-bar">
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&radic;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&pi;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&Delta;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&rarr;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&#8652;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&deg;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&times;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&sup2;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&sup3;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&plusmn;</button>
+              <button type="button" class="pad-sym-btn px-2 py-1 rounded-md study-surface-2 border text-xs font-mono font-bold shrink-0">&infin;</button>
+            </div>
+            <textarea id="sr-pad-textarea" rows="10" placeholder="Type rough calculations, formulas, mole ratios, or intermediate steps here..." class="w-full p-2.5 rounded-xl border font-mono text-xs leading-relaxed outline-none resize-y" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)"></textarea>
+          </div>
+
+          <!-- Draw Canvas Mode -->
+          <div id="sr-pad-draw-wrap" class="hidden relative w-full h-[320px] touch-none">
             <canvas id="sr-scratchpad-canvas" class="w-full h-full block cursor-crosshair"></canvas>
           </div>
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- SLIDE-UP TRAP & FORMULA RECALL SHEET -->
+  <div id="study-traps-sheet" data-mode="study" class="no-print hidden fixed inset-0 z-[59] flex items-end sm:items-center justify-center bg-slate-900/60 p-0 sm:p-4">
+    <div class="study-surface border rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 study-header flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm">&#128204; Trap Notes &amp; Formula Recall</h3>
+          <p class="text-[10px] opacity-80">Quick 2-minute skim of your saved traps &amp; key formulas.</p>
+        </div>
+        <button id="btn-close-traps-sheet" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+      <div class="px-4 py-2 study-surface-2 border-b flex items-center gap-1.5 overflow-x-auto" style="border-color:var(--study-border)" id="traps-sub-pills">
+        <button type="button" data-trap-sub="ALL" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-extrabold study-btn-primary shrink-0">All</button>
+        <button type="button" data-trap-sub="Physics" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0">Physics</button>
+        <button type="button" data-trap-sub="Chemistry" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0">Chemistry</button>
+        <button type="button" data-trap-sub="Mathematics" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0">Maths</button>
+      </div>
+      <div id="study-traps-list" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- SESSION MICRO-DEBRIEF MODAL -->
+  <div id="study-debrief-modal" data-mode="study" class="no-print hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/65">
+    <div class="study-surface border rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div class="text-center space-y-1">
+        <div class="text-2xl">&#127881;</div>
+        <h3 class="text-base font-extrabold">Session Complete!</h3>
+        <p id="debrief-subtitle" class="text-xs study-muted"></p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="study-surface-2 rounded-xl p-2.5">
+          <div class="text-[10px] font-bold study-muted uppercase">Accuracy</div>
+          <div id="debrief-acc" class="text-base font-extrabold mt-0.5">0%</div>
+        </div>
+        <div class="study-surface-2 rounded-xl p-2.5">
+          <div class="text-[10px] font-bold study-muted uppercase">Avg / Q</div>
+          <div id="debrief-avg-time" class="text-base font-extrabold mt-0.5">0s</div>
+        </div>
+        <div class="study-surface-2 rounded-xl p-2.5">
+          <div class="text-[10px] font-bold study-muted uppercase">Slow &gt;2.5m</div>
+          <div id="debrief-slow" class="text-base font-extrabold mt-0.5">0</div>
+        </div>
+      </div>
+      <div id="debrief-leitner-row" class="text-center text-xs font-bold study-muted"></div>
+      <div class="space-y-2">
+        <button id="btn-debrief-retry" type="button" class="w-full py-2.5 rounded-xl study-btn-primary text-xs font-extrabold transition">
+          &#128257; Retry Missed / Re-do Now
+        </button>
+        <button id="btn-debrief-hub" type="button" class="w-full py-2 rounded-xl study-surface-2 border text-xs font-bold transition">
+          Done &rarr; Study Hub
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- STUDY PACK IMPORT / USE MOCK TEST MODAL -->
@@ -8212,17 +8319,134 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     }
 
     // -----------------------------------------------------------------------
-    // FULL-FOCUS STUDY PRACTICE RUNNER (Instant Check, 3-Stage Reveal, Pad)
+    // DAILY GOAL & STREAK TRACKER + STUDY FOCUS TIMER (POMODORO / STOPWATCH)
+    // -----------------------------------------------------------------------
+    const DAILY_GOAL_KEY = 'nta_cbt_daily_goal_v1';
+    function getDailyGoalState() {
+      const today = new Date().toISOString().slice(0, 10);
+      let s = { date: today, solved: 0, goal: 20, streak: 0, seen: [] };
+      try {
+        const raw = localStorage.getItem(DAILY_GOAL_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object') s = { ...s, ...p, seen: Array.isArray(p.seen) ? p.seen : [] };
+        }
+      } catch (e) {}
+      if (s.date !== today) {
+        const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+        s.streak = (s.date === yesterday && s.solved >= (s.goal || 20)) ? (s.streak || 0) + 1 : (s.date === today ? s.streak : 0);
+        s.date = today;
+        s.solved = 0;
+        s.seen = [];
+        try { localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify(s)); } catch (e) {}
+      }
+      return s;
+    }
+
+    function recordDailySolve(qHash) {
+      const s = getDailyGoalState();
+      if (!s.seen.includes(qHash)) {
+        s.seen.push(qHash);
+        s.solved = s.seen.length;
+        if (s.solved === s.goal) s.streak = Math.max(1, (s.streak || 0) + (s.streakHitToday ? 0 : 1));
+        if (s.solved >= s.goal) s.streakHitToday = true;
+        try { localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify(s)); } catch (e) {}
+      }
+      renderDailyGoalStrip();
+    }
+
+    function renderDailyGoalStrip() {
+      const s = getDailyGoalState();
+      const streakEl = document.getElementById('daily-streak-badge');
+      const solvedEl = document.getElementById('daily-solved-text');
+      const barEl = document.getElementById('daily-goal-bar');
+      if (streakEl) streakEl.innerHTML = `&#128293; ${s.streak || 0}d`;
+      if (solvedEl) solvedEl.textContent = `${s.solved} / ${s.goal} Qs`;
+      if (barEl) barEl.style.width = `${Math.min(100, Math.round((s.solved / Math.max(1, s.goal)) * 100))}%`;
+    }
+
+    // Study Hub Focus Timer (25m / 50m / Stopwatch)
+    let studyTimerMode = '25'; // '25' | '50' | 'up'
+    let studyTimerSec = 25 * 60;
+    let studyTimerRunning = false;
+    let studyTimerHandle = null;
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateStudyTimerUI() {
+      const str = formatMMSS(studyTimerSec);
+      const pill = document.getElementById('study-timer-pill-text');
+      const big = document.getElementById('study-timer-big');
+      const startBtn = document.getElementById('btn-study-timer-start');
+      if (pill) pill.textContent = str;
+      if (big) big.textContent = str;
+      if (startBtn) startBtn.textContent = studyTimerRunning ? 'Pause' : 'Start';
+    }
+
+    function setStudyTimerMode(mode) {
+      studyTimerMode = mode;
+      if (studyTimerHandle) { clearInterval(studyTimerHandle); studyTimerHandle = null; }
+      studyTimerRunning = false;
+      studyTimerSec = mode === 'up' ? 0 : Number(mode) * 60;
+      document.querySelectorAll('.study-tm-mode').forEach(b => {
+        const active = b.dataset.timerMode === mode;
+        b.className = active
+          ? 'study-tm-mode px-2 py-1 rounded-md bg-white text-[#2D4D42] font-extrabold text-[11px]'
+          : 'study-tm-mode px-2 py-1 rounded-md bg-white/10 text-white font-bold text-[11px]';
+      });
+      updateStudyTimerUI();
+    }
+
+    function toggleStudyTimerRun() {
+      if (studyTimerRunning) {
+        clearInterval(studyTimerHandle);
+        studyTimerHandle = null;
+        studyTimerRunning = false;
+      } else {
+        studyTimerRunning = true;
+        studyTimerHandle = setInterval(() => {
+          if (studyTimerMode === 'up') {
+            studyTimerSec++;
+          } else {
+            if (studyTimerSec > 0) studyTimerSec--;
+            if (studyTimerSec === 0) {
+              clearInterval(studyTimerHandle);
+              studyTimerHandle = null;
+              studyTimerRunning = false;
+              if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+              showToast('Focus session complete! Take a short break.', 'success');
+            }
+          }
+          updateStudyTimerUI();
+        }, 1000);
+      }
+      updateStudyTimerUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // FULL-FOCUS STUDY PRACTICE RUNNER (Instant Option Eval, Swipe, Text Pad)
     // -----------------------------------------------------------------------
     let srDeck = { title: '', subtitle: '', questions: [] };
     let srIndex = 0;
     let srResponses = {};
     let srChecked = {};
-    let srRevealStage = 0; // 0=none, 1=hint, 2=next step(s), 3=full solution
+    let srTimes = {};
+    let srLeitnerSession = {};
+    let srPadNotes = {};
+    let srRevealStage = 0;
     let srStepCursor = 0;
     let srPadOpen = false;
+    let srPadMode = 'text'; // 'text' | 'draw'
     let srPadTool = 'pen';
     let srPadTranslucent = false;
+    let srQTimerHandle = null;
+    let srQElapsedSec = 0;
+    let srQTimerFrozen = false;
 
     function splitSolutionSteps(solText) {
       const txt = String(solText || '').trim();
@@ -8230,7 +8454,6 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const parts = txt.split(/\n\s*\n|(?=Step\s*\d+[:.)])/i).map(s => s.trim()).filter(Boolean);
       return parts.length > 0 ? parts : [txt];
     }
-
 
     // Verified helper bridge for Study Mode (works even when activeTest is null)
     function formatRichText(s) {
@@ -8269,6 +8492,35 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       return out;
     }
 
+    function stopStudyQuestionTimer() {
+      if (srQTimerHandle) { clearInterval(srQTimerHandle); srQTimerHandle = null; }
+    }
+
+    function updateSpeedPulseUI() {
+      const el = document.getElementById('sr-speed-pulse');
+      if (!el) return;
+      el.textContent = formatMMSS(srQElapsedSec);
+      el.className = srQElapsedSec <= 90
+        ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-emerald-50 text-emerald-800'
+        : srQElapsedSec <= 150
+          ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-amber-50 text-amber-800'
+          : 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-rose-50 text-rose-800';
+    }
+
+    function startStudyQuestionTimer() {
+      stopStudyQuestionTimer();
+      srQElapsedSec = srTimes[srIndex] || 0;
+      srQTimerFrozen = Boolean(srChecked[srIndex]);
+      updateSpeedPulseUI();
+      if (srQTimerFrozen) return;
+      srQTimerHandle = setInterval(() => {
+        if (srQTimerFrozen) return;
+        srQElapsedSec++;
+        srTimes[srIndex] = srQElapsedSec;
+        updateSpeedPulseUI();
+      }, 1000);
+    }
+
     function startStudyRunnerDeck({ title, subtitle, questions }) {
       if (!questions || questions.length === 0) {
         showToast('No questions available in this deck yet.', 'info');
@@ -8278,11 +8530,15 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       srIndex = 0;
       srResponses = {};
       srChecked = {};
+      srTimes = {};
+      srLeitnerSession = {};
+      srPadNotes = {};
       srRevealStage = 0;
       srStepCursor = 0;
       document.getElementById('sr-deck-title').textContent = title;
-      document.getElementById('sr-deck-sub').textContent = subtitle || `${questions.length} Questions`;
+      document.getElementById('sr-deck-sub').textContent = subtitle || `${questions.length} Questions • Swipe ←/→`;
       document.getElementById('sr-jump-drawer').classList.add('hidden');
+      document.getElementById('study-debrief-modal').classList.add('hidden');
       switchView('view-study-runner');
       renderStudyRunnerQuestion();
     }
@@ -8308,20 +8564,40 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       });
     }
 
+    function evaluateCurrentStudyQuestion(resp) {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      if (resp === null || resp === undefined || String(resp).trim() === '') return;
+      const ok = isResponseCorrect(q, resp, 0.02);
+      srResponses[srIndex] = resp;
+      srChecked[srIndex] = ok ? 'CORRECT' : 'INCORRECT';
+      srQTimerFrozen = true;
+      srTimes[srIndex] = srQElapsedSec;
+      stopStudyQuestionTimer();
+      recordDailySolve(hashStudyQuestion(q));
+      if (navigator.vibrate) navigator.vibrate(ok ? 12 : [20, 30, 20]);
+      renderStudyRunnerQuestion();
+    }
+
     function renderStudyRunnerQuestion() {
       const q = srDeck.questions[srIndex];
       if (!q) return;
       const total = srDeck.questions.length;
-      document.getElementById('sr-q-counter').textContent = `${srIndex + 1} / ${total}`;
+      document.getElementById('sr-q-counter').textContent = `${srIndex + 1}/${total}`;
       document.getElementById('sr-progress-bar').style.width = `${Math.round(((srIndex + 1) / total) * 100)}%`;
       document.getElementById('sr-q-badge').textContent = `Q${srIndex + 1}`;
       document.getElementById('sr-q-subject').textContent = q.subject || 'JEE';
       document.getElementById('sr-q-topic').textContent = q.topic || 'General';
+      document.getElementById('btn-sr-next').innerHTML = srIndex === total - 1 ? 'Finish &#10003;' : 'Next &rarr;';
+
+      // Sync text rough-work pad for this question
+      const padTa = document.getElementById('sr-pad-textarea');
+      if (padTa) padTa.value = srPadNotes[srIndex] || '';
 
       // Star button
       const starred = isStudyStarred(q);
       const starBtn = document.getElementById('btn-sr-star');
-      starBtn.innerHTML = starred ? '&#9733; Starred' : '&#9734; Star';
+      starBtn.innerHTML = starred ? '&#9733;' : '&#9734;';
       starBtn.style.background = starred ? '#f59e0b' : '';
       starBtn.style.color = starred ? '#0f172a' : '';
 
@@ -8330,9 +8606,9 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const ltBadge = document.getElementById('sr-leitner-badge');
       if (lt) {
         ltBadge.classList.remove('hidden');
-        if (lt.box === 1) { ltBadge.textContent = 'Box 1 • Re-do'; ltBadge.style.background = 'var(--study-wrong-bg)'; ltBadge.style.color = 'var(--study-wrong)'; }
-        else if (lt.box === 2) { ltBadge.textContent = 'Box 2 • Shaky'; ltBadge.style.background = 'var(--study-warn-bg)'; ltBadge.style.color = 'var(--study-warn)'; }
-        else { ltBadge.textContent = 'Box 3 • Mastered'; ltBadge.style.background = 'var(--study-correct-bg)'; ltBadge.style.color = 'var(--study-correct)'; }
+        if (lt.box === 1) { ltBadge.textContent = 'Re-do'; ltBadge.style.background = 'var(--study-wrong-bg)'; ltBadge.style.color = 'var(--study-wrong)'; }
+        else if (lt.box === 2) { ltBadge.textContent = 'Shaky'; ltBadge.style.background = 'var(--study-warn-bg)'; ltBadge.style.color = 'var(--study-warn)'; }
+        else { ltBadge.textContent = 'Mastered'; ltBadge.style.background = 'var(--study-correct-bg)'; ltBadge.style.color = 'var(--study-correct)'; }
       } else {
         ltBadge.classList.add('hidden');
       }
@@ -8343,56 +8619,96 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const trapBanner = document.getElementById('sr-trap-banner');
       if (note) {
         trapBanner.classList.remove('hidden');
-        document.getElementById('sr-trap-banner-text').textContent = `Trap Note: ${note}`;
+        document.getElementById('sr-trap-banner-text').textContent = `Trap: ${note}`;
       } else {
         trapBanner.classList.add('hidden');
       }
 
-      // Stem + visuals (reusing v2.2 renderer!)
+      // Stem + visuals
       const stemEl = document.getElementById('sr-q-stem');
       let stemHtml = `<div class="whitespace-pre-line">${formatRichText(q.question)}</div>`;
       stemHtml += renderStudyQuestionVisuals(q);
       stemEl.innerHTML = stemHtml;
 
-      // Options / Numerical
+      // Options (Instant Evaluation on Tap!) or Numerical Input
       const optEl = document.getElementById('sr-options-area');
       const curVal = srResponses[srIndex] ?? null;
+      const checkedState = srChecked[srIndex] || null;
+
       if (String(q.type || '').toLowerCase() === 'mcq' && Array.isArray(q.options)) {
         const hasVisualOpt = q.options.some(o => o && typeof o === 'object' && (o.smiles || o.svg || o.image));
-        optEl.innerHTML = `<div class="${hasVisualOpt ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : 'space-y-2'}">` +
+        optEl.innerHTML = `<div class="${hasVisualOpt ? 'grid grid-cols-1 sm:grid-cols-2 gap-2' : 'space-y-2'}">` +
           q.options.map((opt, idx) => {
             const val = String(idx + 1);
-            const selected = String(curVal) === val;
+            const isSelected = String(curVal) === val;
+            const isTrueAns = Number(val) === Number(q.answer);
+            let bg = 'var(--study-surface)';
+            let bd = 'var(--study-border)';
+            let badgeBg = 'var(--study-surface-2)';
+            let badgeCol = 'var(--study-text)';
+            let mark = String(idx + 1);
+
+            if (checkedState) {
+              if (isTrueAns) {
+                bg = 'var(--study-correct-bg)'; bd = 'var(--study-correct)';
+                badgeBg = 'var(--study-correct)'; badgeCol = '#ffffff'; mark = '✓';
+              } else if (isSelected && !isTrueAns) {
+                bg = 'var(--study-wrong-bg)'; bd = 'var(--study-wrong)';
+                badgeBg = 'var(--study-wrong)'; badgeCol = '#ffffff'; mark = '✗';
+              }
+            } else if (isSelected) {
+              bg = 'var(--study-accent-soft)'; bd = 'var(--study-accent)';
+              badgeBg = 'var(--study-accent)'; badgeCol = '#ffffff';
+            }
+
             const optHtml = renderStudyOptionHtml(opt, idx + 1);
             return `
-              <button type="button" data-sr-opt="${val}" class="sr-opt-btn w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3" style="background:${selected ? 'var(--study-accent-soft)' : 'var(--study-surface)'};border-color:${selected ? 'var(--study-accent)' : 'var(--study-border)'}">
-                <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5" style="background:${selected ? 'var(--study-accent)' : 'var(--study-surface-2)'};color:${selected ? '#fff' : 'var(--study-text)'}">${idx + 1}</span>
+              <button type="button" data-sr-opt="${val}" class="sr-opt-btn w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5" style="background:${bg};border-color:${bd}">
+                <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5" style="background:${badgeBg};color:${badgeCol}">${mark}</span>
                 <div class="flex-1 text-sm">${optHtml}</div>
               </button>`;
           }).join('') + `</div>`;
+
         optEl.querySelectorAll('.sr-opt-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            srResponses[srIndex] = btn.dataset.srOpt;
-            renderStudyRunnerQuestion();
+            evaluateCurrentStudyQuestion(btn.dataset.srOpt);
           });
         });
       } else {
         optEl.innerHTML = `
-          <div class="space-y-1.5 max-w-xs">
-            <label class="text-xs font-bold study-muted">Enter Numerical Answer:</label>
-            <input id="sr-num-input" type="text" inputmode="decimal" value="${escapeHtml(curVal ?? '')}" placeholder="e.g. 42 or 3.14" class="w-full px-3.5 py-2.5 rounded-xl border font-mono text-sm font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+          <div class="flex items-center gap-2 max-w-sm">
+            <input id="sr-num-input" type="text" inputmode="decimal" value="${escapeHtml(curVal ?? '')}" placeholder="Type numerical answer..." class="flex-1 px-3 py-2 rounded-xl border font-mono text-sm font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+            <button id="btn-sr-num-submit" type="button" class="px-3.5 py-2 rounded-xl study-btn-primary text-xs font-extrabold shrink-0">Verify &crarr;</button>
           </div>`;
         const numIn = document.getElementById('sr-num-input');
+        const subBtn = document.getElementById('btn-sr-num-submit');
         numIn.addEventListener('input', () => { srResponses[srIndex] = numIn.value.trim(); });
+        numIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') evaluateCurrentStudyQuestion(numIn.value.trim()); });
+        subBtn.addEventListener('click', () => evaluateCurrentStudyQuestion(numIn.value.trim()));
       }
 
-      // Reset check feedback & reveal box
+      // Instant Feedback Banner
       const fb = document.getElementById('sr-check-feedback');
-      fb.classList.add('hidden');
+      if (checkedState === 'CORRECT') {
+        fb.classList.remove('hidden');
+        fb.style.background = 'var(--study-correct-bg)';
+        fb.style.color = 'var(--study-correct)';
+        fb.style.borderColor = 'var(--study-correct)';
+        fb.innerHTML = `&#10003; Correct! (${formatMMSS(srTimes[srIndex] || 0)}) &bull; Answer: ${escapeHtml(String(q.answer))}`;
+      } else if (checkedState === 'INCORRECT') {
+        fb.classList.remove('hidden');
+        fb.style.background = 'var(--study-wrong-bg)';
+        fb.style.color = 'var(--study-wrong)';
+        fb.style.borderColor = 'var(--study-wrong)';
+        fb.innerHTML = `&#10007; Incorrect (Your ans: ${escapeHtml(String(curVal))}) &bull; Correct: ${escapeHtml(String(q.answer))}`;
+      } else {
+        fb.classList.add('hidden');
+      }
+
       renderStudyRevealBox(q);
       renderStudyJumpGrid();
+      startStudyQuestionTimer();
 
-      // Render math & SMILES
       renderMath(stemEl);
       renderMath(optEl);
       if (typeof renderSmilesInElement === 'function') {
@@ -8420,16 +8736,16 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       hintSec.classList.remove('hidden');
       document.getElementById('sr-hint-content').innerHTML = q.keyFormula
         ? formatRichText(q.keyFormula)
-        : '<span class="study-muted italic">No separate formula hint — click again for Step 1.</span>';
+        : '<span class="study-muted italic">No separate formula hint — tap again for Step 1.</span>';
 
       if (srRevealStage === 1) {
         stepSec.classList.add('hidden');
-        revealBtn.innerHTML = steps.length > 1 ? '&#129692; Show Next Step' : '&#128214; Full Solution';
+        revealBtn.innerHTML = steps.length > 1 ? '&#129692; Next Step' : '&#128214; Full Solution';
       } else if (srRevealStage === 2) {
         stepSec.classList.remove('hidden');
         const shown = steps.slice(0, srStepCursor);
         document.getElementById('sr-step-content').innerHTML = shown.map(s => `<div class="p-2.5 rounded-lg study-surface border">${formatRichText(s)}</div>`).join('');
-        revealBtn.innerHTML = srStepCursor < steps.length ? `&#129692; Next Step (${srStepCursor}/${steps.length})` : '&#128214; Full Solution';
+        revealBtn.innerHTML = srStepCursor < steps.length ? `&#129692; Step ${srStepCursor}/${steps.length}` : '&#128214; Full Solution';
       } else {
         stepSec.classList.remove('hidden');
         let solHtml = steps.map(s => `<div class="p-2.5 rounded-lg study-surface border">${formatRichText(s)}</div>`).join('');
@@ -8441,33 +8757,89 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       if (typeof renderSmilesInElement === 'function') renderSmilesInElement(box);
     }
 
-    function checkStudyRunnerAnswer() {
-      const q = srDeck.questions[srIndex];
-      if (!q) return;
-      const resp = srResponses[srIndex];
-      if (resp === null || resp === undefined || String(resp).trim() === '') {
-        showToast('Select an option or type a numerical value first.', 'info');
-        return;
-      }
-      const ok = isResponseCorrect(q, resp, 0.02);
-      srChecked[srIndex] = ok ? 'CORRECT' : 'INCORRECT';
-      const fb = document.getElementById('sr-check-feedback');
-      fb.classList.remove('hidden');
-      if (ok) {
-        fb.style.background = 'var(--study-correct-bg)';
-        fb.style.color = 'var(--study-correct)';
-        fb.style.borderColor = 'var(--study-correct)';
-        fb.innerHTML = `&#10003; Correct! Answer: ${escapeHtml(String(q.answer))}`;
+    function openStudyDebriefModal() {
+      stopStudyQuestionTimer();
+      const total = srDeck.questions.length;
+      let correct = 0, attempted = 0, totalT = 0, slow = 0;
+      let redo = 0, shaky = 0, gotit = 0;
+      const retryQs = [];
+
+      srDeck.questions.forEach((q, i) => {
+        const st = srChecked[i];
+        const t = srTimes[i] || 0;
+        if (st) { attempted++; totalT += t; if (t > 150) slow++; }
+        if (st === 'CORRECT') correct++;
+        const lt = srLeitnerSession[i];
+        if (lt === 1) redo++;
+        else if (lt === 2) shaky++;
+        else if (lt === 3) gotit++;
+        if (st === 'INCORRECT' || lt === 1) retryQs.push(q);
+      });
+
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const avg = attempted > 0 ? Math.round(totalT / attempted) : 0;
+      document.getElementById('debrief-subtitle').textContent = `${srDeck.title} (${attempted}/${total} attempted)`;
+      document.getElementById('debrief-acc').textContent = `${acc}%`;
+      document.getElementById('debrief-avg-time').textContent = `${avg}s`;
+      document.getElementById('debrief-slow').textContent = String(slow);
+      document.getElementById('debrief-leitner-row').textContent = `${redo} Re-do · ${shaky} Shaky · ${gotit} Got It`;
+
+      const retryBtn = document.getElementById('btn-debrief-retry');
+      if (retryQs.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.innerHTML = `&#128257; Retry ${retryQs.length} Missed / Re-do Now`;
+        retryBtn.onclick = () => startStudyRunnerDeck({
+          title: `Retry: ${srDeck.title}`,
+          subtitle: `${retryQs.length} Missed / Re-do Questions`,
+          questions: retryQs
+        });
       } else {
-        fb.style.background = 'var(--study-wrong-bg)';
-        fb.style.color = 'var(--study-wrong)';
-        fb.style.borderColor = 'var(--study-wrong)';
-        fb.innerHTML = `&#10007; Incorrect. Your answer: ${escapeHtml(String(resp))} &bull; Correct Answer: ${escapeHtml(String(q.answer))}`;
+        retryBtn.classList.add('hidden');
       }
-      renderStudyJumpGrid();
+      document.getElementById('study-debrief-modal').classList.remove('hidden');
     }
 
-    // Collapsible Rough-Work Scratchpad Canvas
+    // Touch Swipe Gesture Support (Left/Right on Question Card & Flashcard)
+    function attachHorizontalSwipe(el, onLeft, onRight) {
+      if (!el) return;
+      let sx = 0, sy = 0, tracking = false;
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        if (e.target.closest('input, textarea, select, canvas')) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      }, { passive: true });
+    }
+
+    // Rough-Work Pad (Text Mode + Draw Canvas Mode)
+    function setPadMode(mode) {
+      srPadMode = mode;
+      const isText = mode === 'text';
+      document.getElementById('sr-pad-text-wrap').classList.toggle('hidden', !isText);
+      document.getElementById('sr-pad-draw-wrap').classList.toggle('hidden', isText);
+      document.getElementById('pad-draw-tools').classList.toggle('hidden', isText);
+      document.getElementById('btn-pad-mode-text').className = isText
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface-2 border';
+      document.getElementById('btn-pad-mode-draw').className = !isText
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface-2 border';
+      if (!isText && typeof window._resizeStudyPad === 'function') {
+        setTimeout(() => window._resizeStudyPad(), 40);
+      }
+    }
+
     function initScratchpadCanvas() {
       const canvas = document.getElementById('sr-scratchpad-canvas');
       if (!canvas) return;
@@ -8516,14 +8888,39 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       canvas.addEventListener('pointerup', stopDraw);
       canvas.addEventListener('pointercancel', stopDraw);
 
+      document.getElementById('btn-pad-mode-text').addEventListener('click', () => setPadMode('text'));
+      document.getElementById('btn-pad-mode-draw').addEventListener('click', () => setPadMode('draw'));
       document.getElementById('btn-pad-pen').addEventListener('click', () => { srPadTool = 'pen'; });
       document.getElementById('btn-pad-eraser').addEventListener('click', () => { srPadTool = 'eraser'; });
-      document.getElementById('btn-pad-clear').addEventListener('click', () => { ctx.clearRect(0, 0, canvas.width, canvas.height); });
+      document.getElementById('btn-pad-clear').addEventListener('click', () => {
+        if (srPadMode === 'text') {
+          const ta = document.getElementById('sr-pad-textarea');
+          ta.value = '';
+          srPadNotes[srIndex] = '';
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      });
       document.getElementById('btn-pad-translucent').addEventListener('click', () => {
         srPadTranslucent = !srPadTranslucent;
         document.getElementById('sr-scratchpad-panel').classList.toggle('study-scratchpad-translucent', srPadTranslucent);
       });
       document.getElementById('btn-pad-close').addEventListener('click', () => toggleScratchpad(false));
+
+      const padTa = document.getElementById('sr-pad-textarea');
+      padTa.addEventListener('input', () => { srPadNotes[srIndex] = padTa.value; });
+      document.querySelectorAll('.pad-sym-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sym = btn.textContent;
+          const start = padTa.selectionStart ?? padTa.value.length;
+          const end = padTa.selectionEnd ?? padTa.value.length;
+          padTa.value = padTa.value.slice(0, start) + sym + padTa.value.slice(end);
+          srPadNotes[srIndex] = padTa.value;
+          padTa.focus();
+          padTa.setSelectionRange(start + sym.length, start + sym.length);
+        });
+      });
+
       window._resizeStudyPad = resizePad;
     }
 
@@ -8534,9 +8931,61 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       panel.classList.toggle('hidden', !srPadOpen);
       mainCol.classList.toggle('lg:col-span-7', srPadOpen);
       mainCol.classList.toggle('lg:col-span-12', !srPadOpen);
-      if (srPadOpen && typeof window._resizeStudyPad === 'function') {
+      if (srPadOpen && srPadMode === 'draw' && typeof window._resizeStudyPad === 'function') {
         setTimeout(() => window._resizeStudyPad(), 40);
       }
+    }
+
+    // -----------------------------------------------------------------------
+    // TRAP & FORMULA RECALL SHEET
+    // -----------------------------------------------------------------------
+    let trapSheetSub = 'ALL';
+    function renderTrapsRecallSheet() {
+      const listEl = document.getElementById('study-traps-list');
+      const pools = collectAllStudyAndMockQuestions();
+      const items = pools.allCombined.filter(item => {
+        const trap = getStudyTrapNote(item.q) || item.mockNote || '';
+        const formula = (item.q.keyFormula || '').trim();
+        if (!trap && !formula) return false;
+        if (trapSheetSub !== 'ALL' && !(item.q.subject || '').toLowerCase().includes(trapSheetSub.toLowerCase().slice(0, 4))) return false;
+        return true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center text-xs study-muted">No trap notes or formula hints found for this subject yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.slice(0, 80).map((item, idx) => {
+        const trap = getStudyTrapNote(item.q) || item.mockNote || '';
+        const formula = (item.q.keyFormula || '').trim();
+        return `
+          <div class="study-surface border rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold study-surface-2 shrink-0">${escapeHtml(item.q.subject || 'JEE')}</span>
+                <span class="text-xs font-bold truncate">${escapeHtml(item.q.topic || 'General')}</span>
+              </div>
+              <button type="button" data-trap-jump="${idx}" class="trap-jump-btn px-2 py-0.5 rounded-md study-btn-primary text-[10px] font-extrabold shrink-0">Practice &nearr;</button>
+            </div>
+            ${trap ? `<div class="text-xs font-bold px-2.5 py-1.5 rounded-lg" style="background:var(--study-warn-bg);color:var(--study-warn)">&#9888;&#65039; ${escapeHtml(trap)}</div>` : ''}
+            ${formula ? `<div class="text-xs leading-relaxed study-muted">${formatRichText(formula)}</div>` : ''}
+          </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('.trap-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = items[Number(btn.dataset.trapJump)];
+          if (!picked) return;
+          document.getElementById('study-traps-sheet').classList.add('hidden');
+          startStudyRunnerDeck({
+            title: `Recall: ${picked.q.topic || picked.q.subject}`,
+            subtitle: 'Opened from Trap & Formula Sheet',
+            questions: [picked.q]
+          });
+        });
+      });
+      renderMath(listEl);
     }
 
     // -----------------------------------------------------------------------
@@ -8593,7 +9042,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       document.getElementById('sfc-gotit-badge').textContent = `Mastered: ${sfcMasteredSession}`;
 
       if (sfcDeck.length === 0) {
-        document.getElementById('sfc-counter').textContent = 'Card 0 / 0';
+        document.getElementById('sfc-counter').textContent = '0 / 0';
         emptyEl.classList.remove('hidden');
         stageEl.classList.add('hidden');
         return;
@@ -8603,7 +9052,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
       const card = sfcDeck[sfcIndex];
       const q = card.q;
-      document.getElementById('sfc-counter').textContent = `Card ${sfcIndex + 1} / ${sfcDeck.length}`;
+      document.getElementById('sfc-counter').textContent = `${sfcIndex + 1} / ${sfcDeck.length}`;
       document.getElementById('sfc-meta-badge').textContent = `${q.subject || ''} • ${q.topic || 'General'}`;
       document.getElementById('sfc-source-label').textContent = card.sourceTitle || '';
 
@@ -8644,13 +9093,60 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     // Wire All Study Mode Event Listeners
     document.getElementById('btn-open-study-hub').addEventListener('click', () => openStudyHub('library'));
     document.getElementById('btn-launcher-study-link').addEventListener('click', () => openStudyHub('library'));
-    document.getElementById('btn-study-back-mock').addEventListener('click', () => { renderSavedTestsList(); switchView('view-launcher'); });
+    document.getElementById('btn-study-back-mock').addEventListener('click', () => { stopStudyQuestionTimer(); renderSavedTestsList(); switchView('view-launcher'); });
     document.getElementById('btn-study-cloud-sync').addEventListener('click', () => {
       const cfg = getCloudConfig();
       if (!cfg.token) openCloudSyncModal();
       else syncWithCloud({ mode: 'merge', silent: false });
     });
     document.getElementById('btn-study-open-prompts').addEventListener('click', () => { switchPromptTab('study'); schemaModal.classList.remove('hidden'); });
+
+    // Study Timer Listeners
+    document.getElementById('btn-study-timer-toggle').addEventListener('click', () => {
+      document.getElementById('study-timer-drawer').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.study-tm-mode').forEach(btn => {
+      btn.addEventListener('click', () => setStudyTimerMode(btn.dataset.timerMode));
+    });
+    document.getElementById('btn-study-timer-start').addEventListener('click', toggleStudyTimerRun);
+    document.getElementById('btn-study-timer-reset').addEventListener('click', () => setStudyTimerMode(studyTimerMode));
+
+    // Daily Goal & 10-Q Sprint Listeners
+    document.getElementById('btn-daily-goal-edit').addEventListener('click', () => {
+      const s = getDailyGoalState();
+      const opts = [10, 20, 30, 50];
+      s.goal = opts[(opts.indexOf(s.goal) + 1) % opts.length];
+      try { localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify(s)); } catch (e) {}
+      renderDailyGoalStrip();
+      showToast(`Daily goal set to ${s.goal} Qs/day`, 'info');
+    });
+    document.getElementById('btn-10q-sprint').addEventListener('click', () => {
+      const pools = collectAllStudyAndMockQuestions();
+      let src = pools.mockMistakesList.length > 0 ? [...pools.mockMistakesList] : [...pools.allCombined];
+      for (let i = src.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [src[i], src[j]] = [src[j], src[i]];
+      }
+      const picked = src.slice(0, 10).map(x => x.q);
+      startStudyRunnerDeck({ title: '⚡ 10-Q Mistake Sprint', subtitle: 'Quick Daily Revision Sprint', questions: picked });
+    });
+
+    // Traps Recall Sheet Listeners
+    const trapsSheet = document.getElementById('study-traps-sheet');
+    document.getElementById('btn-study-open-traps').addEventListener('click', () => { renderTrapsRecallSheet(); trapsSheet.classList.remove('hidden'); });
+    document.getElementById('btn-close-traps-sheet').addEventListener('click', () => trapsSheet.classList.add('hidden'));
+    trapsSheet.addEventListener('click', (e) => { if (e.target === trapsSheet) trapsSheet.classList.add('hidden'); });
+    document.querySelectorAll('.trap-sub-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        trapSheetSub = btn.dataset.trapSub;
+        document.querySelectorAll('.trap-sub-pill').forEach(b => {
+          b.className = b === btn
+            ? 'trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-extrabold study-btn-primary shrink-0'
+            : 'trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0';
+        });
+        renderTrapsRecallSheet();
+      });
+    });
 
     document.getElementById('study-tab-library').addEventListener('click', () => switchStudyTab('library'));
     document.getElementById('study-tab-flashcards').addEventListener('click', () => switchStudyTab('flashcards'));
@@ -8660,8 +9156,8 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         studySubFilter = btn.dataset.studySub;
         document.getElementById('study-subject-pills').querySelectorAll('.study-sub-pill').forEach(b => {
           b.className = b === btn
-            ? 'study-sub-pill px-3 py-1.5 rounded-xl text-xs font-extrabold study-btn-primary transition'
-            : 'study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition';
+            ? 'study-sub-pill px-3 py-1 rounded-lg text-xs font-extrabold study-btn-primary shrink-0 transition'
+            : 'study-sub-pill px-3 py-1 rounded-lg text-xs font-bold study-surface-2 shrink-0 transition';
         });
         renderStudyHub();
       });
@@ -8670,15 +9166,15 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
     document.getElementById('btn-smart-due').addEventListener('click', () => {
       const p = collectAllStudyAndMockQuestions().dueList;
-      startStudyRunnerDeck({ title: 'Due Today (Spaced Repetition)', subtitle: `${p.length} Questions Due`, questions: p.map(x => x.q) });
+      startStudyRunnerDeck({ title: 'Due Today (Leitner)', subtitle: `${p.length} Questions Due`, questions: p.map(x => x.q) });
     });
     document.getElementById('btn-smart-starred').addEventListener('click', () => {
       const p = collectAllStudyAndMockQuestions().starredList;
-      startStudyRunnerDeck({ title: '★ Starred Questions', subtitle: `${p.length} Bookmarked Questions`, questions: p.map(x => x.q) });
+      startStudyRunnerDeck({ title: '★ Starred Questions', subtitle: `${p.length} Bookmarked`, questions: p.map(x => x.q) });
     });
     document.getElementById('btn-smart-mistakes').addEventListener('click', () => {
       const p = collectAllStudyAndMockQuestions().mockMistakesList;
-      startStudyRunnerDeck({ title: 'Mock Mistakes Harvester', subtitle: `Read-Only • ${p.length} Missed Questions`, questions: p.map(x => x.q) });
+      startStudyRunnerDeck({ title: 'Mock Mistakes Harvester', subtitle: `Read-Only • ${p.length} Missed Qs`, questions: p.map(x => x.q) });
     });
 
     // Import / Use Mock Modal Listeners
@@ -8702,8 +9198,8 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     });
     document.getElementById('btn-study-load-pasted').addEventListener('click', () => importStudyPackFromText(document.getElementById('study-json-paste').value));
 
-    // Runner Listeners
-    document.getElementById('btn-sr-back').addEventListener('click', () => openStudyHub('library'));
+    // Runner Navigation & Controls
+    document.getElementById('btn-sr-back').addEventListener('click', () => { stopStudyQuestionTimer(); openStudyHub('library'); });
     document.getElementById('btn-sr-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.toggle('hidden'));
     document.getElementById('btn-sr-close-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.add('hidden'));
     document.getElementById('btn-sr-star').addEventListener('click', () => {
@@ -8711,25 +9207,22 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       if (!q) return;
       const on = toggleStudyStar(q);
       renderStudyRunnerQuestion();
-      showToast(on ? '★ Starred for revision!' : 'Removed star.', 'info');
+      showToast(on ? '★ Starred!' : 'Removed star.', 'info');
     });
     document.getElementById('btn-sr-scratchpad').addEventListener('click', () => toggleScratchpad());
-    document.getElementById('btn-sr-check').addEventListener('click', checkStudyRunnerAnswer);
     document.getElementById('btn-sr-reveal').addEventListener('click', () => {
       const q = srDeck.questions[srIndex];
       if (!q) return;
       const steps = splitSolutionSteps(q.solution);
-      if (srRevealStage === 0) {
-        srRevealStage = 1;
-      } else if (srRevealStage === 1) {
+      if (srRevealStage === 0) srRevealStage = 1;
+      else if (srRevealStage === 1) {
         if (steps.length > 1) { srRevealStage = 2; srStepCursor = 1; }
-        else { srRevealStage = 3; }
+        else srRevealStage = 3;
       } else if (srRevealStage === 2) {
         if (srStepCursor < steps.length) srStepCursor++;
         else srRevealStage = 3;
       } else {
-        srRevealStage = 0;
-        srStepCursor = 0;
+        srRevealStage = 0; srStepCursor = 0;
       }
       renderStudyRevealBox(q);
     });
@@ -8740,27 +9233,47 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       renderStudyRunnerQuestion();
       showToast('Trap note saved!', 'success');
     });
+
     const advanceRunner = (delta) => {
       if (srDeck.questions.length === 0) return;
-      srIndex = (srIndex + delta + srDeck.questions.length) % srDeck.questions.length;
+      if (delta > 0 && srIndex === srDeck.questions.length - 1) {
+        openStudyDebriefModal();
+        return;
+      }
+      srIndex = Math.max(0, Math.min(srDeck.questions.length - 1, srIndex + delta));
       srRevealStage = 0;
       srStepCursor = 0;
       renderStudyRunnerQuestion();
     };
     document.getElementById('btn-sr-prev').addEventListener('click', () => advanceRunner(-1));
     document.getElementById('btn-sr-next').addEventListener('click', () => advanceRunner(1));
-    document.getElementById('btn-sr-redo').addEventListener('click', () => {
-      const q = srDeck.questions[srIndex]; if (!q) return;
-      rateStudyLeitner(q, 1); showToast('Scheduled Re-do (1 day)', 'info'); advanceRunner(1);
+
+    const rateRunnerLeitner = (box, msg) => {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      rateStudyLeitner(q, box);
+      srLeitnerSession[srIndex] = box;
+      recordDailySolve(hashStudyQuestion(q));
+      if (navigator.vibrate) navigator.vibrate(15);
+      showToast(msg, box === 3 ? 'success' : 'info');
+      setTimeout(() => advanceRunner(1), 260);
+    };
+    document.getElementById('btn-sr-redo').addEventListener('click', () => rateRunnerLeitner(1, 'Re-do (1d)'));
+    document.getElementById('btn-sr-shaky').addEventListener('click', () => rateRunnerLeitner(2, 'Shaky (3d)'));
+    document.getElementById('btn-sr-gotit').addEventListener('click', () => rateRunnerLeitner(3, 'Got It (7d)!'));
+
+    document.getElementById('btn-debrief-hub').addEventListener('click', () => {
+      document.getElementById('study-debrief-modal').classList.add('hidden');
+      openStudyHub('library');
     });
-    document.getElementById('btn-sr-shaky').addEventListener('click', () => {
-      const q = srDeck.questions[srIndex]; if (!q) return;
-      rateStudyLeitner(q, 2); showToast('Scheduled Shaky (3 days)', 'info'); advanceRunner(1);
-    });
-    document.getElementById('btn-sr-gotit').addEventListener('click', () => {
-      const q = srDeck.questions[srIndex]; if (!q) return;
-      rateStudyLeitner(q, 3); showToast('Marked Mastered (7 days)!', 'success'); advanceRunner(1);
-    });
+
+    // Attach Touch Swipe to Runner Card & Flashcard
+    attachHorizontalSwipe(document.getElementById('sr-q-card'), () => advanceRunner(1), () => advanceRunner(-1));
+    attachHorizontalSwipe(
+      document.getElementById('sfc-card'),
+      () => { if (sfcDeck.length) { sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } },
+      () => { if (sfcDeck.length) { sfcIndex = (sfcIndex - 1 + sfcDeck.length) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } }
+    );
 
     // Embedded Flashcards Listeners
     document.getElementById('sfc-source-filter').addEventListener('change', rebuildStudyFlashcards);
@@ -8815,9 +9328,12 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       initScratchpadCanvas();
+      renderDailyGoalStrip();
+      updateStudyTimerUI();
       renderSavedTestsList();
       updateCloudSyncUI();
       initSilentPwaSupport();
+      openStudyHub('library'); // Study Hub opens by default!
       scheduleAutoCloudSync();
     });
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nta-jee-cbt-v2.0-studyhub';
+const CACHE_NAME = 'nta-jee-cbt-v2.0-android-study';
 const ASSETS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
