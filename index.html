@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#003366" />
-  <meta name="description" content="NTA JEE (Main) CBT Engine v2.2 — Offline-ready Mock Test Runner with Organic Chemistry (SMILES + mhchem), Diagrams, Subject Slicer &amp; Pro Analytics." />
+  <meta name="description" content="NTA JEE (Main) CBT Engine v2.0 — Mock Test Runner, Dedicated Study Mode, Spaced Repetition Flashcards, Organic Chemistry (SMILES + mhchem) &amp; Master Analytics." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NTA CBT Pro" />
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003366'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='72' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='10'/%3E%3Ctext x='256' y='258' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='162' font-weight='800' fill='%23ffffff'%3ENTA%3C/text%3E%3Crect x='116' y='306' width='280' height='64' rx='32' fill='%23fbbf24'/%3E%3Ctext x='256' y='351' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='800' fill='%230f172a'%3ECBT PRO%3C/text%3E%3C/svg%3E" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003366'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='72' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='10'/%3E%3Ctext x='256' y='258' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='162' font-weight='800' fill='%23ffffff'%3ENTA%3C/text%3E%3Crect x='116' y='306' width='280' height='64' rx='32' fill='%23fbbf24'/%3E%3Ctext x='256' y='351' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='800' fill='%230f172a'%3ECBT PRO%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="./manifest.json" />
-  <title>NTA JEE (Main) CBT Engine v2.2 — Organic Chemistry, Diagrams &amp; Pro Analytics</title>
+  <title>NTA JEE (Main) CBT Engine v2.0</title>
 
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -116,6 +116,188 @@
       transform: scale(1.07);
       z-index: 5;
     }
+
+    /* =====================================================================
+     * DARK MODE (Mock Hub + Global) & STUDY MODE CALM SAGE/EUCALYPTUS THEME
+     * ===================================================================== */
+    [data-mode="study"] {
+      --study-bg:           #F3F6F3;
+      --study-surface:      #FFFFFF;
+      --study-surface-2:    #E6EFE9;
+      --study-header:       #2D4D42;
+      --study-header-text:  #F2F7F4;
+      --study-accent:       #3B6E5C;
+      --study-accent-hover: #2E5849;
+      --study-accent-soft:  #DCEAE3;
+      --study-text:         #1B2A24;
+      --study-text-muted:   #52685E;
+      --study-border:       #D2E0D8;
+      --study-correct:      #2C7A58;
+      --study-correct-bg:   #E5F4EC;
+      --study-wrong:        #B84A4A;
+      --study-wrong-bg:     #FBEAEA;
+      --study-warn:         #B07625;
+      --study-warn-bg:      #FDF5E6;
+    }
+
+    html.dark[data-mode="study"],
+    html.dark [data-mode="study"] {
+      --study-bg:           #111815;
+      --study-surface:      #18221E;
+      --study-surface-2:    #21302A;
+      --study-header:       #15231E;
+      --study-header-text:  #E5EFE9;
+      --study-accent:       #6FA68F;
+      --study-accent-hover: #83B8A2;
+      --study-accent-soft:  #20352C;
+      --study-text:         #E4EDE8;
+      --study-text-muted:   #93ABA0;
+      --study-border:       #2A3C34;
+      --study-correct:      #68BA8F;
+      --study-correct-bg:   #192E24;
+      --study-wrong:        #E07B7B;
+      --study-wrong-bg:     #301D1E;
+      --study-warn:         #DFB15B;
+      --study-warn-bg:      #2D2517;
+    }
+
+    /* Dark Mode Overrides for Mock Hub, Exam, Result & Modals */
+    html.dark body {
+      background-color: #0b1220;
+      color: #e2e8f0;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70 {
+      background-color: #0f172a !important;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-100\/80 {
+      background-color: #162033 !important;
+    }
+    html.dark .bg-white {
+      background-color: #1e293b !important;
+    }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/70,
+    html.dark .bg-blue-100 {
+      background-color: #172554 !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: #2c2112 !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: #0d281f !important;
+    }
+    html.dark .bg-red-50 {
+      background-color: #2d1418 !important;
+    }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f1f5f9 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-600,
+    html.dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-\[\#003366\],
+    html.dark .text-\[\#1e3a8a\] {
+      color: #93c5fd !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300,
+    html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    html.dark .border-blue-300,
+    html.dark .border-blue-200 {
+      border-color: #1d4ed8 !important;
+    }
+    html.dark .border-amber-200,
+    html.dark .border-amber-300 {
+      border-color: #854d0e !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #263449 !important;
+    }
+    html.dark input,
+    html.dark textarea,
+    html.dark select {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    html.dark .nta-not-visited {
+      background-color: #334155;
+      color: #e2e8f0;
+      border-color: #475569;
+    }
+    /* Keep Chemistry SMILES & SVG diagrams crisp on light paper in Dark Mode */
+    html.dark .smiles-card,
+    html.dark .diagram-box,
+    html.dark .reaction-scheme-box,
+    html.dark .opt-visual-card {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #475569 !important;
+    }
+    html.dark .smiles-card *,
+    html.dark .diagram-box *,
+    html.dark .reaction-scheme-box * {
+      color: #0f172a;
+    }
+
+    /* Study Mode Specific Helpers */
+    .study-shell {
+      background-color: var(--study-bg);
+      color: var(--study-text);
+    }
+    .study-surface {
+      background-color: var(--study-surface);
+      color: var(--study-text);
+      border-color: var(--study-border);
+    }
+    .study-surface-2 {
+      background-color: var(--study-surface-2);
+      color: var(--study-text);
+      border-color: var(--study-border);
+    }
+    .study-header {
+      background-color: var(--study-header);
+      color: var(--study-header-text);
+    }
+    .study-btn-primary {
+      background-color: var(--study-accent);
+      color: #ffffff;
+    }
+    html.dark[data-mode="study"] .study-btn-primary,
+    html.dark [data-mode="study"] .study-btn-primary {
+      color: #111815;
+    }
+    .study-btn-primary:hover {
+      background-color: var(--study-accent-hover);
+    }
+    .study-muted {
+      color: var(--study-text-muted);
+    }
+    .study-scratchpad-overlay {
+      background-color: rgba(255, 255, 255, 0.94);
+    }
+    html.dark .study-scratchpad-overlay {
+      background-color: rgba(24, 34, 30, 0.94);
+    }
+    .study-scratchpad-translucent {
+      background-color: rgba(255, 255, 255, 0.48) !important;
+    }
+    html.dark .study-scratchpad-translucent {
+      background-color: rgba(24, 34, 30, 0.50) !important;
+    }
+
     .nta-starred-dot::before {
       content: '★';
       position: absolute;
@@ -718,29 +900,29 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">NTA JEE (Main) CBT</h1>
-              <span class="px-2 py-0.5 rounded-full bg-white/15 text-blue-100 text-[10px] font-bold tracking-wider">v2.2</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-blue-100 text-[10px] font-bold tracking-wider">v2.0</span>
             </div>
-            <p class="text-[11px] text-blue-200/90">Mock Test Engine &bull; Pro Analytics &amp; Mistake Sheet</p>
+            <p class="text-[11px] text-blue-200/90">Mock Test Engine &bull; Analytics &amp; Mistake Sheet</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-open-study-hub" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#3B6E5C] hover:bg-[#49846f] text-white border border-emerald-200/30 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
+            <span>&#127807;</span>
+            <span>Study Mode</span>
+          </button>
           <button id="btn-open-master-analytics" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
             <span>&#128202;</span>
             <span>Master Analytics</span>
-          </button>
-          <button id="btn-open-flashcards" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
-            <span>&#9889;</span>
-            <span>Flashcards</span>
           </button>
           <button id="btn-open-cloud-sync" type="button" class="px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow-sm transition inline-flex items-center gap-1.5">
             <span>&#9729;</span>
             <span id="btn-cloud-sync-label">Cloud Sync</span>
           </button>
-          <button id="btn-open-schema-modal" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
-            Schema &amp; Prompt
+          <button id="btn-open-schema-modal" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
+            Prompts &amp; Schema
           </button>
-          <button id="btn-quick-copy-prompt" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition">
-            Copy AI Prompt
+          <button id="btn-theme-toggle" type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#127769;
           </button>
         </div>
       </div>
@@ -804,16 +986,13 @@
             </button>
           </div>
 
-          <!-- Sample Test + Merge + Download Strip -->
+          <!-- Merge Tests Strip -->
           <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-            <button id="btn-load-sample" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              &#9654; Try Sample Test (9 Qs)
+            <button id="btn-launcher-merge" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-xs sm:text-sm font-bold transition">
+              &#8853; Merge Tests from Library for Revision
             </button>
-            <button id="btn-launcher-merge" type="button" class="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-[#003366] text-xs sm:text-sm font-bold transition">
-              &#8853; Merge Tests
-            </button>
-            <button id="btn-download-sample" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition">
-              &#8681; Sample JSON
+            <button id="btn-launcher-study-link" type="button" class="px-4 py-2.5 rounded-xl bg-[#e6efe9] hover:bg-[#d5e6dc] border border-[#b7d1c3] text-[#2D4D42] text-xs sm:text-sm font-bold transition">
+              &#127807; Open Study Mode &rarr;
             </button>
           </div>
         </div>
@@ -852,6 +1031,355 @@
 
       </section>
     </main>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: DEDICATED STUDY MODE HUB (CALM SAGE / EUCALYPTUS PALETTE)     -->
+  <!-- ===================================================================== -->
+  <div id="view-study-hub" data-mode="study" class="hidden min-h-screen flex flex-col study-shell">
+    <header class="study-header shadow-md sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-study-back-mock" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1">
+            &larr; Mock Hub
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-extrabold leading-tight tracking-tight">&#127807; Study Mode</h1>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold tracking-wider">v2.0</span>
+            </div>
+            <p class="text-[11px] opacity-80 hidden sm:block">Untimed Practice &bull; Spaced Repetition &bull; Flashcards &bull; Separate Library</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-study-cloud-sync" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold transition inline-flex items-center gap-1.5">
+            <span>&#9729;</span>
+            <span id="study-cloud-sync-label">Sync</span>
+          </button>
+          <button id="btn-study-open-prompts" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
+            Prompts
+          </button>
+          <button type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#127769;
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented 2-Tab Navigation Bar -->
+      <div class="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-2">
+        <button id="study-tab-library" type="button" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#2D4D42] shadow-xs transition">
+          &#128218; Study Library
+        </button>
+        <button id="study-tab-flashcards" type="button" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition">
+          &#9889; Flashcards
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+      <!-- TAB 1: STUDY LIBRARY -->
+      <div id="study-panel-library" class="space-y-5">
+        <!-- Smart Decks Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button id="btn-smart-due" type="button" class="study-surface border rounded-2xl p-4 text-left hover:shadow-md transition flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider study-muted">Spaced Repetition</div>
+              <div class="text-sm sm:text-base font-extrabold mt-0.5">&#128257; Due Today</div>
+              <div id="smart-due-sub" class="text-[11px] study-muted mt-0.5">0 questions due</div>
+            </div>
+            <span id="smart-due-count" class="px-3 py-1.5 rounded-xl text-sm font-extrabold" style="background:var(--study-accent-soft);color:var(--study-accent)">0</span>
+          </button>
+
+          <button id="btn-smart-starred" type="button" class="study-surface border rounded-2xl p-4 text-left hover:shadow-md transition flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider study-muted">Bookmarked</div>
+              <div class="text-sm sm:text-base font-extrabold mt-0.5">&#9733; Starred Qs</div>
+              <div id="smart-starred-sub" class="text-[11px] study-muted mt-0.5">Across Study &amp; Mock</div>
+            </div>
+            <span id="smart-starred-count" class="px-3 py-1.5 rounded-xl text-sm font-extrabold" style="background:var(--study-warn-bg);color:var(--study-warn)">0</span>
+          </button>
+
+          <button id="btn-smart-mistakes" type="button" class="study-surface border rounded-2xl p-4 text-left hover:shadow-md transition flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider study-muted">Read-Only Harvester</div>
+              <div class="text-sm sm:text-base font-extrabold mt-0.5">&#127919; Mock Mistakes</div>
+              <div id="smart-mistakes-sub" class="text-[11px] study-muted mt-0.5">Wrong &amp; Unattempted</div>
+            </div>
+            <span id="smart-mistakes-count" class="px-3 py-1.5 rounded-xl text-sm font-extrabold" style="background:var(--study-wrong-bg);color:var(--study-wrong)">0</span>
+          </button>
+        </div>
+
+        <!-- Filter & Action Toolbar -->
+        <div class="study-surface border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="study-subject-pills">
+            <button type="button" data-study-sub="ALL" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-extrabold study-btn-primary transition">All</button>
+            <button type="button" data-study-sub="Physics" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition">Physics</button>
+            <button type="button" data-study-sub="Chemistry" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition">Chemistry</button>
+            <button type="button" data-study-sub="Mathematics" class="study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition">Maths</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input id="study-search-input" type="text" placeholder="Search study packs..." class="px-3 py-1.5 rounded-xl border text-xs outline-none w-full sm:w-48" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+            <button id="btn-study-add-pack" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold study-btn-primary shadow-xs transition">
+              + Add Study JSON
+            </button>
+            <button id="btn-study-use-mock" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold study-surface-2 border transition">
+              &#128229; Use Mock Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Study Packs Grid -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider study-muted">Saved Study Packs (Synced Separately from Mock Tests)</h2>
+            <span id="study-pack-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:var(--study-accent-soft);color:var(--study-accent)">0 Packs</span>
+          </div>
+          <div id="study-packs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EMBEDDED FLASHCARDS STUDIO -->
+      <div id="study-panel-flashcards" class="hidden max-w-3xl mx-auto space-y-4">
+        <div class="study-surface border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sfc-source-filter" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
+              <option value="DUE_STARRED">Due Today &amp; &#9733; Starred</option>
+              <option value="STUDY_PACKS">Study Library Packs</option>
+              <option value="MOCK_MISTAKES">Mock Test Mistakes</option>
+              <option value="ORGANIC_REAGENTS">Organic &amp; Reagents</option>
+              <option value="ALL_COMBINED">All Study + Mock Qs</option>
+              <option value="CURRENT_TEST">Current / Selected Test</option>
+            </select>
+            <select id="sfc-subject-filter" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
+              <option value="ALL">All Subjects</option>
+            </select>
+            <button id="btn-sfc-shuffle" type="button" class="px-3 py-1.5 rounded-xl study-surface-2 border text-xs font-bold transition">&#128256; Shuffle</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold study-muted">
+            <span id="sfc-counter">Card 0 / 0</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px]" style="background:var(--study-correct-bg);color:var(--study-correct)" id="sfc-gotit-badge">Mastered: 0</span>
+          </div>
+        </div>
+
+        <div id="sfc-empty-state" class="hidden study-surface border rounded-2xl py-12 px-6 text-center space-y-2">
+          <div class="text-2xl">&#9889;</div>
+          <div class="text-sm font-extrabold">No flashcards match this filter</div>
+          <p class="text-xs study-muted max-w-sm mx-auto">Add a Study JSON pack, import a Mock Test, or switch the filter above to "All Study + Mock Qs".</p>
+        </div>
+
+        <div id="sfc-stage" class="space-y-3.5">
+          <div id="sfc-card" class="study-surface border rounded-2xl shadow-sm p-5 sm:p-6 min-h-[290px] flex flex-col justify-between cursor-pointer transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color:var(--study-border)">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="sfc-side-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background:var(--study-accent-soft);color:var(--study-accent)">Front &bull; Question</span>
+                <span id="sfc-meta-badge" class="text-[11px] font-semibold study-muted"></span>
+              </div>
+              <button id="btn-sfc-star" type="button" class="px-2.5 py-1 rounded-lg border text-xs font-bold transition">&#9734; Star</button>
+            </div>
+            <div id="sfc-body" class="py-4 text-sm leading-relaxed space-y-3"></div>
+            <div class="pt-2.5 border-t flex items-center justify-between text-[11px] study-muted" style="border-color:var(--study-border)">
+              <span id="sfc-source-label" class="truncate max-w-[260px]"></span>
+              <span>Tap card or press <kbd class="px-1.5 py-0.5 rounded border font-mono text-[10px]">Space</kbd> to flip</span>
+            </div>
+          </div>
+
+          <!-- Flashcard Controls + 3-Button Leitner -->
+          <div class="study-surface border rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="btn-sfc-prev" type="button" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&larr; Prev</button>
+              <button id="btn-sfc-flip" type="button" class="px-4 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Flip Card</button>
+              <button id="btn-sfc-next" type="button" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">Next &rarr;</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-sfc-redo" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-wrong-bg);color:var(--study-wrong);border-color:var(--study-border)">Re-do (1d)</button>
+              <button id="btn-sfc-shaky" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">Shaky (3d)</button>
+              <button id="btn-sfc-gotit" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Got It (7d)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 6: FULL-FOCUS STUDY PRACTICE RUNNER (UNTIMED + SCRATCHPAD)       -->
+  <!-- ===================================================================== -->
+  <div id="view-study-runner" data-mode="study" class="hidden min-h-screen flex flex-col study-shell">
+    <header class="study-header shadow-md sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btn-sr-back" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition shrink-0">
+            &larr; Study Hub
+          </button>
+          <div class="min-w-0">
+            <div id="sr-deck-title" class="text-xs sm:text-sm font-extrabold truncate">Study Session</div>
+            <div id="sr-deck-sub" class="text-[10px] opacity-80 truncate">Untimed Active Recall</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-sr-jump" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-extrabold transition">
+            Q <span id="sr-q-counter">1 / 1</span> &#9662;
+          </button>
+          <button id="btn-sr-star" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#9734; Star
+          </button>
+          <button id="btn-sr-scratchpad" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#9999;&#65039; Pad
+          </button>
+          <button type="button" title="Toggle Dark Mode" class="theme-toggle-btn px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition">
+            &#127769;
+          </button>
+        </div>
+      </div>
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-1 bg-black/15">
+        <div id="sr-progress-bar" class="h-full transition-all duration-200" style="width:0%;background:#a7f3d0"></div>
+      </div>
+    </header>
+
+    <!-- Collapsible Question Jump Drawer -->
+    <div id="sr-jump-drawer" class="hidden border-b study-surface" style="border-color:var(--study-border)">
+      <div class="max-w-5xl mx-auto px-4 py-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider study-muted">Jump to Question</span>
+          <button id="btn-sr-close-jump" type="button" class="text-xs font-bold study-muted hover:underline">Hide</button>
+        </div>
+        <div id="sr-jump-grid" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <main class="max-w-5xl w-full mx-auto px-4 py-5 flex-1 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Main Question Stage -->
+        <div id="sr-main-col" class="lg:col-span-12 space-y-4">
+          <div class="study-surface border rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color:var(--study-border)">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="sr-q-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold" style="background:var(--study-accent-soft);color:var(--study-accent)">Q1</span>
+                <span id="sr-q-subject" class="px-2.5 py-0.5 rounded-lg text-xs font-bold study-surface-2">Subject</span>
+                <span id="sr-q-topic" class="text-xs font-semibold study-muted">Topic</span>
+              </div>
+              <span id="sr-leitner-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+            </div>
+
+            <!-- Saved Trap Note Callout (Visible on Review) -->
+            <div id="sr-trap-banner" class="hidden rounded-xl px-3.5 py-2.5 border text-xs font-semibold flex items-start gap-2" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">
+              <span>&#9888;&#65039;</span>
+              <span id="sr-trap-banner-text"></span>
+            </div>
+
+            <!-- Question Stem + Diagrams -->
+            <div id="sr-q-stem" class="text-sm sm:text-base leading-relaxed space-y-3"></div>
+
+            <!-- Options / Numerical Input -->
+            <div id="sr-options-area" class="space-y-2.5 pt-1"></div>
+
+            <!-- Instant Check Feedback -->
+            <div id="sr-check-feedback" class="hidden rounded-xl p-3.5 border text-xs sm:text-sm font-bold"></div>
+
+            <!-- Progressive 3-Stage Solution Reveal Box -->
+            <div id="sr-reveal-box" class="hidden rounded-xl p-4 border space-y-3 text-xs sm:text-sm" style="background:var(--study-bg);border-color:var(--study-border)">
+              <div id="sr-hint-section" class="hidden space-y-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--study-warn)">&#128161; Formula / Concept Hint</div>
+                <div id="sr-hint-content" class="leading-relaxed"></div>
+              </div>
+              <div id="sr-step-section" class="hidden space-y-1.5 pt-2 border-t" style="border-color:var(--study-border)">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--study-accent)">&#129692; Step-by-Step Reveal</div>
+                <div id="sr-step-content" class="leading-relaxed space-y-2"></div>
+              </div>
+            </div>
+
+            <!-- 1-Line Trap / Shortcut Micro-Note -->
+            <div class="pt-3 border-t flex flex-col sm:flex-row items-stretch sm:items-center gap-2" style="border-color:var(--study-border)">
+              <input id="sr-trap-input" type="text" placeholder="Add 1-line trap / shortcut note (e.g., watch sign of W, hydride shift)..." class="flex-1 px-3 py-2 rounded-xl border text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+              <button id="btn-sr-save-trap" type="button" class="px-3.5 py-2 rounded-xl study-surface-2 border text-xs font-bold transition shrink-0">Save Note</button>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="study-surface border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-sr-check" type="button" class="px-4 py-2 rounded-xl study-btn-primary text-xs sm:text-sm font-extrabold shadow-xs transition">
+                &#10003; Check Answer
+              </button>
+              <button id="btn-sr-reveal" type="button" class="px-3.5 py-2 rounded-xl study-surface-2 border text-xs sm:text-sm font-bold transition">
+                &#128161; Formula Hint
+              </button>
+            </div>
+
+            <!-- 3-Button Leitner + Prev/Next -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-sr-redo" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-wrong-bg);color:var(--study-wrong);border-color:var(--study-border)">Re-do (1d)</button>
+              <button id="btn-sr-shaky" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-warn-bg);color:var(--study-warn);border-color:var(--study-border)">Shaky (3d)</button>
+              <button id="btn-sr-gotit" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold border transition" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Got It (7d)</button>
+              <span class="mx-1 opacity-30">|</span>
+              <button id="btn-sr-prev" type="button" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&larr;</button>
+              <button id="btn-sr-next" type="button" class="px-3.5 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Rough-Work Scratchpad Panel -->
+        <div id="sr-scratchpad-panel" class="hidden lg:col-span-5 study-surface border rounded-2xl shadow-lg overflow-hidden study-scratchpad-overlay">
+          <div class="px-3.5 py-2.5 border-b flex items-center justify-between gap-2" style="border-color:var(--study-border)">
+            <span class="text-xs font-extrabold">&#9999;&#65039; Rough-Work Pad</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-pad-pen" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-btn-primary">Pen</button>
+              <button id="btn-pad-eraser" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">Eraser</button>
+              <button id="btn-pad-translucent" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">50%</button>
+              <button id="btn-pad-clear" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">Clear</button>
+              <button id="btn-pad-close" type="button" class="px-2 py-1 rounded-lg text-[11px] font-bold study-surface-2 border">&times;</button>
+            </div>
+          </div>
+          <div class="relative w-full h-[360px] touch-none">
+            <canvas id="sr-scratchpad-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- STUDY PACK IMPORT / USE MOCK TEST MODAL -->
+  <div id="study-import-modal" data-mode="study" class="no-print hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
+    <div class="study-surface border rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 study-header flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base">&#127807; Add to Study Mode</h3>
+          <p class="text-[11px] opacity-80">Upload a separate Study JSON or open any Mock Test without affecting Mock scores.</p>
+        </div>
+        <button id="btn-close-study-import" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+      </div>
+      <div class="px-5 pt-3 study-surface-2 border-b flex items-center gap-2" style="border-color:var(--study-border)">
+        <button id="study-imp-tab-json" type="button" class="px-3.5 py-2 rounded-t-xl text-xs font-extrabold study-surface border border-b-0 -mb-px">Upload / Paste Study JSON</button>
+        <button id="study-imp-tab-mock" type="button" class="px-3.5 py-2 rounded-t-xl text-xs font-bold study-muted">Use Mock Test JSON</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Panel A: Upload / Paste Study JSON -->
+        <div id="study-imp-panel-json" class="space-y-3.5">
+          <div id="study-dropzone" class="border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition" style="border-color:var(--study-border);background:var(--study-bg)">
+            <p class="text-sm font-extrabold">Drop a Study Pack <code>.json</code> file here</p>
+            <p class="text-[11px] study-muted mt-1">Accepts standard v2.0 CBT JSONs &mdash; saved separately from Mock Tests.</p>
+            <span class="inline-block mt-3 px-4 py-2 rounded-xl study-btn-primary text-xs font-extrabold">Browse Study JSON</span>
+            <input id="study-json-file-input" type="file" accept=".json,application/json,text/plain" class="hidden" />
+          </div>
+          <div class="space-y-2">
+            <label for="study-json-paste" class="text-xs font-bold study-muted">Or paste raw Study JSON:</label>
+            <textarea id="study-json-paste" rows="5" spellcheck="false" placeholder='{ "meta": { "title": "Organic Reagents Drill" }, "questions": [...] }' class="w-full p-3 rounded-xl border font-mono text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)"></textarea>
+            <button id="btn-study-load-pasted" type="button" class="w-full py-2.5 rounded-xl study-btn-primary text-xs sm:text-sm font-extrabold transition">
+              Save to Study Library &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel B: Use Existing Mock Tests -->
+        <div id="study-imp-panel-mock" class="hidden space-y-3">
+          <p class="text-xs study-muted">Practice any saved Mock Test directly in Study Mode (zero changes to your Mock scores) or copy it into your Study Library.</p>
+          <div id="study-mock-picker-list" class="space-y-2.5 max-h-[360px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -1557,25 +2085,61 @@
 
   <div id="schema-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/65">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200">
-      <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between">
+      <div class="px-5 py-3.5 bg-[#003366] text-white flex items-center justify-between gap-2">
         <div>
-          <h3 class="font-bold text-sm sm:text-base">v2.2 JSON Schema &amp; AI PDF-to-JSON Prompt (Organic Chem + Diagrams)</h3>
-          <p class="text-[11px] text-blue-200">Supports isomeric SMILES, multi-step reaction schemes, KaTeX \ce{}, rich structural MCQ options, and accurate SVG/image diagrams.</p>
+          <h3 class="font-bold text-sm sm:text-base">v2.0 Prompts &amp; JSON Schema Hub</h3>
+          <p class="text-[11px] text-blue-200">All AI prompts (Mock Tests + Study Packs) and JSON schema in one place.</p>
         </div>
-        <button id="btn-close-schema" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+        <button id="btn-close-schema" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
       </div>
-      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs sm:text-sm text-slate-700">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h4 class="font-extrabold text-[#003366]">1. One-Click PDF-to-JSON Prompt (v2 Pro)</h4>
-            <button id="btn-modal-copy-prompt" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
-              Copy Prompt
+      <div class="px-5 pt-3 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center gap-2">
+        <button id="prompt-tab-mock" type="button" class="px-3.5 py-2 rounded-t-xl text-xs font-extrabold bg-white text-[#003366] border border-b-0 border-slate-200 -mb-px">
+          Mock Test Prompt
+        </button>
+        <button id="prompt-tab-study" type="button" class="px-3.5 py-2 rounded-t-xl text-xs font-bold text-slate-600 hover:text-slate-900">
+          &#127807; Study Pack Prompt
+        </button>
+        <button id="prompt-tab-schema" type="button" class="px-3.5 py-2 rounded-t-xl text-xs font-bold text-slate-600 hover:text-slate-900">
+          JSON Schema &amp; Sample
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+        <!-- Tab 1: Mock Test Prompt -->
+        <div id="prompt-panel-mock" class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-[#003366]">PDF-to-JSON Mock Test Prompt (v2.0)</h4>
+              <p class="text-[11px] text-slate-500">Use with any JEE Mock Test PDF / PYQs to generate full CBT-ready JSON with SMILES, reaction schemes &amp; SVGs.</p>
+            </div>
+            <button id="btn-modal-copy-prompt" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              Copy Mock Prompt
             </button>
           </div>
           <pre id="ai-prompt-preview" class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] sm:text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
         </div>
-        <div class="space-y-2">
-          <h4 class="font-extrabold text-[#003366]">2. Complete v2 JSON Schema</h4>
+
+        <!-- Tab 2: Study Pack Prompt -->
+        <div id="prompt-panel-study" class="hidden space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-[#2D4D42]">Study Pack &amp; Flashcards Prompt (v2.0)</h4>
+              <p class="text-[11px] text-slate-500">Use to generate chapter-wise revision drills, Organic reagent decks, and formula-rich Study Mode JSONs.</p>
+            </div>
+            <button id="btn-modal-copy-study-prompt" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#3B6E5C] hover:bg-[#2E5849] text-white text-xs font-extrabold transition">
+              Copy Study Prompt
+            </button>
+          </div>
+          <pre id="study-prompt-preview" class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] sm:text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+
+        <!-- Tab 3: JSON Schema & Sample Download -->
+        <div id="prompt-panel-schema" class="hidden space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-extrabold text-[#003366]">Complete v2.0 JSON Schema</h4>
+            <button id="btn-download-sample" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold transition">
+              &#8681; Download Sample JSON
+            </button>
+          </div>
           <pre id="json-schema-preview" class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-mono text-[11px] overflow-x-auto leading-relaxed"></pre>
         </div>
       </div>
@@ -1930,11 +2494,32 @@
         <div id="master-empty-state" class="hidden py-12 text-center bg-white rounded-2xl border border-slate-200 space-y-2">
           <div class="text-2xl">&#128202;</div>
           <div class="text-sm font-extrabold text-slate-800">No completed tests in Library yet</div>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto">Complete at least one mock test (or try the built-in 9-question sample test) to unlock your All-Time Master Weakness Map.</p>
+          <p class="text-xs text-slate-500 max-w-sm mx-auto">Complete at least one mock test to unlock your Master Analytics &amp; Weakness Map.</p>
         </div>
 
         <!-- Populated Dashboard -->
         <div id="master-content-wrap" class="space-y-5">
+          <!-- Specific Test Selector Bar -->
+          <div id="master-test-selector-wrap" class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-[#003366]">Filter Tests Included</span>
+                <span id="master-selected-count-badge" class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">0 / 0 selected</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-master-sel-all" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">Select All</button>
+                <button id="btn-master-sel-recent5" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">Last 5</button>
+                <button id="btn-master-sel-none" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">Clear</button>
+              </div>
+            </div>
+            <div id="master-test-pills" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div id="master-none-selected-msg" class="hidden py-8 text-center bg-white rounded-2xl border border-slate-200 text-xs font-semibold text-slate-500">
+            Select at least one test above to view analytics and chapter weakness insights.
+          </div>
+
+          <div id="master-metrics-wrap" class="space-y-5">
           <!-- KPI Row -->
           <div id="master-kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
@@ -2004,6 +2589,7 @@
                 <tbody id="master-chap-tbody" class="divide-y divide-slate-200"></tbody>
               </table>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -2129,7 +2715,7 @@
     /*************************************************************************
      * 1. UPDATED V2 AI PDF-TO-JSON PROMPT & SCHEMA
      *************************************************************************/
-    const AI_CONVERSION_PROMPT = `Convert all questions, answer keys, and step-by-step solutions from the attached JEE Mock Test PDF into a single valid JSON object compatible with my "NTA JEE (Main) CBT Engine v2.2 — Organic Chemistry, Diagrams & Pro Analytics".
+    const AI_CONVERSION_PROMPT = `Convert all questions, answer keys, and step-by-step solutions from the attached JEE Mock Test PDF into a single valid JSON object compatible with my "NTA JEE (Main) CBT Engine v2.0".
 
 STRICT FORMATTING & ACCURACY RULES:
 1. Output ONLY raw valid JSON (no intro/outro prose). Double-escape ALL LaTeX backslashes in JSON strings (e.g., "\\\\frac{1}{2}", "\\\\ce{H2SO4}", "\\\\Delta", "\\\\sin\\\\theta").
@@ -2170,7 +2756,7 @@ STRICT FORMATTING & ACCURACY RULES:
    - MCQs: \`"type": "mcq"\`, 4 options, \`"answer": 1..4\` (1-based integer). Numericals: \`"type": "numerical"\`, \`"answer": <number>\`.
    - Before outputting, verify: (a) JSON parses cleanly, (b) every SMILES has valid valency & stereo, (c) every SVG fits inside its \`viewBox\` with unique marker IDs, and (d) \`"answer"\` matches \`"solution"\`.
 
-EXACT V2.2 JSON SCHEMA:
+EXACT V2.0 JSON SCHEMA:
 {
   "meta": {
     "id": "jee-mock-paper-1",
@@ -2285,7 +2871,7 @@ EXACT V2.2 JSON SCHEMA:
     const SAMPLE_TEST = {
       meta: {
         id: 'nta-v2-sample-9q',
-        title: 'NTA JEE (Main) v2.2 — Organic Chem, Diagrams & Pro Sample (9 Qs)',
+        title: 'NTA JEE (Main) v2.0 — Organic Chem & Diagrams Sample (9 Qs)',
         durationMinutes: 25,
         totalMarks: 36,
         sectionBAttemptLimit: 1,
@@ -3005,9 +3591,13 @@ EXACT V2.2 JSON SCHEMA:
     }
 
     function switchView(viewId) {
-      ['view-launcher', 'view-instructions', 'view-exam', 'view-result'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      ['view-launcher', 'view-instructions', 'view-exam', 'view-result', 'view-study-hub', 'view-study-runner'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
       });
+      const isStudy = viewId === 'view-study-hub' || viewId === 'view-study-runner';
+      document.documentElement.dataset.mode = isStudy ? 'study' : 'mock';
+      document.body.dataset.mode = isStudy ? 'study' : 'mock';
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -3410,20 +4000,59 @@ EXACT V2.2 JSON SCHEMA:
     document.getElementById('btn-load-pasted').addEventListener('click', () => handleLoadTest(document.getElementById('json-paste-textarea').value));
     document.getElementById('btn-clear-paste').addEventListener('click', () => { document.getElementById('json-paste-textarea').value = ''; clearLoaderError(); });
 
-    document.getElementById('btn-load-sample').addEventListener('click', () => handleLoadTest(SAMPLE_TEST));
+    const STUDY_PACK_PROMPT = `Generate a JEE (Main) Study Mode Revision Pack JSON (v2.0) for the requested chapter/topic.
+Return ONLY valid JSON with:
+{
+  "meta": { "id": "study-topic-slug", "title": "Chapter Revision Pack (N Qs)", "durationMinutes": 45, "sectionBAttemptLimit": 999, "markingScheme": { "A": {"correct":4,"incorrect":-1,"unattempted":0}, "B": {"correct":4,"incorrect":-1,"unattempted":0} }, "tolerance": 0.02 },
+  "questions": [
+    {
+      "id": 1, "subject": "Chemistry", "section": "A", "type": "MCQ", "topic": "Aldehydes & Ketones",
+      "question": "Clear question text using KaTeX $...$ and \\ce{...}",
+      "options": ["Option 1", "Option 2", "Option 3", "Option 4"],
+      "answer": "1",
+      "keyFormula": "Core formula / reagent rule / named reaction shortcut (used for Study Hints & Flashcards)",
+      "solution": "Step 1: Identify functional group...\n\nStep 2: Apply reagent mechanism...\n\nStep 3: Final product & common trap.",
+      "smiles": "optional_isomeric_smiles_for_organic",
+      "reactionScheme": { "steps": [{ "type": "mol", "smiles": "CC=O", "label": "Acetaldehyde" }, { "type": "arrow", "above": "dil. NaOH", "below": "Δ" }, { "type": "mol", "smiles": "CC=CC=O", "label": "Crotonaldehyde" }] }
+    }
+  ]
+}
+RULES: Always include a crisp keyFormula and multi-step solution separated by blank lines (\n\n) so Progressive 3-Stage Reveal and Auto Flashcards work smoothly.`;
+
     document.getElementById('btn-download-sample').addEventListener('click', () => {
-      downloadFile(JSON.stringify(SAMPLE_TEST, null, 2), 'nta_v2.2_chem_diagrams_sample.json', 'application/json');
-      showToast('v2 Sample JSON downloaded!', 'success');
+      downloadFile(JSON.stringify(SAMPLE_TEST, null, 2), 'nta_v2.0_sample.json', 'application/json');
+      showToast('v2.0 Sample JSON downloaded!', 'success');
     });
 
     const schemaModal = document.getElementById('schema-modal');
     document.getElementById('ai-prompt-preview').textContent = AI_CONVERSION_PROMPT;
+    document.getElementById('study-prompt-preview').textContent = STUDY_PACK_PROMPT;
     document.getElementById('json-schema-preview').textContent = SCHEMA_SNIPPET;
-    document.getElementById('btn-open-schema-modal').addEventListener('click', () => schemaModal.classList.remove('hidden'));
+
+    function switchPromptTab(tab) {
+      const tabs = { mock: 'prompt-tab-mock', study: 'prompt-tab-study', schema: 'prompt-tab-schema' };
+      const panels = { mock: 'prompt-panel-mock', study: 'prompt-panel-study', schema: 'prompt-panel-schema' };
+      Object.keys(tabs).forEach(k => {
+        const active = k === tab;
+        const btn = document.getElementById(tabs[k]);
+        const pan = document.getElementById(panels[k]);
+        if (pan) pan.classList.toggle('hidden', !active);
+        if (btn) {
+          btn.className = active
+            ? 'px-3.5 py-2 rounded-t-xl text-xs font-extrabold bg-white text-[#003366] border border-b-0 border-slate-200 -mb-px'
+            : 'px-3.5 py-2 rounded-t-xl text-xs font-bold text-slate-600 hover:text-slate-900';
+        }
+      });
+    }
+    document.getElementById('prompt-tab-mock').addEventListener('click', () => switchPromptTab('mock'));
+    document.getElementById('prompt-tab-study').addEventListener('click', () => switchPromptTab('study'));
+    document.getElementById('prompt-tab-schema').addEventListener('click', () => switchPromptTab('schema'));
+
+    document.getElementById('btn-open-schema-modal').addEventListener('click', () => { switchPromptTab('mock'); schemaModal.classList.remove('hidden'); });
     document.getElementById('btn-close-schema').addEventListener('click', () => schemaModal.classList.add('hidden'));
     schemaModal.addEventListener('click', (e) => { if (e.target === schemaModal) schemaModal.classList.add('hidden'); });
-    document.getElementById('btn-quick-copy-prompt').addEventListener('click', () => copyTextToClipboard(AI_CONVERSION_PROMPT, 'v2.2 Organic Chem & Diagrams Prompt copied!'));
-    document.getElementById('btn-modal-copy-prompt').addEventListener('click', () => copyTextToClipboard(AI_CONVERSION_PROMPT, 'v2.2 Organic Chem & Diagrams Prompt copied!'));
+    document.getElementById('btn-modal-copy-prompt').addEventListener('click', () => copyTextToClipboard(AI_CONVERSION_PROMPT, 'v2.0 Mock Test Prompt copied!'));
+    document.getElementById('btn-modal-copy-study-prompt').addEventListener('click', () => copyTextToClipboard(STUDY_PACK_PROMPT, 'v2.0 Study Pack Prompt copied!'));
 
     /*************************************************************************
      * 8. PRE-EXAM INSTRUCTIONS VIEW & SUBJECT SLICER (v2.1)
@@ -6009,12 +6638,21 @@ EXACT V2.2 JSON SCHEMA:
     const masterSubFilterEl = document.getElementById('master-sub-filter');
     const masterSortSelectEl = document.getElementById('master-sort-select');
     let cachedMasterData = null;
+    let selectedMasterTestIds = new Set();
+    let allCompletedMasterTests = [];
 
-    function computeAllTimeMasterAnalytics() {
+    function getAllCompletedTestsSorted() {
       const store = getSavedStore();
-      const completed = Object.values(store)
+      return Object.values(store)
         .filter(e => e && e.test && e.session && e.session.phase === 'result')
         .sort((a, b) => (a.session.updatedAt || 0) - (b.session.updatedAt || 0));
+    }
+
+    function computeAllTimeMasterAnalytics(selectedIdSet = null) {
+      const allCompleted = getAllCompletedTestsSorted();
+      const completed = selectedIdSet
+        ? allCompleted.filter(e => selectedIdSet.has(e.test.meta.id))
+        : allCompleted;
 
       let totalQsAttempted = 0, totalCorrect = 0, totalWrong = 0, totalTimeSec = 0, totalStarred = 0;
       const bySubject = {};
@@ -6180,10 +6818,18 @@ EXACT V2.2 JSON SCHEMA:
         qState, timeSpentSec, visitCount, mistakeTags, mistakeNotes, starred, studyChecked,
         updatedAt: Date.now()
       };
-      persistCurrentSession();
       masterModalEl.classList.add('hidden');
-      showToast(`Started Study Mode drill for "${topic}" (${deduped.length} Qs)!`, 'success');
-      enterExamView();
+      if (typeof startStudyRunnerDeck === 'function') {
+        startStudyRunnerDeck({
+          title: `Chapter Drill: ${topic}`,
+          subtitle: `${subject} • Missed & Starred (${deduped.length} Qs)`,
+          questions: deduped
+        });
+        showToast(`Opened "${topic}" drill (${deduped.length} Qs) in Study Mode!`, 'success');
+      } else {
+        persistCurrentSession();
+        enterExamView();
+      }
     }
 
     function renderMasterChapterTable() {
@@ -6224,12 +6870,43 @@ EXACT V2.2 JSON SCHEMA:
       });
     }
 
+    function renderMasterTestPills() {
+      const pillsEl = document.getElementById('master-test-pills');
+      const countBadge = document.getElementById('master-selected-count-badge');
+      const total = allCompletedMasterTests.length;
+      const selCount = allCompletedMasterTests.filter(e => selectedMasterTestIds.has(e.test.meta.id)).length;
+      if (countBadge) countBadge.textContent = `${selCount} / ${total} selected`;
+      if (!pillsEl) return;
+
+      pillsEl.innerHTML = allCompletedMasterTests.slice().reverse().map(entry => {
+        const id = entry.test.meta.id;
+        const checked = selectedMasterTestIds.has(id);
+        const title = entry.test.meta.title || id;
+        return `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-[11px] font-bold cursor-pointer transition ${
+            checked ? 'bg-[#003366] text-white border-[#003366]' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
+          }">
+            <input type="checkbox" class="master-test-cb accent-amber-400" value="${escapeHtml(id)}" ${checked ? 'checked' : ''} />
+            <span class="truncate max-w-[200px]">${escapeHtml(title)}</span>
+          </label>`;
+      }).join('');
+
+      pillsEl.querySelectorAll('.master-test-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedMasterTestIds.add(cb.value);
+          else selectedMasterTestIds.delete(cb.value);
+          renderMasterTestPills();
+          renderMasterAnalyticsDashboard();
+        });
+      });
+    }
+
     function openMasterAnalyticsModal() {
-      cachedMasterData = computeAllTimeMasterAnalytics();
+      allCompletedMasterTests = getAllCompletedTestsSorted();
       const emptyEl = document.getElementById('master-empty-state');
       const wrapEl = document.getElementById('master-content-wrap');
 
-      if (cachedMasterData.completedCount === 0) {
+      if (allCompletedMasterTests.length === 0) {
         emptyEl.classList.remove('hidden');
         wrapEl.classList.add('hidden');
         masterModalEl.classList.remove('hidden');
@@ -6238,6 +6915,23 @@ EXACT V2.2 JSON SCHEMA:
 
       emptyEl.classList.add('hidden');
       wrapEl.classList.remove('hidden');
+      selectedMasterTestIds = new Set(allCompletedMasterTests.map(e => e.test.meta.id));
+      renderMasterTestPills();
+      renderMasterAnalyticsDashboard();
+      masterModalEl.classList.remove('hidden');
+    }
+
+    function renderMasterAnalyticsDashboard() {
+      cachedMasterData = computeAllTimeMasterAnalytics(selectedMasterTestIds);
+      const noneMsg = document.getElementById('master-none-selected-msg');
+      const metricsWrap = document.getElementById('master-metrics-wrap');
+      if (cachedMasterData.completedCount === 0) {
+        if (noneMsg) noneMsg.classList.remove('hidden');
+        if (metricsWrap) metricsWrap.classList.add('hidden');
+        return;
+      }
+      if (noneMsg) noneMsg.classList.add('hidden');
+      if (metricsWrap) metricsWrap.classList.remove('hidden');
 
       const d = cachedMasterData;
       document.getElementById('master-kpi-grid').innerHTML = `
@@ -6517,8 +7211,10 @@ EXACT V2.2 JSON SCHEMA:
       fcModalEl.classList.remove('hidden');
     }
 
-    document.getElementById('btn-open-flashcards').addEventListener('click', () => openFlashcardsModal('MISTAKES_STARRED'));
-    document.getElementById('btn-res-flashcards').addEventListener('click', () => openFlashcardsModal('CURRENT_TEST'));
+    document.getElementById('btn-res-flashcards').addEventListener('click', () => {
+      if (typeof openStudyHub === 'function') openStudyHub('flashcards', 'CURRENT_TEST');
+      else openFlashcardsModal('CURRENT_TEST');
+    });
     document.getElementById('btn-close-flashcards').addEventListener('click', () => fcModalEl.classList.add('hidden'));
     fcModalEl.addEventListener('click', (e) => { if (e.target === fcModalEl) fcModalEl.classList.add('hidden'); });
     fcSourceEl.addEventListener('change', rebuildFlashcardDeck);
@@ -6822,16 +7518,22 @@ EXACT V2.2 JSON SCHEMA:
       const parsed = JSON.parse(rawText);
       return {
         store: (parsed && parsed.store && typeof parsed.store === 'object') ? parsed.store : {},
-        deletedTests: (parsed && parsed.deletedTests && typeof parsed.deletedTests === 'object') ? parsed.deletedTests : {}
+        deletedTests: (parsed && parsed.deletedTests && typeof parsed.deletedTests === 'object') ? parsed.deletedTests : {},
+        studyPacks: (parsed && parsed.studyPacks && typeof parsed.studyPacks === 'object') ? parsed.studyPacks : {},
+        deletedStudyPacks: (parsed && parsed.deletedStudyPacks && typeof parsed.deletedStudyPacks === 'object') ? parsed.deletedStudyPacks : {},
+        studyMeta: (parsed && parsed.studyMeta && typeof parsed.studyMeta === 'object') ? parsed.studyMeta : null
       };
     }
 
-    async function pushStoreToGist(cfg, store, deletedTests = {}) {
+    async function pushStoreToGist(cfg, store, deletedTests = {}, studyPacks = {}, deletedStudyPacks = {}, studyMeta = null) {
       const payloadStr = JSON.stringify({
-        format: 'nta-cbt-library-backup-v1',
+        format: 'nta-cbt-library-backup-v2',
         updatedAt: new Date().toISOString(),
         store,
-        deletedTests
+        deletedTests,
+        studyPacks,
+        deletedStudyPacks,
+        studyMeta: studyMeta || (typeof getStudyMeta === 'function' ? getStudyMeta() : { stars: {}, notes: {}, leitner: {}, updatedAt: 0 })
       }, null, 2);
 
       const body = JSON.stringify({
@@ -6881,6 +7583,9 @@ EXACT V2.2 JSON SCHEMA:
         const gistId = await resolveSyncGistId(cfg);
         let finalStore = getSavedStore();
         let finalDeleted = getDeletedTombstones();
+        let finalStudyPacks = typeof getStudyPacks === 'function' ? getStudyPacks() : {};
+        let finalStudyDeleted = typeof getStudyDeletedTombstones === 'function' ? getStudyDeletedTombstones() : {};
+        let finalStudyMeta = typeof getStudyMeta === 'function' ? getStudyMeta() : { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
 
         if (mode === 'pull') {
           if (!gistId) {
@@ -6892,11 +7597,22 @@ EXACT V2.2 JSON SCHEMA:
           finalDeleted = merged.deletedTests;
           writeSavedStore(finalStore);
           writeDeletedTombstones(finalDeleted);
+          if (typeof smartMergeStudyPacks === 'function') {
+            const mStudy = smartMergeStudyPacks(finalStudyPacks, remote.studyPacks, finalStudyDeleted, remote.deletedStudyPacks);
+            finalStudyPacks = mStudy.packs;
+            finalStudyDeleted = mStudy.deleted;
+            writeStudyPacks(finalStudyPacks);
+            writeStudyDeletedTombstones(finalStudyDeleted);
+          }
+          if (typeof smartMergeStudyMeta === 'function' && remote.studyMeta) {
+            finalStudyMeta = smartMergeStudyMeta(finalStudyMeta, remote.studyMeta);
+            writeStudyMeta(finalStudyMeta);
+          }
           renderSavedTestsList();
+          if (typeof renderStudyHub === 'function') renderStudyHub();
         } else if (mode === 'push') {
-          await pushStoreToGist(cfg, finalStore, finalDeleted);
+          await pushStoreToGist(cfg, finalStore, finalDeleted, finalStudyPacks, finalStudyDeleted, finalStudyMeta);
         } else {
-          // Smart Merge: pull if Gist exists, merge newest updates + deletion tombstones, then push back
           if (gistId) {
             const remote = await fetchRemoteGistPayload(cfg, gistId);
             const merged = smartMergeSavedStores(finalStore, remote.store, finalDeleted, remote.deletedTests);
@@ -6904,17 +7620,32 @@ EXACT V2.2 JSON SCHEMA:
             finalDeleted = merged.deletedTests;
             writeSavedStore(finalStore);
             writeDeletedTombstones(finalDeleted);
+            if (typeof smartMergeStudyPacks === 'function') {
+              const mStudy = smartMergeStudyPacks(finalStudyPacks, remote.studyPacks, finalStudyDeleted, remote.deletedStudyPacks);
+              finalStudyPacks = mStudy.packs;
+              finalStudyDeleted = mStudy.deleted;
+              writeStudyPacks(finalStudyPacks);
+              writeStudyDeletedTombstones(finalStudyDeleted);
+            }
+            if (typeof smartMergeStudyMeta === 'function' && remote.studyMeta) {
+              finalStudyMeta = smartMergeStudyMeta(finalStudyMeta, remote.studyMeta);
+              writeStudyMeta(finalStudyMeta);
+            }
             renderSavedTestsList();
+            if (typeof renderStudyHub === 'function') renderStudyHub();
           }
-          await pushStoreToGist(cfg, finalStore, finalDeleted);
+          await pushStoreToGist(cfg, finalStore, finalDeleted, finalStudyPacks, finalStudyDeleted, finalStudyMeta);
         }
 
         cfg.lastSyncedAt = Date.now();
         saveCloudConfig(cfg);
         cloudSyncInFlight = false;
         const count = Object.keys(finalStore).length;
-        updateCloudSyncUI(`Synced ${count} saved test${count === 1 ? '' : 's'} just now.`, false);
-        if (!silent) showToast(`Cloud Sync complete (${count} test${count === 1 ? '' : 's'} synced)!`, 'success');
+        const studyCount = Object.keys(finalStudyPacks).length;
+        updateCloudSyncUI(`Synced ${count} mock & ${studyCount} study pack${studyCount === 1 ? '' : 's'} just now.`, false);
+        const studySyncLbl = document.getElementById('study-cloud-sync-label');
+        if (studySyncLbl) studySyncLbl.textContent = 'Synced ✓';
+        if (!silent) showToast(`Cloud Sync complete (${count} mocks, ${studyCount} study packs)!`, 'success');
       } catch (err) {
         cloudSyncInFlight = false;
         updateCloudSyncUI(err.message || 'Cloud sync failed.', true);
@@ -7019,7 +7750,1071 @@ EXACT V2.2 JSON SCHEMA:
     /*************************************************************************
      * 13. INITIALIZATION
      *************************************************************************/
+
+    /*************************************************************************
+     * 14. DARK MODE THEME CONTROLLER (PERSISTED)
+     *************************************************************************/
+    const THEME_STORAGE_KEY = 'nta_cbt_theme_v1';
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+        btn.innerHTML = isDark ? '&#9728;&#65039;' : '&#127769;';
+        btn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      });
+      try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
+      applyTheme(saved);
+    }
+
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(next);
+      });
+    });
+
+    // Master Analytics Selector Quick Buttons
+    document.getElementById('btn-master-sel-all').addEventListener('click', () => {
+      selectedMasterTestIds = new Set(allCompletedMasterTests.map(e => e.test.meta.id));
+      renderMasterTestPills();
+      renderMasterAnalyticsDashboard();
+    });
+    document.getElementById('btn-master-sel-recent5').addEventListener('click', () => {
+      selectedMasterTestIds = new Set(allCompletedMasterTests.slice(-5).map(e => e.test.meta.id));
+      renderMasterTestPills();
+      renderMasterAnalyticsDashboard();
+    });
+    document.getElementById('btn-master-sel-none').addEventListener('click', () => {
+      selectedMasterTestIds = new Set();
+      renderMasterTestPills();
+      renderMasterAnalyticsDashboard();
+    });
+
+    /*************************************************************************
+     * 15. DEDICATED STUDY MODE ENGINE (SEPARATE STORAGE, LEITNER, SCRATCHPAD,
+     *     3-STAGE REVEAL, TRAP NOTES, MOCK MISTAKES HARVESTER & FLASHCARDS)
+     *************************************************************************/
+    const STUDY_PACKS_KEY = 'nta_cbt_study_packs_v1';
+    const STUDY_DELETED_KEY = 'nta_cbt_study_deleted_v1';
+    const STUDY_META_KEY = 'nta_cbt_study_meta_v1';
+
+    function getStudyPacks() {
+      try {
+        const raw = localStorage.getItem(STUDY_PACKS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) { return {}; }
+    }
+    function writeStudyPacks(map) {
+      try { localStorage.setItem(STUDY_PACKS_KEY, JSON.stringify(map || {})); } catch (e) {}
+    }
+    function getStudyDeletedTombstones() {
+      try {
+        const raw = localStorage.getItem(STUDY_DELETED_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) { return {}; }
+    }
+    function writeStudyDeletedTombstones(map) {
+      try { localStorage.setItem(STUDY_DELETED_KEY, JSON.stringify(map || {})); } catch (e) {}
+    }
+    function getStudyMeta() {
+      try {
+        const raw = localStorage.getItem(STUDY_META_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') {
+          return {
+            stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
+            notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
+            leitner: parsed.leitner && typeof parsed.leitner === 'object' ? parsed.leitner : {},
+            updatedAt: Number(parsed.updatedAt || 0)
+          };
+        }
+      } catch (e) {}
+      return { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
+    }
+    function writeStudyMeta(meta) {
+      meta.updatedAt = Date.now();
+      try { localStorage.setItem(STUDY_META_KEY, JSON.stringify(meta)); } catch (e) {}
+    }
+
+    function smartMergeStudyPacks(localPacks, remotePacks, localDel = {}, remoteDel = {}) {
+      const mergedDel = {};
+      new Set([...Object.keys(localDel || {}), ...Object.keys(remoteDel || {})]).forEach(id => {
+        const ts = Math.max(Number(localDel?.[id] || 0), Number(remoteDel?.[id] || 0));
+        if (ts > 0) mergedDel[id] = ts;
+      });
+      const merged = {};
+      new Set([...Object.keys(localPacks || {}), ...Object.keys(remotePacks || {})]).forEach(id => {
+        const loc = localPacks?.[id];
+        const rem = remotePacks?.[id];
+        let winner = null;
+        if (loc && !rem) winner = loc;
+        else if (!loc && rem) winner = rem;
+        else if (loc && rem) winner = Number(rem.updatedAt || 0) > Number(loc.updatedAt || 0) ? rem : loc;
+        if (!winner) return;
+        const wTs = Number(winner.updatedAt || 0);
+        const dTs = Number(mergedDel[id] || 0);
+        if (dTs > 0 && dTs >= wTs) return;
+        merged[id] = winner;
+        if (dTs > 0 && wTs > dTs) delete mergedDel[id];
+      });
+      return { packs: merged, deleted: mergedDel };
+    }
+
+    function smartMergeStudyMeta(localMeta, remoteMeta) {
+      const loc = localMeta || { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
+      const rem = remoteMeta || { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
+      const out = { stars: { ...loc.stars }, notes: { ...loc.notes }, leitner: { ...loc.leitner }, updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0) };
+      Object.entries(rem.stars || {}).forEach(([k, v]) => {
+        if (!out.stars[k] || Number(v?.updatedAt || 0) > Number(out.stars[k]?.updatedAt || 0)) out.stars[k] = v;
+      });
+      Object.entries(rem.notes || {}).forEach(([k, v]) => {
+        if (!out.notes[k] || Number(v?.updatedAt || 0) > Number(out.notes[k]?.updatedAt || 0)) out.notes[k] = v;
+      });
+      Object.entries(rem.leitner || {}).forEach(([k, v]) => {
+        if (!out.leitner[k] || Number(v?.updatedAt || 0) > Number(out.leitner[k]?.updatedAt || 0)) out.leitner[k] = v;
+      });
+      return out;
+    }
+
+    function hashStudyQuestion(q) {
+      const raw = `${q.subject || ''}|${(q.question || '').slice(0, 140)}|${String(q.answer ?? '')}`;
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'q_' + (h >>> 0).toString(36);
+    }
+
+    function isStudyStarred(q) {
+      const meta = getStudyMeta();
+      const entry = meta.stars[hashStudyQuestion(q)];
+      return Boolean(entry && entry.val);
+    }
+    function toggleStudyStar(q) {
+      const meta = getStudyMeta();
+      const h = hashStudyQuestion(q);
+      const next = !(meta.stars[h] && meta.stars[h].val);
+      meta.stars[h] = { val: next, updatedAt: Date.now() };
+      writeStudyMeta(meta);
+      scheduleAutoCloudSync();
+      return next;
+    }
+    function getStudyTrapNote(q) {
+      const meta = getStudyMeta();
+      return meta.notes[hashStudyQuestion(q)]?.text || '';
+    }
+    function setStudyTrapNote(q, text) {
+      const meta = getStudyMeta();
+      meta.notes[hashStudyQuestion(q)] = { text: String(text || '').trim(), updatedAt: Date.now() };
+      writeStudyMeta(meta);
+      scheduleAutoCloudSync();
+    }
+    function getStudyLeitner(q) {
+      const meta = getStudyMeta();
+      return meta.leitner[hashStudyQuestion(q)] || null;
+    }
+    function rateStudyLeitner(q, box) {
+      // box: 1 = Re-do (1d), 2 = Shaky (3d), 3 = Got It (7d)
+      const days = box === 1 ? 1 : (box === 2 ? 3 : 7);
+      const meta = getStudyMeta();
+      meta.leitner[hashStudyQuestion(q)] = {
+        box,
+        nextDue: Date.now() + days * 24 * 60 * 60 * 1000,
+        updatedAt: Date.now()
+      };
+      writeStudyMeta(meta);
+      scheduleAutoCloudSync();
+    }
+
+    // Collect Smart Deck Pools (Read-Only on Mock Tests)
+    function collectAllStudyAndMockQuestions() {
+      const studyPacks = Object.values(getStudyPacks()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const mockEntries = Object.values(getSavedStore()).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
+      const meta = getStudyMeta();
+      const now = Date.now();
+
+      const dueList = [];
+      const starredList = [];
+      const mockMistakesList = [];
+      const allCombined = [];
+      const seenCombined = new Set();
+
+      studyPacks.forEach(pack => {
+        (pack.test?.questions || []).forEach(q => {
+          const h = hashStudyQuestion(q);
+          if (seenCombined.has(h)) return;
+          seenCombined.add(h);
+          const item = { q, hash: h, sourceTitle: pack.test.meta.title, origin: 'study', packId: pack.id };
+          allCombined.push(item);
+          const lt = meta.leitner[h];
+          if (lt && lt.nextDue <= now) dueList.push(item);
+          if (meta.stars[h]?.val) starredList.push(item);
+        });
+      });
+
+      const seenMistakes = new Set();
+      mockEntries.forEach(entry => {
+        const t = entry.test;
+        if (!t || !Array.isArray(t.questions)) return;
+        const isCompleted = entry.session?.phase === 'result';
+        t.questions.forEach(q => {
+          const h = hashStudyQuestion(q);
+          const out = getEntryQuestionOutcome(entry, q);
+          const item = { q, hash: h, sourceTitle: t.meta.title, origin: 'mock', testId: t.meta.id, result: out.result, mockStarred: out.starred, mockNote: out.note };
+          if (!seenCombined.has(h)) {
+            seenCombined.add(h);
+            allCombined.push(item);
+            const lt = meta.leitner[h];
+            if (lt && lt.nextDue <= now) dueList.push(item);
+            if (meta.stars[h]?.val || out.starred) starredList.push(item);
+          } else if (out.starred && !starredList.some(x => x.hash === h)) {
+            starredList.push(item);
+          }
+          if (isCompleted && out.result !== 'CORRECT' && !seenMistakes.has(h)) {
+            seenMistakes.add(h);
+            mockMistakesList.push(item);
+          }
+        });
+      });
+
+      return { dueList, starredList, mockMistakesList, allCombined };
+    }
+
+    // Study Hub UI State
+    let activeStudyTab = 'library';
+    let studySubFilter = 'ALL';
+
+    function switchStudyTab(tab) {
+      activeStudyTab = tab;
+      const libPanel = document.getElementById('study-panel-library');
+      const fcPanel = document.getElementById('study-panel-flashcards');
+      const libBtn = document.getElementById('study-tab-library');
+      const fcBtn = document.getElementById('study-tab-flashcards');
+      libPanel.classList.toggle('hidden', tab !== 'library');
+      fcPanel.classList.toggle('hidden', tab !== 'flashcards');
+      if (tab === 'library') {
+        libBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#2D4D42] shadow-xs transition';
+        fcBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition';
+        renderStudyHub();
+      } else {
+        fcBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#2D4D42] shadow-xs transition';
+        libBtn.className = 'px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white transition';
+        rebuildStudyFlashcards();
+      }
+    }
+
+    function openStudyHub(tab = 'library', fcSource = null) {
+      switchView('view-study-hub');
+      if (fcSource) {
+        const el = document.getElementById('sfc-source-filter');
+        if (el) el.value = fcSource;
+      }
+      switchStudyTab(tab);
+    }
+
+    function renderStudyHub() {
+      const pools = collectAllStudyAndMockQuestions();
+      document.getElementById('smart-due-count').textContent = pools.dueList.length;
+      document.getElementById('smart-due-sub').textContent = `${pools.dueList.length} question${pools.dueList.length === 1 ? '' : 's'} due`;
+      document.getElementById('smart-starred-count').textContent = pools.starredList.length;
+      document.getElementById('smart-mistakes-count').textContent = pools.mockMistakesList.length;
+
+      const packs = Object.values(getStudyPacks()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const searchQ = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
+      const meta = getStudyMeta();
+
+      const filtered = packs.filter(p => {
+        const subs = p.test?.subjects || [];
+        if (studySubFilter !== 'ALL' && !subs.some(s => s.toLowerCase().includes(studySubFilter.toLowerCase().slice(0, 4)))) return false;
+        if (searchQ && !(p.test?.meta?.title || '').toLowerCase().includes(searchQ)) return false;
+        return true;
+      });
+
+      document.getElementById('study-pack-count-badge').textContent = `${packs.length} Pack${packs.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('study-packs-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full study-surface border border-dashed rounded-2xl p-8 text-center space-y-2.5">
+            <div class="text-2xl">&#127807;</div>
+            <div class="text-sm font-extrabold">${packs.length === 0 ? 'Your Study Library is ready' : 'No study packs match this filter'}</div>
+            <p class="text-xs study-muted max-w-md mx-auto">Upload a separate Study JSON pack, or click <strong>Use Mock Test</strong> to practice any Mock Test here without affecting Mock scores.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(pack => {
+        const qs = pack.test.questions || [];
+        const mastered = qs.filter(q => (meta.leitner[hashStudyQuestion(q)]?.box || 0) >= 3).length;
+        const pct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
+        const subs = (pack.test.subjects || []).join(' • ');
+        return `
+          <div class="study-surface border rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-extrabold leading-snug">${escapeHtml(pack.test.meta.title)}</h3>
+                <button type="button" data-del-pack="${escapeHtml(pack.id)}" title="Delete Study Pack" class="study-del-pack-btn text-xs study-muted hover:text-red-500 px-1.5 py-0.5 rounded">&times;</button>
+              </div>
+              <div class="text-[11px] study-muted font-semibold">${escapeHtml(subs)} &bull; ${qs.length} Qs</div>
+              <div class="pt-1">
+                <div class="flex items-center justify-between text-[10px] font-bold study-muted mb-1">
+                  <span>Mastery</span>
+                  <span>${mastered} / ${qs.length} (${pct}%)</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--study-surface-2)">
+                  <div class="h-full rounded-full" style="width:${pct}%;background:var(--study-accent)"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" data-open-pack="${escapeHtml(pack.id)}" class="study-open-pack-btn flex-1 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">Practice &rarr;</button>
+              <button type="button" data-fc-pack="${escapeHtml(pack.id)}" class="study-fc-pack-btn px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#9889;</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.study-open-pack-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = getStudyPacks()[btn.dataset.openPack];
+          if (!p) return;
+          startStudyRunnerDeck({
+            title: p.test.meta.title,
+            subtitle: `${(p.test.subjects || []).join(' • ')} • Study Pack (${p.test.questions.length} Qs)`,
+            questions: p.test.questions
+          });
+        });
+      });
+
+      grid.querySelectorAll('.study-fc-pack-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = getStudyPacks()[btn.dataset.fcPack];
+          if (!p) return;
+          sfcOverrideDeck = p.test.questions.map(q => ({ q, hash: hashStudyQuestion(q), sourceTitle: p.test.meta.title }));
+          switchStudyTab('flashcards');
+        });
+      });
+
+      grid.querySelectorAll('.study-del-pack-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delPack;
+          const map = getStudyPacks();
+          delete map[id];
+          writeStudyPacks(map);
+          const del = getStudyDeletedTombstones();
+          del[id] = Date.now();
+          writeStudyDeletedTombstones(del);
+          renderStudyHub();
+          showToast('Study Pack removed.', 'info');
+          scheduleAutoCloudSync();
+        });
+      });
+    }
+
+    // Add Study JSON & Use Mock Test Modal
+    const studyImportModal = document.getElementById('study-import-modal');
+    function switchStudyImportTab(tab) {
+      const isJson = tab === 'json';
+      document.getElementById('study-imp-panel-json').classList.toggle('hidden', !isJson);
+      document.getElementById('study-imp-panel-mock').classList.toggle('hidden', isJson);
+      document.getElementById('study-imp-tab-json').className = isJson
+        ? 'px-3.5 py-2 rounded-t-xl text-xs font-extrabold study-surface border border-b-0 -mb-px'
+        : 'px-3.5 py-2 rounded-t-xl text-xs font-bold study-muted';
+      document.getElementById('study-imp-tab-mock').className = !isJson
+        ? 'px-3.5 py-2 rounded-t-xl text-xs font-extrabold study-surface border border-b-0 -mb-px'
+        : 'px-3.5 py-2 rounded-t-xl text-xs font-bold study-muted';
+      if (!isJson) renderStudyMockPicker();
+    }
+
+    function renderStudyMockPicker() {
+      const list = document.getElementById('study-mock-picker-list');
+      const mocks = Object.values(getSavedStore()).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
+      if (mocks.length === 0) {
+        list.innerHTML = `<div class="py-8 text-center text-xs study-muted">No saved Mock Tests found yet. Upload a Mock Test on the Mock Hub first.</div>`;
+        return;
+      }
+      list.innerHTML = mocks.map(m => {
+        const t = m.fullTest || m.test;
+        return `
+          <div class="study-surface border rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(t.meta.title)}</div>
+              <div class="text-[11px] study-muted">${escapeHtml((t.subjects || []).join(' • '))} &bull; ${t.questions.length} Qs</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-practice-mock="${escapeHtml(m.test.meta.id)}" class="study-practice-mock-btn px-3 py-1.5 rounded-lg study-btn-primary text-[11px] font-extrabold transition">Practice Now</button>
+              <button type="button" data-clone-mock="${escapeHtml(m.test.meta.id)}" class="study-clone-mock-btn px-3 py-1.5 rounded-lg study-surface-2 border text-[11px] font-bold transition">Copy to Study</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      list.querySelectorAll('.study-practice-mock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = getSavedStore()[btn.dataset.practiceMock];
+          if (!entry) return;
+          const t = entry.fullTest || entry.test;
+          studyImportModal.classList.add('hidden');
+          startStudyRunnerDeck({
+            title: t.meta.title,
+            subtitle: `Mock Test in Study Mode (Read-Only) • ${t.questions.length} Qs`,
+            questions: t.questions
+          });
+        });
+      });
+
+      list.querySelectorAll('.study-clone-mock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = getSavedStore()[btn.dataset.cloneMock];
+          if (!entry) return;
+          const t = entry.fullTest || entry.test;
+          const packId = 'study-' + t.meta.id + '-' + Date.now().toString(36).slice(-4);
+          const cloned = JSON.parse(JSON.stringify(t));
+          cloned.meta.id = packId;
+          const packs = getStudyPacks();
+          packs[packId] = { id: packId, test: cloned, updatedAt: Date.now() };
+          writeStudyPacks(packs);
+          studyImportModal.classList.add('hidden');
+          renderStudyHub();
+          showToast(`Copied "${t.meta.title}" to Study Library!`, 'success');
+          scheduleAutoCloudSync();
+        });
+      });
+    }
+
+    function importStudyPackFromText(rawText) {
+      try {
+        const cleaned = stripMarkdownFences(rawText);
+        const rawObj = JSON.parse(cleaned);
+        const parsed = parseAndValidateTest(rawObj);
+        const packId = parsed.meta.id.startsWith('study-') ? parsed.meta.id : ('study-' + parsed.meta.id);
+        parsed.meta.id = packId;
+        const packs = getStudyPacks();
+        packs[packId] = { id: packId, test: parsed, updatedAt: Date.now() };
+        writeStudyPacks(packs);
+        const del = getStudyDeletedTombstones();
+        if (del[packId]) { delete del[packId]; writeStudyDeletedTombstones(del); }
+        studyImportModal.classList.add('hidden');
+        document.getElementById('study-json-paste').value = '';
+        renderStudyHub();
+        showToast(`Saved "${parsed.meta.title}" (${parsed.questions.length} Qs) to Study Library!`, 'success');
+        scheduleAutoCloudSync();
+      } catch (err) {
+        showToast(`Invalid Study JSON: ${err.message}`, 'error');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // FULL-FOCUS STUDY PRACTICE RUNNER (Instant Check, 3-Stage Reveal, Pad)
+    // -----------------------------------------------------------------------
+    let srDeck = { title: '', subtitle: '', questions: [] };
+    let srIndex = 0;
+    let srResponses = {};
+    let srChecked = {};
+    let srRevealStage = 0; // 0=none, 1=hint, 2=next step(s), 3=full solution
+    let srStepCursor = 0;
+    let srPadOpen = false;
+    let srPadTool = 'pen';
+    let srPadTranslucent = false;
+
+    function splitSolutionSteps(solText) {
+      const txt = String(solText || '').trim();
+      if (!txt) return [];
+      const parts = txt.split(/\n\s*\n|(?=Step\s*\d+[:.)])/i).map(s => s.trim()).filter(Boolean);
+      return parts.length > 0 ? parts : [txt];
+    }
+
+
+    // Verified helper bridge for Study Mode (works even when activeTest is null)
+    function formatRichText(s) {
+      return preprocessInlineSmiles(String(s ?? ''));
+    }
+    function isResponseCorrect(q, userResp, tol = 0.02) {
+      if (userResp === null || userResp === undefined || String(userResp).trim() === '') return false;
+      if (String(q.type || '').toLowerCase() === 'mcq') {
+        return Number(userResp) === Number(q.answer);
+      }
+      const val = parseFloat(String(userResp).trim());
+      if (Number.isNaN(val)) return false;
+      if (Array.isArray(q.range) && q.range.length === 2) {
+        return val >= Number(q.range[0]) && val <= Number(q.range[1]);
+      }
+      if (q.range && typeof q.range.min === 'number' && typeof q.range.max === 'number') {
+        return val >= q.range.min && val <= q.range.max;
+      }
+      return Math.abs(val - Number(q.answer)) <= tol;
+    }
+    function renderStudyQuestionVisuals(q) {
+      return typeof buildQuestionVisualsHtml === 'function' ? buildQuestionVisualsHtml(q, false) : '';
+    }
+    function renderStudyOptionHtml(opt, optNum) {
+      if (typeof buildOptionContentHtml === 'function') return buildOptionContentHtml(opt, optNum, false);
+      return formatRichText(typeof opt === 'string' ? opt : (opt?.text || ''));
+    }
+    function renderStudySolutionVisuals(q) {
+      let out = '';
+      if (q.solutionReactionScheme && typeof buildReactionSchemeHtml === 'function') {
+        out += buildReactionSchemeHtml(q.solutionReactionScheme, false);
+      }
+      if (q.solutionSvg) {
+        out += `<div class="pt-1 flex justify-center">${q.solutionSvg}</div>`;
+      }
+      return out;
+    }
+
+    function startStudyRunnerDeck({ title, subtitle, questions }) {
+      if (!questions || questions.length === 0) {
+        showToast('No questions available in this deck yet.', 'info');
+        return;
+      }
+      srDeck = { title, subtitle, questions };
+      srIndex = 0;
+      srResponses = {};
+      srChecked = {};
+      srRevealStage = 0;
+      srStepCursor = 0;
+      document.getElementById('sr-deck-title').textContent = title;
+      document.getElementById('sr-deck-sub').textContent = subtitle || `${questions.length} Questions`;
+      document.getElementById('sr-jump-drawer').classList.add('hidden');
+      switchView('view-study-runner');
+      renderStudyRunnerQuestion();
+    }
+
+    function renderStudyJumpGrid() {
+      const grid = document.getElementById('sr-jump-grid');
+      grid.innerHTML = srDeck.questions.map((q, i) => {
+        const chk = srChecked[i];
+        let bg = 'var(--study-surface-2)';
+        let col = 'var(--study-text)';
+        if (chk === 'CORRECT') { bg = 'var(--study-correct-bg)'; col = 'var(--study-correct)'; }
+        else if (chk === 'INCORRECT') { bg = 'var(--study-wrong-bg)'; col = 'var(--study-wrong)'; }
+        const ring = i === srIndex ? 'outline:2px solid var(--study-accent);' : '';
+        return `<button type="button" data-sr-idx="${i}" class="sr-jump-btn w-8 h-8 rounded-lg text-xs font-extrabold transition" style="background:${bg};color:${col};${ring}">${i + 1}</button>`;
+      }).join('');
+      grid.querySelectorAll('.sr-jump-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          srIndex = Number(b.dataset.srIdx);
+          srRevealStage = 0;
+          srStepCursor = 0;
+          renderStudyRunnerQuestion();
+        });
+      });
+    }
+
+    function renderStudyRunnerQuestion() {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      const total = srDeck.questions.length;
+      document.getElementById('sr-q-counter').textContent = `${srIndex + 1} / ${total}`;
+      document.getElementById('sr-progress-bar').style.width = `${Math.round(((srIndex + 1) / total) * 100)}%`;
+      document.getElementById('sr-q-badge').textContent = `Q${srIndex + 1}`;
+      document.getElementById('sr-q-subject').textContent = q.subject || 'JEE';
+      document.getElementById('sr-q-topic').textContent = q.topic || 'General';
+
+      // Star button
+      const starred = isStudyStarred(q);
+      const starBtn = document.getElementById('btn-sr-star');
+      starBtn.innerHTML = starred ? '&#9733; Starred' : '&#9734; Star';
+      starBtn.style.background = starred ? '#f59e0b' : '';
+      starBtn.style.color = starred ? '#0f172a' : '';
+
+      // Leitner badge
+      const lt = getStudyLeitner(q);
+      const ltBadge = document.getElementById('sr-leitner-badge');
+      if (lt) {
+        ltBadge.classList.remove('hidden');
+        if (lt.box === 1) { ltBadge.textContent = 'Box 1 • Re-do'; ltBadge.style.background = 'var(--study-wrong-bg)'; ltBadge.style.color = 'var(--study-wrong)'; }
+        else if (lt.box === 2) { ltBadge.textContent = 'Box 2 • Shaky'; ltBadge.style.background = 'var(--study-warn-bg)'; ltBadge.style.color = 'var(--study-warn)'; }
+        else { ltBadge.textContent = 'Box 3 • Mastered'; ltBadge.style.background = 'var(--study-correct-bg)'; ltBadge.style.color = 'var(--study-correct)'; }
+      } else {
+        ltBadge.classList.add('hidden');
+      }
+
+      // Trap note
+      const note = getStudyTrapNote(q);
+      document.getElementById('sr-trap-input').value = note;
+      const trapBanner = document.getElementById('sr-trap-banner');
+      if (note) {
+        trapBanner.classList.remove('hidden');
+        document.getElementById('sr-trap-banner-text').textContent = `Trap Note: ${note}`;
+      } else {
+        trapBanner.classList.add('hidden');
+      }
+
+      // Stem + visuals (reusing v2.2 renderer!)
+      const stemEl = document.getElementById('sr-q-stem');
+      let stemHtml = `<div class="whitespace-pre-line">${formatRichText(q.question)}</div>`;
+      stemHtml += renderStudyQuestionVisuals(q);
+      stemEl.innerHTML = stemHtml;
+
+      // Options / Numerical
+      const optEl = document.getElementById('sr-options-area');
+      const curVal = srResponses[srIndex] ?? null;
+      if (String(q.type || '').toLowerCase() === 'mcq' && Array.isArray(q.options)) {
+        const hasVisualOpt = q.options.some(o => o && typeof o === 'object' && (o.smiles || o.svg || o.image));
+        optEl.innerHTML = `<div class="${hasVisualOpt ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : 'space-y-2'}">` +
+          q.options.map((opt, idx) => {
+            const val = String(idx + 1);
+            const selected = String(curVal) === val;
+            const optHtml = renderStudyOptionHtml(opt, idx + 1);
+            return `
+              <button type="button" data-sr-opt="${val}" class="sr-opt-btn w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3" style="background:${selected ? 'var(--study-accent-soft)' : 'var(--study-surface)'};border-color:${selected ? 'var(--study-accent)' : 'var(--study-border)'}">
+                <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5" style="background:${selected ? 'var(--study-accent)' : 'var(--study-surface-2)'};color:${selected ? '#fff' : 'var(--study-text)'}">${idx + 1}</span>
+                <div class="flex-1 text-sm">${optHtml}</div>
+              </button>`;
+          }).join('') + `</div>`;
+        optEl.querySelectorAll('.sr-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            srResponses[srIndex] = btn.dataset.srOpt;
+            renderStudyRunnerQuestion();
+          });
+        });
+      } else {
+        optEl.innerHTML = `
+          <div class="space-y-1.5 max-w-xs">
+            <label class="text-xs font-bold study-muted">Enter Numerical Answer:</label>
+            <input id="sr-num-input" type="text" inputmode="decimal" value="${escapeHtml(curVal ?? '')}" placeholder="e.g. 42 or 3.14" class="w-full px-3.5 py-2.5 rounded-xl border font-mono text-sm font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+          </div>`;
+        const numIn = document.getElementById('sr-num-input');
+        numIn.addEventListener('input', () => { srResponses[srIndex] = numIn.value.trim(); });
+      }
+
+      // Reset check feedback & reveal box
+      const fb = document.getElementById('sr-check-feedback');
+      fb.classList.add('hidden');
+      renderStudyRevealBox(q);
+      renderStudyJumpGrid();
+
+      // Render math & SMILES
+      renderMath(stemEl);
+      renderMath(optEl);
+      if (typeof renderSmilesInElement === 'function') {
+        renderSmilesInElement(stemEl);
+        renderSmilesInElement(optEl);
+      }
+    }
+
+    function renderStudyRevealBox(q) {
+      const box = document.getElementById('sr-reveal-box');
+      const hintSec = document.getElementById('sr-hint-section');
+      const stepSec = document.getElementById('sr-step-section');
+      const revealBtn = document.getElementById('btn-sr-reveal');
+      const steps = splitSolutionSteps(q.solution);
+
+      if (srRevealStage === 0) {
+        box.classList.add('hidden');
+        hintSec.classList.add('hidden');
+        stepSec.classList.add('hidden');
+        revealBtn.innerHTML = '&#128161; Formula Hint';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      hintSec.classList.remove('hidden');
+      document.getElementById('sr-hint-content').innerHTML = q.keyFormula
+        ? formatRichText(q.keyFormula)
+        : '<span class="study-muted italic">No separate formula hint — click again for Step 1.</span>';
+
+      if (srRevealStage === 1) {
+        stepSec.classList.add('hidden');
+        revealBtn.innerHTML = steps.length > 1 ? '&#129692; Show Next Step' : '&#128214; Full Solution';
+      } else if (srRevealStage === 2) {
+        stepSec.classList.remove('hidden');
+        const shown = steps.slice(0, srStepCursor);
+        document.getElementById('sr-step-content').innerHTML = shown.map(s => `<div class="p-2.5 rounded-lg study-surface border">${formatRichText(s)}</div>`).join('');
+        revealBtn.innerHTML = srStepCursor < steps.length ? `&#129692; Next Step (${srStepCursor}/${steps.length})` : '&#128214; Full Solution';
+      } else {
+        stepSec.classList.remove('hidden');
+        let solHtml = steps.map(s => `<div class="p-2.5 rounded-lg study-surface border">${formatRichText(s)}</div>`).join('');
+        solHtml += renderStudySolutionVisuals(q);
+        document.getElementById('sr-step-content').innerHTML = solHtml || '<span class="study-muted">No solution provided.</span>';
+        revealBtn.innerHTML = '&#128065; Hide Solution';
+      }
+      renderMath(box);
+      if (typeof renderSmilesInElement === 'function') renderSmilesInElement(box);
+    }
+
+    function checkStudyRunnerAnswer() {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      const resp = srResponses[srIndex];
+      if (resp === null || resp === undefined || String(resp).trim() === '') {
+        showToast('Select an option or type a numerical value first.', 'info');
+        return;
+      }
+      const ok = isResponseCorrect(q, resp, 0.02);
+      srChecked[srIndex] = ok ? 'CORRECT' : 'INCORRECT';
+      const fb = document.getElementById('sr-check-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.style.background = 'var(--study-correct-bg)';
+        fb.style.color = 'var(--study-correct)';
+        fb.style.borderColor = 'var(--study-correct)';
+        fb.innerHTML = `&#10003; Correct! Answer: ${escapeHtml(String(q.answer))}`;
+      } else {
+        fb.style.background = 'var(--study-wrong-bg)';
+        fb.style.color = 'var(--study-wrong)';
+        fb.style.borderColor = 'var(--study-wrong)';
+        fb.innerHTML = `&#10007; Incorrect. Your answer: ${escapeHtml(String(resp))} &bull; Correct Answer: ${escapeHtml(String(q.answer))}`;
+      }
+      renderStudyJumpGrid();
+    }
+
+    // Collapsible Rough-Work Scratchpad Canvas
+    function initScratchpadCanvas() {
+      const canvas = document.getElementById('sr-scratchpad-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let lastX = 0, lastY = 0;
+
+      function resizePad() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const img = canvas.width > 0 && canvas.height > 0 ? ctx.getImageData(0, 0, canvas.width, canvas.height) : null;
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        if (img) ctx.putImageData(img, 0, 0);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (canvas.width === 0) resizePad();
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const r = canvas.getBoundingClientRect();
+        lastX = e.clientX - r.left;
+        lastY = e.clientY - r.top;
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        if (srPadTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 18;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = document.documentElement.classList.contains('dark') ? '#e4ede8' : '#1b2a24';
+          ctx.lineWidth = 2.2;
+        }
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        lastX = x; lastY = y;
+      });
+      const stopDraw = () => { drawing = false; };
+      canvas.addEventListener('pointerup', stopDraw);
+      canvas.addEventListener('pointercancel', stopDraw);
+
+      document.getElementById('btn-pad-pen').addEventListener('click', () => { srPadTool = 'pen'; });
+      document.getElementById('btn-pad-eraser').addEventListener('click', () => { srPadTool = 'eraser'; });
+      document.getElementById('btn-pad-clear').addEventListener('click', () => { ctx.clearRect(0, 0, canvas.width, canvas.height); });
+      document.getElementById('btn-pad-translucent').addEventListener('click', () => {
+        srPadTranslucent = !srPadTranslucent;
+        document.getElementById('sr-scratchpad-panel').classList.toggle('study-scratchpad-translucent', srPadTranslucent);
+      });
+      document.getElementById('btn-pad-close').addEventListener('click', () => toggleScratchpad(false));
+      window._resizeStudyPad = resizePad;
+    }
+
+    function toggleScratchpad(forceState = null) {
+      srPadOpen = forceState !== null ? forceState : !srPadOpen;
+      const panel = document.getElementById('sr-scratchpad-panel');
+      const mainCol = document.getElementById('sr-main-col');
+      panel.classList.toggle('hidden', !srPadOpen);
+      mainCol.classList.toggle('lg:col-span-7', srPadOpen);
+      mainCol.classList.toggle('lg:col-span-12', !srPadOpen);
+      if (srPadOpen && typeof window._resizeStudyPad === 'function') {
+        setTimeout(() => window._resizeStudyPad(), 40);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // EMBEDDED STUDY FLASHCARDS STUDIO
+    // -----------------------------------------------------------------------
+    let sfcDeck = [];
+    let sfcIndex = 0;
+    let sfcFlipped = false;
+    let sfcMasteredSession = 0;
+    let sfcOverrideDeck = null;
+
+    function rebuildStudyFlashcards() {
+      const srcEl = document.getElementById('sfc-source-filter');
+      const subEl = document.getElementById('sfc-subject-filter');
+      const src = srcEl.value;
+      const pools = collectAllStudyAndMockQuestions();
+
+      let base = [];
+      if (sfcOverrideDeck) {
+        base = sfcOverrideDeck;
+        sfcOverrideDeck = null;
+      } else if (src === 'DUE_STARRED') {
+        const seen = new Set();
+        [...pools.dueList, ...pools.starredList].forEach(c => { if (!seen.has(c.hash)) { seen.add(c.hash); base.push(c); } });
+      } else if (src === 'STUDY_PACKS') {
+        base = pools.allCombined.filter(c => c.origin === 'study');
+      } else if (src === 'MOCK_MISTAKES') {
+        base = pools.mockMistakesList;
+      } else if (src === 'ORGANIC_REAGENTS') {
+        base = pools.allCombined.filter(c => {
+          const q = c.q;
+          return (q.subject || '').toLowerCase().includes('chem') && (q.reactionScheme || q.smiles || (q.molecules && q.molecules.length) || String(q.question + ' ' + q.keyFormula).includes('\ce{'));
+        });
+      } else if (src === 'CURRENT_TEST') {
+        base = activeTest ? activeTest.questions.map(q => ({ q, hash: hashStudyQuestion(q), sourceTitle: activeTest.meta.title })) : pools.allCombined;
+      } else {
+        base = pools.allCombined;
+      }
+
+      const subs = [...new Set(base.map(c => c.q.subject).filter(Boolean))];
+      const prevSub = subEl.value;
+      subEl.innerHTML = `<option value="ALL">All Subjects</option>` + subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (subs.includes(prevSub)) subEl.value = prevSub;
+
+      sfcDeck = base.filter(c => subEl.value === 'ALL' || c.q.subject === subEl.value);
+      sfcIndex = 0;
+      sfcFlipped = false;
+      renderStudyFlashcard();
+    }
+
+    function renderStudyFlashcard() {
+      const emptyEl = document.getElementById('sfc-empty-state');
+      const stageEl = document.getElementById('sfc-stage');
+      document.getElementById('sfc-gotit-badge').textContent = `Mastered: ${sfcMasteredSession}`;
+
+      if (sfcDeck.length === 0) {
+        document.getElementById('sfc-counter').textContent = 'Card 0 / 0';
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+
+      const card = sfcDeck[sfcIndex];
+      const q = card.q;
+      document.getElementById('sfc-counter').textContent = `Card ${sfcIndex + 1} / ${sfcDeck.length}`;
+      document.getElementById('sfc-meta-badge').textContent = `${q.subject || ''} • ${q.topic || 'General'}`;
+      document.getElementById('sfc-source-label').textContent = card.sourceTitle || '';
+
+      const starred = isStudyStarred(q);
+      const starBtn = document.getElementById('btn-sfc-star');
+      starBtn.innerHTML = starred ? '&#9733; Starred' : '&#9734; Star';
+      starBtn.style.background = starred ? 'var(--study-warn-bg)' : 'var(--study-surface-2)';
+      starBtn.style.color = starred ? 'var(--study-warn)' : 'var(--study-text)';
+
+      const bodyEl = document.getElementById('sfc-body');
+      const sideBadge = document.getElementById('sfc-side-badge');
+      if (!sfcFlipped) {
+        sideBadge.textContent = 'Front • Question';
+        let htmlFront = `<div class="whitespace-pre-line font-medium">${formatRichText(q.question)}</div>`;
+        htmlFront += renderStudyQuestionVisuals(q);
+        bodyEl.innerHTML = htmlFront;
+      } else {
+        sideBadge.textContent = 'Back • Formula & Solution';
+        const trap = getStudyTrapNote(q) || card.mockNote || '';
+        let htmlBack = '';
+        if (q.keyFormula) {
+          htmlBack += `<div class="p-3 rounded-xl border" style="background:var(--study-warn-bg);border-color:var(--study-border)"><div class="text-[10px] font-extrabold uppercase" style="color:var(--study-warn)">Key Formula / Reagent</div><div class="mt-1 font-semibold">${formatRichText(q.keyFormula)}</div></div>`;
+        }
+        htmlBack += `<div class="p-3 rounded-xl border font-extrabold" style="background:var(--study-correct-bg);color:var(--study-correct);border-color:var(--study-border)">Answer: ${escapeHtml(String(q.answer))}</div>`;
+        if (trap) {
+          htmlBack += `<div class="p-2.5 rounded-xl border text-xs font-semibold" style="background:var(--study-surface-2);border-color:var(--study-border)">&#9888;&#65039; Trap Note: ${escapeHtml(trap)}</div>`;
+        }
+        if (q.solution) {
+          htmlBack += `<div class="text-xs sm:text-sm whitespace-pre-line leading-relaxed">${formatRichText(q.solution)}</div>`;
+        }
+        htmlBack += renderStudySolutionVisuals(q);
+        bodyEl.innerHTML = htmlBack;
+      }
+      renderMath(bodyEl);
+      if (typeof renderSmilesInElement === 'function') renderSmilesInElement(bodyEl);
+    }
+
+    // Wire All Study Mode Event Listeners
+    document.getElementById('btn-open-study-hub').addEventListener('click', () => openStudyHub('library'));
+    document.getElementById('btn-launcher-study-link').addEventListener('click', () => openStudyHub('library'));
+    document.getElementById('btn-study-back-mock').addEventListener('click', () => { renderSavedTestsList(); switchView('view-launcher'); });
+    document.getElementById('btn-study-cloud-sync').addEventListener('click', () => {
+      const cfg = getCloudConfig();
+      if (!cfg.token) openCloudSyncModal();
+      else syncWithCloud({ mode: 'merge', silent: false });
+    });
+    document.getElementById('btn-study-open-prompts').addEventListener('click', () => { switchPromptTab('study'); schemaModal.classList.remove('hidden'); });
+
+    document.getElementById('study-tab-library').addEventListener('click', () => switchStudyTab('library'));
+    document.getElementById('study-tab-flashcards').addEventListener('click', () => switchStudyTab('flashcards'));
+
+    document.getElementById('study-subject-pills').querySelectorAll('.study-sub-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        studySubFilter = btn.dataset.studySub;
+        document.getElementById('study-subject-pills').querySelectorAll('.study-sub-pill').forEach(b => {
+          b.className = b === btn
+            ? 'study-sub-pill px-3 py-1.5 rounded-xl text-xs font-extrabold study-btn-primary transition'
+            : 'study-sub-pill px-3 py-1.5 rounded-xl text-xs font-bold study-surface-2 transition';
+        });
+        renderStudyHub();
+      });
+    });
+    document.getElementById('study-search-input').addEventListener('input', renderStudyHub);
+
+    document.getElementById('btn-smart-due').addEventListener('click', () => {
+      const p = collectAllStudyAndMockQuestions().dueList;
+      startStudyRunnerDeck({ title: 'Due Today (Spaced Repetition)', subtitle: `${p.length} Questions Due`, questions: p.map(x => x.q) });
+    });
+    document.getElementById('btn-smart-starred').addEventListener('click', () => {
+      const p = collectAllStudyAndMockQuestions().starredList;
+      startStudyRunnerDeck({ title: '★ Starred Questions', subtitle: `${p.length} Bookmarked Questions`, questions: p.map(x => x.q) });
+    });
+    document.getElementById('btn-smart-mistakes').addEventListener('click', () => {
+      const p = collectAllStudyAndMockQuestions().mockMistakesList;
+      startStudyRunnerDeck({ title: 'Mock Mistakes Harvester', subtitle: `Read-Only • ${p.length} Missed Questions`, questions: p.map(x => x.q) });
+    });
+
+    // Import / Use Mock Modal Listeners
+    document.getElementById('btn-study-add-pack').addEventListener('click', () => { switchStudyImportTab('json'); studyImportModal.classList.remove('hidden'); });
+    document.getElementById('btn-study-use-mock').addEventListener('click', () => { switchStudyImportTab('mock'); studyImportModal.classList.remove('hidden'); });
+    document.getElementById('btn-close-study-import').addEventListener('click', () => studyImportModal.classList.add('hidden'));
+    studyImportModal.addEventListener('click', (e) => { if (e.target === studyImportModal) studyImportModal.classList.add('hidden'); });
+    document.getElementById('study-imp-tab-json').addEventListener('click', () => switchStudyImportTab('json'));
+    document.getElementById('study-imp-tab-mock').addEventListener('click', () => switchStudyImportTab('mock'));
+
+    const studyDropzone = document.getElementById('study-dropzone');
+    const studyFileIn = document.getElementById('study-json-file-input');
+    studyDropzone.addEventListener('click', () => studyFileIn.click());
+    studyFileIn.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => importStudyPackFromText(ev.target.result);
+      r.readAsText(f);
+      studyFileIn.value = '';
+    });
+    document.getElementById('btn-study-load-pasted').addEventListener('click', () => importStudyPackFromText(document.getElementById('study-json-paste').value));
+
+    // Runner Listeners
+    document.getElementById('btn-sr-back').addEventListener('click', () => openStudyHub('library'));
+    document.getElementById('btn-sr-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.toggle('hidden'));
+    document.getElementById('btn-sr-close-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.add('hidden'));
+    document.getElementById('btn-sr-star').addEventListener('click', () => {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      const on = toggleStudyStar(q);
+      renderStudyRunnerQuestion();
+      showToast(on ? '★ Starred for revision!' : 'Removed star.', 'info');
+    });
+    document.getElementById('btn-sr-scratchpad').addEventListener('click', () => toggleScratchpad());
+    document.getElementById('btn-sr-check').addEventListener('click', checkStudyRunnerAnswer);
+    document.getElementById('btn-sr-reveal').addEventListener('click', () => {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      const steps = splitSolutionSteps(q.solution);
+      if (srRevealStage === 0) {
+        srRevealStage = 1;
+      } else if (srRevealStage === 1) {
+        if (steps.length > 1) { srRevealStage = 2; srStepCursor = 1; }
+        else { srRevealStage = 3; }
+      } else if (srRevealStage === 2) {
+        if (srStepCursor < steps.length) srStepCursor++;
+        else srRevealStage = 3;
+      } else {
+        srRevealStage = 0;
+        srStepCursor = 0;
+      }
+      renderStudyRevealBox(q);
+    });
+    document.getElementById('btn-sr-save-trap').addEventListener('click', () => {
+      const q = srDeck.questions[srIndex];
+      if (!q) return;
+      setStudyTrapNote(q, document.getElementById('sr-trap-input').value);
+      renderStudyRunnerQuestion();
+      showToast('Trap note saved!', 'success');
+    });
+    const advanceRunner = (delta) => {
+      if (srDeck.questions.length === 0) return;
+      srIndex = (srIndex + delta + srDeck.questions.length) % srDeck.questions.length;
+      srRevealStage = 0;
+      srStepCursor = 0;
+      renderStudyRunnerQuestion();
+    };
+    document.getElementById('btn-sr-prev').addEventListener('click', () => advanceRunner(-1));
+    document.getElementById('btn-sr-next').addEventListener('click', () => advanceRunner(1));
+    document.getElementById('btn-sr-redo').addEventListener('click', () => {
+      const q = srDeck.questions[srIndex]; if (!q) return;
+      rateStudyLeitner(q, 1); showToast('Scheduled Re-do (1 day)', 'info'); advanceRunner(1);
+    });
+    document.getElementById('btn-sr-shaky').addEventListener('click', () => {
+      const q = srDeck.questions[srIndex]; if (!q) return;
+      rateStudyLeitner(q, 2); showToast('Scheduled Shaky (3 days)', 'info'); advanceRunner(1);
+    });
+    document.getElementById('btn-sr-gotit').addEventListener('click', () => {
+      const q = srDeck.questions[srIndex]; if (!q) return;
+      rateStudyLeitner(q, 3); showToast('Marked Mastered (7 days)!', 'success'); advanceRunner(1);
+    });
+
+    // Embedded Flashcards Listeners
+    document.getElementById('sfc-source-filter').addEventListener('change', rebuildStudyFlashcards);
+    document.getElementById('sfc-subject-filter').addEventListener('change', rebuildStudyFlashcards);
+    document.getElementById('btn-sfc-shuffle').addEventListener('click', () => {
+      for (let i = sfcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sfcDeck[i], sfcDeck[j]] = [sfcDeck[j], sfcDeck[i]];
+      }
+      sfcIndex = 0; sfcFlipped = false; renderStudyFlashcard();
+    });
+    document.getElementById('sfc-card').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (sfcDeck.length === 0) return;
+      sfcFlipped = !sfcFlipped; renderStudyFlashcard();
+    });
+    document.getElementById('btn-sfc-flip').addEventListener('click', () => { if (sfcDeck.length) { sfcFlipped = !sfcFlipped; renderStudyFlashcard(); } });
+    document.getElementById('btn-sfc-prev').addEventListener('click', () => { if (sfcDeck.length) { sfcIndex = (sfcIndex - 1 + sfcDeck.length) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } });
+    document.getElementById('btn-sfc-next').addEventListener('click', () => { if (sfcDeck.length) { sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } });
+    document.getElementById('btn-sfc-star').addEventListener('click', () => {
+      if (!sfcDeck.length) return;
+      toggleStudyStar(sfcDeck[sfcIndex].q);
+      renderStudyFlashcard();
+    });
+    document.getElementById('btn-sfc-redo').addEventListener('click', () => {
+      if (!sfcDeck.length) return;
+      rateStudyLeitner(sfcDeck[sfcIndex].q, 1);
+      sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard();
+    });
+    document.getElementById('btn-sfc-shaky').addEventListener('click', () => {
+      if (!sfcDeck.length) return;
+      rateStudyLeitner(sfcDeck[sfcIndex].q, 2);
+      sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard();
+    });
+    document.getElementById('btn-sfc-gotit').addEventListener('click', () => {
+      if (!sfcDeck.length) return;
+      rateStudyLeitner(sfcDeck[sfcIndex].q, 3);
+      sfcMasteredSession++;
+      sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard();
+    });
+
+    // Keyboard shortcuts inside Study Flashcards tab
+    document.addEventListener('keydown', (e) => {
+      const hub = document.getElementById('view-study-hub');
+      if (!hub || hub.classList.contains('hidden') || activeStudyTab !== 'flashcards') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); if (sfcDeck.length) { sfcFlipped = !sfcFlipped; renderStudyFlashcard(); } }
+      else if (e.code === 'ArrowRight') { if (sfcDeck.length) { sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } }
+      else if (e.code === 'ArrowLeft') { if (sfcDeck.length) { sfcIndex = (sfcIndex - 1 + sfcDeck.length) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initScratchpadCanvas();
       renderSavedTestsList();
       updateCloudSyncUI();
       initSilentPwaSupport();

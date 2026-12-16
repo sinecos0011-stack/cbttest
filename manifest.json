@@ -1,29 +1,13 @@
 {
-  "name": "NTA JEE (Main) CBT Engine v2.2 Pro",
-  "short_name": "NTA CBT Pro",
-  "description": "Offline-ready JEE (Main) CBT Mock Test Runner with Organic Chemistry (SMILES + mhchem), Diagrams, Subject Slicer & Pro Analytics.",
+  "name": "NTA JEE (Main) CBT Engine v2.0",
+  "short_name": "NTA CBT v2.0",
+  "description": "NTA JEE (Main) Mock Test Engine & Dedicated Study Mode with Spaced Repetition, Flashcards & Master Analytics.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f8fafc",
+  "background_color": "#003366",
   "theme_color": "#003366",
-  "categories": [
-    "education",
-    "productivity"
-  ],
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
