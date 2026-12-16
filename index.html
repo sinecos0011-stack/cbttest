@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="manifest" href="./manifest.json" />
   <meta id="meta-theme-color" name="theme-color" content="#2D4D42" />
   <meta name="description" content="NTA JEE (Main) CBT Engine v2.0 — Mock Test Runner, Dedicated Study Mode, Spaced Repetition Flashcards, Organic Chemistry (SMILES + mhchem) &amp; Master Analytics." />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -20,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     if (typeof tailwind !== 'undefined') tailwind.config = {
       theme: {
@@ -29,7 +28,7 @@
           colors: {
             ntaNavy: '#003366',
             ntaBlue: '#1e3a8a',
-            ntaGreen: '#16a34a',
+            ntaGreen: '#15803d',
             ntaRed: '#dc2626',
             ntaPurple: '#6d28d9',
           }
@@ -51,11 +50,17 @@
     :root {
       --nta-navy: #003366;
       --nta-blue: #1e3a8a;
-      --nta-green: #16a34a;
+      --nta-green: #15803d;
       --nta-red: #dc2626;
       --nta-purple: #6d28d9;
       --nta-amber: #d97706;
     }
+
+    /* Critical offline/CDN-fallback safety rules */
+    .hidden { display: none !important; }
+    .w-6.h-6 { width: 1.5rem; height: 1.5rem; }
+    .w-12.h-12 { width: 3rem; height: 3rem; }
+    svg { max-width: 100%; }
 
     html, body {
       font-family: 'Inter', system-ui, sans-serif;
@@ -134,9 +139,9 @@
       --study-border:       #D2E0D8;
       --study-correct:      #2C7A58;
       --study-correct-bg:   #E5F4EC;
-      --study-wrong:        #B84A4A;
+      --study-wrong:        #9B2C2C;
       --study-wrong-bg:     #FBEAEA;
-      --study-warn:         #B07625;
+      --study-warn:         #8C5A0C;
       --study-warn-bg:      #FDF5E6;
     }
 
@@ -161,36 +166,261 @@
       --study-warn-bg:      #2D2517;
     }
 
+    /* === HIGH-CONTRAST TIMERS, CHARTS, FOCUS RINGS & SCROLL CUES === */
+    :root {
+      --ch-txt: #1e293b;
+      --ch-muted: #475569;
+      --ch-track: #e2e8f0;
+      --ch-grid: #cbd5e1;
+      --ch-score: #1e3a8a;
+      --ch-val: #003366;
+      --ch-neg: #b91c1c;
+      --ch-negbar: #dc2626;
+      --ch-time: #2563eb;
+      --ch-time-txt: #1d4ed8;
+      --ch-ideal: #059669;
+      --ch-ideal-txt: #047857;
+    }
+    html.dark {
+      --ch-txt: #e2e8f0;
+      --ch-muted: #94a3b8;
+      --ch-track: #334155;
+      --ch-grid: #334155;
+      --ch-score: #60a5fa;
+      --ch-val: #bfdbfe;
+      --ch-neg: #fca5a5;
+      --ch-negbar: #f87171;
+      --ch-time: #60a5fa;
+      --ch-time-txt: #93c5fd;
+      --ch-ideal: #34d399;
+      --ch-ideal-txt: #6ee7b7;
+    }
+    .ch-txt { fill: var(--ch-txt); }
+    .ch-muted { fill: var(--ch-muted); }
+    .ch-track { fill: var(--ch-track); }
+    .ch-grid { stroke: var(--ch-grid); }
+    .ch-score { fill: var(--ch-score); }
+    .ch-score-line { stroke: var(--ch-score); }
+    .ch-val { fill: var(--ch-val); }
+    .ch-neg { fill: var(--ch-neg); }
+    .ch-negbar { fill: var(--ch-negbar); }
+    .ch-time { fill: var(--ch-time); }
+    .ch-time-txt { fill: var(--ch-time-txt); }
+    .ch-ideal { fill: var(--ch-ideal); }
+    .ch-ideal-line { stroke: var(--ch-ideal); }
+    .ch-ideal-txt { fill: var(--ch-ideal-txt); }
+
+    /* Global Keyboard Focus Rings */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid #2563eb !important;
+      outline-offset: 2px !important;
+    }
+    html.dark button:focus-visible,
+    html.dark a:focus-visible,
+    html.dark input:focus-visible,
+    html.dark select:focus-visible,
+    html.dark textarea:focus-visible,
+    html.dark [role="button"]:focus-visible {
+      outline-color: #60a5fa !important;
+    }
+    [data-mode="study"] button:focus-visible,
+    [data-mode="study"] input:focus-visible,
+    [data-mode="study"] select:focus-visible,
+    [data-mode="study"] textarea:focus-visible,
+    [data-mode="study"] [role="button"]:focus-visible {
+      outline-color: var(--study-accent) !important;
+    }
+
+    /* Horizontal scroll fade cue for mobile subject tabs */
+    .scroll-fade-x {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      padding-right: 1.5rem;
+      scrollbar-width: none;
+    }
+    .scroll-fade-x::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .scroll-fade-x { -webkit-mask-image: none; mask-image: none; padding-right: 0; }
+    }
+
+    /* Light-mode WCAG AA muted text & disabled button readability */
+    html:not(.dark) .text-slate-400 { color: #526277; }
+    html:not(.dark) .text-slate-500 { color: #475569; }
+    #btn-start-exam:disabled {
+      background-color: #e2e8f0 !important;
+      color: #334155 !important;
+      border: 1px solid #94a3b8 !important;
+      opacity: 1 !important;
+    }
+    html.dark #btn-start-exam:disabled {
+      background-color: #1e293b !important;
+      color: #cbd5e1 !important;
+      border: 1px solid #475569 !important;
+      opacity: 1 !important;
+    }
+
+    /* Tabular numerals on all timers so digits never jitter */
+    #timer-box, #timer-display, #live-q-timer-text, #sr-speed-pulse, #study-timer-pill-text, #study-timer-big {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes timerUrgentGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.85); }
+      50%      { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.0); }
+    }
+    .timer-critical {
+      background-color: #b91c1c !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+      animation: timerUrgentGlow 1.3s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .timer-critical {
+        animation: none !important;
+        box-shadow: 0 0 0 3px rgba(254, 202, 202, 0.95) !important;
+      }
+    }
+    .timer-warning {
+      background-color: #fbbf24 !important;
+      color: #0f172a !important;
+      border: 1.5px solid #fef08a !important;
+    }
+    .timer-normal {
+      background-color: rgba(15, 23, 42, 0.62) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.30) !important;
+    }
+    .speed-pill-fast {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .speed-pill-mid {
+      background-color: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .speed-pill-slow {
+      background-color: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+    html.dark .speed-pill-fast {
+      background-color: #123526 !important;
+      color: #6ee7b7 !important;
+      border-color: #2c6b4f !important;
+    }
+    html.dark .speed-pill-mid {
+      background-color: #3b2a0c !important;
+      color: #fde047 !important;
+      border-color: #855a14 !important;
+    }
+    html.dark .speed-pill-slow {
+      background-color: #45141d !important;
+      color: #fda4af !important;
+      border-color: #9f2c3f !important;
+    }
+
     /* Dark Mode Overrides for Mock Hub, Exam, Result & Modals */
     html.dark body {
       background-color: #0b1220;
       color: #e2e8f0;
     }
+    html.dark ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 999px;
+    }
+    html.dark[data-mode="study"] ::-webkit-scrollbar-track {
+      background: #111815;
+    }
+    html.dark[data-mode="study"] ::-webkit-scrollbar-thumb {
+      background: #2c4439;
+    }
+
+    /* Neutral Surfaces */
     html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/50,
     html.dark .bg-slate-50\/70 {
       background-color: #0f172a !important;
     }
     html.dark .bg-slate-100,
+    html.dark .bg-slate-100\/70,
     html.dark .bg-slate-100\/80 {
       background-color: #162033 !important;
+    }
+    html.dark .bg-slate-200,
+    html.dark .bg-slate-200\/70,
+    html.dark .bg-slate-200\/80 {
+      background-color: #243247 !important;
     }
     html.dark .bg-white {
       background-color: #1e293b !important;
     }
+
+    /* Tinted Semantic Surfaces (WCAG AA/AAA paired with light pastel text) */
     html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/35,
+    html.dark .bg-blue-50\/40,
+    html.dark .bg-blue-50\/50,
+    html.dark .bg-blue-50\/60,
     html.dark .bg-blue-50\/70,
-    html.dark .bg-blue-100 {
-      background-color: #172554 !important;
+    html.dark .bg-blue-50\/80 {
+      background-color: #132245 !important;
     }
-    html.dark .bg-amber-50 {
-      background-color: #2c2112 !important;
+    html.dark .bg-blue-100,
+    html.dark .bg-blue-200 {
+      background-color: #1b3163 !important;
+    }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-50\/80,
+    html.dark .bg-amber-50\/90 {
+      background-color: #2c210e !important;
+    }
+    html.dark .bg-amber-100,
+    html.dark .bg-amber-200 {
+      background-color: #3d2c11 !important;
     }
     html.dark .bg-emerald-50 {
-      background-color: #0d281f !important;
+      background-color: #102a20 !important;
     }
-    html.dark .bg-red-50 {
-      background-color: #2d1418 !important;
+    html.dark .bg-emerald-100 {
+      background-color: #163b2c !important;
     }
+    html.dark .bg-red-50,
+    html.dark .bg-red-50\/80,
+    html.dark .bg-rose-50 {
+      background-color: #32151a !important;
+    }
+    html.dark .bg-red-100,
+    html.dark .bg-red-200,
+    html.dark .bg-rose-100 {
+      background-color: #461b23 !important;
+    }
+    html.dark .bg-orange-50 {
+      background-color: #331e0f !important;
+    }
+    html.dark .bg-orange-100 {
+      background-color: #472812 !important;
+    }
+    html.dark .bg-purple-50 {
+      background-color: #261638 !important;
+    }
+    html.dark .bg-purple-100 {
+      background-color: #351f4f !important;
+    }
+    html.dark .bg-\[\#e6efe9\] {
+      background-color: #1d3229 !important;
+    }
+
+    /* Text Contrast (strictly leaves text-slate-950 untouched for bright accent buttons) */
     html.dark .text-slate-900,
     html.dark .text-slate-800 {
       color: #f1f5f9 !important;
@@ -203,28 +433,173 @@
       color: #94a3b8 !important;
     }
     html.dark .text-\[\#003366\],
-    html.dark .text-\[\#1e3a8a\] {
+    html.dark .text-\[\#1e3a8a\],
+    html.dark .text-blue-700,
+    html.dark .text-blue-800,
+    html.dark .text-blue-900,
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-900 {
       color: #93c5fd !important;
     }
+    html.dark .text-\[\#2D4D42\],
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-950,
+    html.dark .text-green-700 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-amber-700,
+    html.dark .text-amber-800,
+    html.dark .text-amber-900,
+    html.dark .text-amber-950,
+    html.dark .text-amber-950\/90 {
+      color: #fde047 !important;
+    }
+    html.dark .text-orange-800 {
+      color: #fdba74 !important;
+    }
+    html.dark .text-purple-700,
+    html.dark .text-purple-800 {
+      color: #d8b4fe !important;
+    }
+    html.dark .text-rose-800,
+    html.dark .text-red-600,
+    html.dark .text-red-700,
+    html.dark .text-red-800,
+    html.dark .text-red-900,
+    html.dark .text-red-950 {
+      color: #fca5a5 !important;
+    }
+
+    html.dark .bg-slate-300 {
+      background-color: #334155 !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-100,
+    html.dark .bg-sky-50,
+    html.dark .bg-sky-100 {
+      background-color: #172554 !important;
+    }
+    html.dark .bg-green-50,
+    html.dark .bg-green-100,
+    html.dark .bg-emerald-200 {
+      background-color: #163b2c !important;
+    }
+    html.dark .bg-gradient-to-br.from-indigo-50.to-blue-50 {
+      background-image: linear-gradient(to bottom right, #172554, #1e293b) !important;
+    }
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-blue-600,
+    html.dark .text-indigo-600,
+    html.dark .text-sky-700,
+    html.dark .text-sky-800 {
+      color: #93c5fd !important;
+    }
+    html.dark .text-emerald-600,
+    html.dark .text-green-600,
+    html.dark .text-green-800,
+    html.dark .text-green-900 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-amber-600 {
+      color: #fde047 !important;
+    }
+    html.dark .text-orange-600,
+    html.dark .text-orange-700,
+    html.dark .text-orange-900 {
+      color: #fdba74 !important;
+    }
+    html.dark .text-purple-600,
+    html.dark .text-purple-900 {
+      color: #d8b4fe !important;
+    }
+    html.dark .text-red-500,
+    html.dark .text-rose-600,
+    html.dark .text-rose-700,
+    html.dark .text-rose-900 {
+      color: #fca5a5 !important;
+    }
+    /* Visible border edge on primary/white action buttons in Dark Mode */
+    html.dark .bg-\[\#003366\] {
+      border: 1px solid #3b82f6 !important;
+    }
+    html.dark #btn-launcher-study-link {
+      background-color: #1d3229 !important;
+      border-color: #2c6b4f !important;
+      color: #a7f3d0 !important;
+    }
+    html.dark #btn-launcher-study-link:hover {
+      background-color: #254235 !important;
+    }
+
+    /* Borders & Dividers */
     html.dark .border-slate-200,
     html.dark .border-slate-200\/80,
     html.dark .border-slate-300,
     html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
       border-color: #334155 !important;
     }
-    html.dark .border-blue-300,
-    html.dark .border-blue-200 {
-      border-color: #1d4ed8 !important;
+    html.dark .border-blue-200,
+    html.dark .border-blue-300 {
+      border-color: #2563eb !important;
     }
+    html.dark .border-amber-100,
     html.dark .border-amber-200,
     html.dark .border-amber-300 {
-      border-color: #854d0e !important;
+      border-color: #92600e !important;
     }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-300,
+    html.dark .border-\[\#b7d1c3\] {
+      border-color: #2c6b4f !important;
+    }
+    html.dark .border-red-100,
+    html.dark .border-red-200,
+    html.dark .border-red-300 {
+      border-color: #991b1b !important;
+    }
+    html.dark .border-orange-200 {
+      border-color: #9a3412 !important;
+    }
+    html.dark .border-purple-200 {
+      border-color: #6b21a8 !important;
+    }
+
+    /* Hover States (Prevent blinding light flashes in Dark Mode) */
     html.dark .hover\:bg-slate-50:hover,
     html.dark .hover\:bg-slate-100:hover,
     html.dark .hover\:bg-slate-200:hover {
       background-color: #263449 !important;
     }
+    html.dark .hover\:bg-blue-50:hover,
+    html.dark .hover\:bg-blue-100:hover,
+    html.dark .hover\:bg-blue-200:hover {
+      background-color: #1e3a8a !important;
+    }
+    html.dark .hover\:bg-amber-50:hover,
+    html.dark .hover\:bg-amber-100:hover,
+    html.dark .hover\:bg-amber-200:hover {
+      background-color: #543b13 !important;
+    }
+    html.dark .hover\:bg-emerald-50:hover,
+    html.dark .hover\:bg-emerald-100:hover,
+    html.dark .hover\:bg-\[\#d5e6dc\]:hover {
+      background-color: #1f4d3a !important;
+    }
+    html.dark .hover\:bg-red-50:hover,
+    html.dark .hover\:bg-red-100:hover,
+    html.dark .hover\:bg-red-200:hover {
+      background-color: #5f212b !important;
+    }
+    html.dark .hover\:text-slate-900:hover {
+      color: #f8fafc !important;
+    }
+
+    /* Inputs & Form Controls (harmonized per mode) */
     html.dark input,
     html.dark textarea,
     html.dark select {
@@ -232,6 +607,25 @@
       color: #f1f5f9 !important;
       border-color: #334155 !important;
     }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #64748b !important;
+    }
+    html.dark[data-mode="study"] input,
+    html.dark[data-mode="study"] textarea,
+    html.dark[data-mode="study"] select,
+    html.dark [data-mode="study"] input,
+    html.dark [data-mode="study"] textarea,
+    html.dark [data-mode="study"] select {
+      background-color: #111815 !important;
+      color: #e4ede8 !important;
+      border-color: #2a3c34 !important;
+    }
+    html.dark[data-mode="study"] input::placeholder,
+    html.dark[data-mode="study"] textarea::placeholder {
+      color: #7d998c !important;
+    }
+
     html.dark .nta-not-visited {
       background-color: #334155;
       color: #e2e8f0;
@@ -251,7 +645,6 @@
     html.dark .reaction-scheme-box * {
       color: #0f172a;
     }
-
 
     /* === ENHANCED DARK MODE FOR CHEM DIAGRAMS, OPTIONS, ARROWS & MODALS === */
     html.dark .opt-visual-box {
@@ -310,12 +703,18 @@
     }
     /* Non-SMILES Physics/Math custom SVGs (often black-ink) stay crisp on a glare-free soft slate card */
     html.dark [data-zoom-content="1"] svg:not(.smiles-svg),
+    html.dark #q-diagram svg:not(.smiles-svg),
+    html.dark #study-solution-box svg:not(.smiles-svg),
+    html.dark #res-solutions-list svg:not(.smiles-svg),
+    html.dark #qpaper-body svg:not(.smiles-svg),
     html.dark #sr-q-stem svg:not(.smiles-svg),
     html.dark #sr-step-content svg:not(.smiles-svg),
     html.dark #sfc-body svg:not(.smiles-svg) {
-      background: #e2e8f0;
-      border-radius: 0.65rem;
-      padding: 6px;
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 8px;
     }
     /* Crisp option & card readability in Dark Mode */
     html.dark .sr-opt-btn {
@@ -327,23 +726,6 @@
     }
     html.dark .katex {
       color: #eef5f0;
-    }
-    html.dark .bg-emerald-50 {
-      background-color: #163024 !important;
-      color: #86efac !important;
-    }
-    html.dark .text-emerald-800,
-    html.dark .text-emerald-700 {
-      color: #6ee7b7 !important;
-    }
-    html.dark .text-amber-800,
-    html.dark .text-amber-900 {
-      color: #fcd34d !important;
-    }
-    html.dark .text-rose-800,
-    html.dark .text-red-700,
-    html.dark .text-red-600 {
-      color: #fca5a5 !important;
     }
     html.dark #zoom-modal-stage {
       background: #0f172a !important;
@@ -1141,7 +1523,7 @@
   <div id="view-study-hub" data-mode="study" class="hidden min-h-screen flex flex-col study-shell">
     <header class="study-header shadow-sm sticky top-0 z-30">
       <!-- Slim 1-Row Top Bar -->
-      <div class="max-w-5xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
+      <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-1.5 min-w-0">
           <button id="btn-study-back-mock" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold transition shrink-0">
             &larr; Mock
@@ -1168,7 +1550,7 @@
       <div id="study-timer-drawer" class="hidden border-t border-white/15 bg-black/15">
         <div class="max-w-5xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-1">
-            <button type="button" data-timer-mode="25" class="study-tm-mode px-2 py-1 rounded-md bg-white text-[#2D4D42] font-extrabold text-[11px]">25m</button>
+            <button type="button" data-timer-mode="25" class="study-tm-mode px-2 py-1 rounded-md study-tab-active font-extrabold text-[11px]">25m</button>
             <button type="button" data-timer-mode="50" class="study-tm-mode px-2 py-1 rounded-md bg-white/10 text-white font-bold text-[11px]">50m</button>
             <button type="button" data-timer-mode="up" class="study-tm-mode px-2 py-1 rounded-md bg-white/10 text-white font-bold text-[11px]">Stopwatch</button>
           </div>
@@ -1183,7 +1565,7 @@
       <!-- Compact 1-Row Tab Bar -->
       <div class="max-w-5xl mx-auto px-3 pb-2 flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-1.5">
-          <button id="study-tab-library" type="button" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-[#2D4D42] shadow-xs transition">
+          <button id="study-tab-library" type="button" class="px-3 py-1 rounded-lg text-xs font-extrabold study-tab-active shadow-xs transition">
             &#128218; Library
           </button>
           <button id="study-tab-flashcards" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition">
@@ -1387,18 +1769,10 @@
       </div>
     </header>
 
-    <!-- Collapsible Question Jump Drawer -->
-    <div id="sr-jump-drawer" class="hidden border-b study-surface" style="border-color:var(--study-border)">
-      <div class="max-w-5xl mx-auto px-3 py-2.5">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider study-muted">Jump to Question</span>
-          <button id="btn-sr-close-jump" type="button" class="text-xs font-bold study-muted hover:underline">Hide</button>
-        </div>
-        <div id="sr-jump-grid" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
-      </div>
-    </div>
+    <!-- Mobile Backdrop for Right-Side Question Palette -->
+    <div id="sr-jump-backdrop" class="hidden fixed inset-0 z-40 bg-slate-900/55 lg:hidden"></div>
 
-    <main class="max-w-5xl w-full mx-auto px-3 py-3.5 flex-1 relative">
+    <main class="max-w-6xl w-full mx-auto px-3 py-3.5 flex-1 relative">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
         <!-- Main Question Stage (Swipeable Left/Right) -->
         <div id="sr-main-col" class="lg:col-span-12 space-y-3">
@@ -1460,6 +1834,20 @@
             </div>
           </div>
         </div>
+
+        <!-- Right-Side Question Palette (Sticky Sidebar on Desktop, Slide-Over Drawer on Mobile) -->
+        <aside id="sr-jump-drawer" class="hidden lg:col-span-3 lg:sticky lg:top-[64px] max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:z-50 max-lg:w-72 max-lg:max-w-[84vw] max-lg:rounded-none max-lg:rounded-l-2xl max-lg:shadow-2xl study-surface border rounded-2xl shadow-xs flex flex-col overflow-hidden">
+          <div class="px-3.5 py-2.5 border-b flex items-center justify-between gap-2" style="border-color:var(--study-border)">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider study-muted">Question Palette</span>
+            <button id="btn-sr-close-jump" type="button" class="px-2 py-0.5 rounded-md study-surface-2 border text-[11px] font-bold study-muted hover:opacity-80">Hide</button>
+          </div>
+          <div id="sr-jump-stats" class="px-3 py-2 border-b grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold" style="border-color:var(--study-border);background:var(--study-bg)">
+            <div class="rounded-lg py-1" style="background:var(--study-correct-bg);color:var(--study-correct)"><span id="sr-stat-ok">0</span> Right</div>
+            <div class="rounded-lg py-1" style="background:var(--study-wrong-bg);color:var(--study-wrong)"><span id="sr-stat-err">0</span> Wrong</div>
+            <div class="rounded-lg py-1 study-surface-2 study-muted"><span id="sr-stat-left">0</span> Left</div>
+          </div>
+          <div id="sr-jump-grid" class="p-3 grid grid-cols-5 gap-1.5 overflow-y-auto max-h-[calc(100vh-200px)] content-start"></div>
+        </aside>
 
         <!-- Collapsible Rough-Work Scratchpad Panel (DRAW + TEXT MODE for Android!) -->
         <div id="sr-scratchpad-panel" class="hidden lg:col-span-5 study-surface border rounded-2xl shadow-lg overflow-hidden study-scratchpad-overlay">
@@ -1869,7 +2257,7 @@
 
         <div class="flex items-center gap-2">
           <!-- Main Countdown / Practice Timer -->
-          <div id="timer-box" class="flex items-center gap-1.5 bg-slate-900/40 border border-white/20 px-3 py-1.5 rounded-lg font-mono text-sm sm:text-base font-bold tracking-wider">
+          <div id="timer-box" role="timer" aria-label="Exam timer" class="flex items-center gap-1.5 timer-normal border px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-mono tabular-nums text-xs sm:text-base font-extrabold tracking-wider transition-colors">
             <svg class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
             </svg>
@@ -1886,10 +2274,10 @@
         </div>
       </div>
 
-      <!-- Subject Tabs Bar -->
-      <div class="bg-[#1e3a8a] border-t border-white/10 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div id="subject-tabs-container" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto"></div>
-        <div class="flex items-center gap-2 text-xs">
+      <!-- Subject Tabs Bar (Compact on Mobile with Scroll Cue) -->
+      <div class="bg-[#1e3a8a] border-t border-white/10 px-2.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-2">
+        <div id="subject-tabs-container" class="scroll-fade-x flex-1 min-w-0 flex items-center gap-1.5 sm:gap-2 overflow-x-auto whitespace-nowrap"></div>
+        <div class="hidden sm:flex items-center gap-2 text-xs shrink-0">
           <span id="section-indicator" class="px-2.5 py-1 rounded-md bg-white/15 text-blue-100 border border-white/20 font-semibold"></span>
           <span id="secb-tracker-badge" class="hidden px-2.5 py-1 rounded-md bg-amber-400/20 text-amber-200 border border-amber-300/40 font-bold"></span>
         </div>
@@ -1901,7 +2289,7 @@
       <!-- Left: Question Workspace -->
       <main class="w-full lg:w-[72%] h-full min-h-0 flex flex-col bg-white border-r border-slate-200">
         <!-- Question Header with Subtle Toggleable Live Time on Q -->
-        <div class="shrink-0 px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="shrink-0 px-3 sm:px-6 py-2 sm:py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <h2 id="q-number-heading" class="text-base sm:text-lg font-extrabold text-[#003366]">Question No. 1</h2>
             <span id="q-section-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800"></span>
@@ -1983,17 +2371,17 @@
           </div>
         </div>
 
-        <!-- Bottom Action Bar -->
-        <div class="shrink-0 bg-slate-50 border-t border-slate-200 px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-save-next" class="px-4 py-2.5 rounded-xl bg-[#16a34a] hover:bg-green-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">Save &amp; Next</button>
-            <button id="btn-clear-resp" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">Clear Response</button>
-            <button id="btn-save-mark" class="px-3.5 py-2.5 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">Save &amp; Mark for Review</button>
-            <button id="btn-mark-next" class="px-3.5 py-2.5 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">Mark for Review &amp; Next</button>
+        <!-- Bottom Action Bar (Compact Mobile + WCAG AA Contrast) -->
+        <div class="shrink-0 bg-slate-50 border-t border-slate-200 px-2.5 sm:px-5 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button id="btn-save-next" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#15803d] hover:bg-green-800 text-white font-bold text-xs sm:text-sm shadow-sm transition">Save &amp; Next</button>
+            <button id="btn-clear-resp" class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition">Clear</button>
+            <button id="btn-save-mark" class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-[#b45309] hover:bg-amber-800 text-white font-bold text-xs sm:text-sm shadow-sm transition">Save &amp; Mark</button>
+            <button id="btn-mark-next" class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">Mark &amp; Next</button>
           </div>
-          <div class="flex items-center gap-2 ml-auto">
-            <button id="btn-prev-q" class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">&laquo; Previous</button>
-            <button id="btn-next-q" class="px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">Next &raquo;</button>
+          <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+            <button id="btn-prev-q" class="px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">&laquo; Prev</button>
+            <button id="btn-next-q" class="px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">Next &raquo;</button>
           </div>
         </div>
       </main>
@@ -2998,7 +3386,7 @@
   <!-- Dedicated High-Density Print Output Container (Exclusively Visible in @media print) -->
   <div id="print-report-container" aria-hidden="true"></div>
 
-  <div id="toast-container" class="no-print fixed bottom-4 right-4 z-[60] space-y-2 pointer-events-none"></div>
+  <div id="toast-container" class="no-print fixed bottom-20 right-4 z-[60] space-y-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
   <!-- ENGINE V2 JAVASCRIPT                                                  -->
@@ -4727,17 +5115,17 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     function updateTimerUI() {
       const display = document.getElementById('timer-display');
       const box = document.getElementById('timer-box');
-      box.classList.remove('bg-slate-900/40', 'bg-amber-500', 'text-slate-950', 'bg-red-600', 'animate-pulse');
+      box.classList.remove('bg-slate-900/40', 'bg-amber-500', 'text-slate-950', 'bg-red-600', 'animate-pulse', 'timer-normal', 'timer-warning', 'timer-critical');
 
       if (session.practiceMode) {
         display.textContent = formatTime(session.timeSpent);
-        box.classList.add('bg-slate-900/40');
+        box.classList.add('timer-normal');
         return;
       }
       display.textContent = formatTime(session.timeLeft);
-      if (session.timeLeft <= 300) box.classList.add('bg-red-600', 'animate-pulse');
-      else if (session.timeLeft <= 900) box.classList.add('bg-amber-500', 'text-slate-950');
-      else box.classList.add('bg-slate-900/40');
+      if (session.timeLeft <= 300) box.classList.add('timer-critical');
+      else if (session.timeLeft <= 900) box.classList.add('timer-warning');
+      else box.classList.add('timer-normal');
     }
 
     function startTimer() {
@@ -5628,12 +6016,12 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         const scoredW = Math.max(0, Math.min(barAreaW, (Math.max(0, s.score) / maxM) * barAreaW));
         const negW = Math.max(0, Math.min(barAreaW, (s.negLost / maxM) * barAreaW));
         return `
-          <text x="${padL - 10}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">${escapeHtml(sub)}</text>
-          <rect x="${padL}" y="${y + 3}" width="${barAreaW}" height="15" rx="4" fill="#e2e8f0"/>
-          <rect x="${padL}" y="${y + 3}" width="${scoredW}" height="15" rx="4" fill="#1e3a8a"/>
-          <text x="${padL + barAreaW + 8}" y="${y + 15}" font-size="11" font-weight="700" fill="#003366">${s.score}/${s.maxMarks}</text>
-          <rect x="${padL}" y="${y + 22}" width="${negW}" height="8" rx="3" fill="#ef4444"/>
-          <text x="${padL + negW + 6}" y="${y + 30}" font-size="10" fill="#b91c1c">${s.negLost > 0 ? '-' + s.negLost + ' neg' : '0 neg'}</text>`;
+          <text x="${padL - 10}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="700" class="ch-txt">${escapeHtml(sub)}</text>
+          <rect x="${padL}" y="${y + 3}" width="${barAreaW}" height="15" rx="4" class="ch-track"/>
+          <rect x="${padL}" y="${y + 3}" width="${scoredW}" height="15" rx="4" class="ch-score"/>
+          <text x="${padL + barAreaW + 8}" y="${y + 15}" font-size="12" font-weight="700" class="ch-val">${s.score}/${s.maxMarks}</text>
+          <rect x="${padL}" y="${y + 22}" width="${negW}" height="8" rx="3" class="ch-negbar"/>
+          <text x="${padL + negW + 6}" y="${y + 31}" font-size="11" font-weight="600" class="ch-neg">${s.negLost > 0 ? '-' + s.negLost + ' neg' : '0 neg'}</text>`;
       }).join('');
       document.getElementById('svg-score-chart').innerHTML = `<svg viewBox="0 0 ${chartW} ${chartH}" class="w-full h-auto">${scoreRows}</svg>`;
 
@@ -5645,11 +6033,11 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         const yW = Math.max(2, (s.totalTime / maxT) * barAreaW);
         const iW = Math.max(2, (s.totalIdealTime / maxT) * barAreaW);
         return `
-          <text x="${padL - 10}" y="${y + 20}" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">${escapeHtml(sub)}</text>
-          <rect x="${padL}" y="${y + 4}" width="${yW}" height="12" rx="4" fill="#2563eb"/>
-          <text x="${padL + yW + 6}" y="${y + 14}" font-size="10" font-weight="700" fill="#1d4ed8">${formatShortTime(s.totalTime)}</text>
-          <rect x="${padL}" y="${y + 20}" width="${iW}" height="12" rx="4" fill="#10b981"/>
-          <text x="${padL + iW + 6}" y="${y + 30}" font-size="10" font-weight="700" fill="#047857">${formatShortTime(s.totalIdealTime)}</text>`;
+          <text x="${padL - 10}" y="${y + 20}" text-anchor="end" font-size="12" font-weight="700" class="ch-txt">${escapeHtml(sub)}</text>
+          <rect x="${padL}" y="${y + 4}" width="${yW}" height="12" rx="4" class="ch-time"/>
+          <text x="${padL + yW + 6}" y="${y + 14}" font-size="11" font-weight="700" class="ch-time-txt">${formatShortTime(s.totalTime)}</text>
+          <rect x="${padL}" y="${y + 20}" width="${iW}" height="12" rx="4" class="ch-ideal"/>
+          <text x="${padL + iW + 6}" y="${y + 31}" font-size="11" font-weight="700" class="ch-ideal-txt">${formatShortTime(s.totalIdealTime)}</text>`;
       }).join('');
       document.getElementById('svg-time-chart').innerHTML = `<svg viewBox="0 0 ${chartW} ${chartH}" class="w-full h-auto">${timeRows}</svg>`;
     }
@@ -7282,8 +7670,8 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
       const gridLines = [0, 25, 50, 75, 100].map(v => {
         const y = getY(v);
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
-                <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748b">${v}%</text>`;
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="ch-grid" stroke-width="1"/>
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="11" class="ch-muted">${v}%</text>`;
       }).join('');
 
       const scorePoly = pts.map((p, i) => `${getX(i)},${getY(p.scorePct)}`).join(' ');
@@ -7291,16 +7679,16 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const dotsAndLabels = pts.map((p, i) => {
         const x = getX(i);
         return `
-          <circle cx="${x}" cy="${getY(p.scorePct)}" r="4" fill="#1e3a8a"><title>${escapeHtml(p.title)}: Score ${p.scorePct.toFixed(1)}%</title></circle>
-          <circle cx="${x}" cy="${getY(p.accPct)}" r="3.5" fill="#10b981"><title>${escapeHtml(p.title)}: Acc ${p.accPct.toFixed(1)}%</title></circle>
-          <text x="${x}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#475569">T${i + 1}</text>`;
+          <circle cx="${x}" cy="${getY(p.scorePct)}" r="4.2" class="ch-score"><title>${escapeHtml(p.title)}: Score ${p.scorePct.toFixed(1)}%</title></circle>
+          <circle cx="${x}" cy="${getY(p.accPct)}" r="3.8" class="ch-ideal"><title>${escapeHtml(p.title)}: Acc ${p.accPct.toFixed(1)}%</title></circle>
+          <text x="${x}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="600" class="ch-muted">T${i + 1}</text>`;
       }).join('');
 
       document.getElementById('master-trend-svg').innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
           ${gridLines}
-          ${pts.length > 1 ? `<polyline fill="none" stroke="#1e3a8a" stroke-width="2.4" points="${scorePoly}"/>` : ''}
-          ${pts.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" points="${accPoly}"/>` : ''}
+          ${pts.length > 1 ? `<polyline fill="none" class="ch-score-line" stroke-width="2.5" points="${scorePoly}"/>` : ''}
+          ${pts.length > 1 ? `<polyline fill="none" class="ch-ideal-line" stroke-width="2.2" stroke-dasharray="4,3" points="${accPoly}"/>` : ''}
           ${dotsAndLabels}
         </svg>`;
 
@@ -8621,11 +9009,26 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     function updateStudyTimerUI() {
       const str = formatMMSS(studyTimerSec);
       const pill = document.getElementById('study-timer-pill-text');
+      const toggleBtn = document.getElementById('btn-study-timer-toggle');
       const big = document.getElementById('study-timer-big');
       const startBtn = document.getElementById('btn-study-timer-start');
       if (pill) pill.textContent = str;
       if (big) big.textContent = str;
       if (startBtn) startBtn.textContent = studyTimerRunning ? 'Pause' : 'Start';
+      if (toggleBtn) {
+        toggleBtn.classList.remove('timer-warning', 'timer-critical');
+        if (studyTimerMode !== 'up' && studyTimerRunning) {
+          if (studyTimerSec <= 60) toggleBtn.classList.add('timer-critical');
+          else if (studyTimerSec <= 300) toggleBtn.classList.add('timer-warning');
+        }
+      }
+      if (big) {
+        big.classList.remove('text-amber-300', 'text-red-300');
+        if (studyTimerMode !== 'up' && studyTimerRunning) {
+          if (studyTimerSec <= 60) big.classList.add('text-red-300');
+          else if (studyTimerSec <= 300) big.classList.add('text-amber-300');
+        }
+      }
     }
 
     function setStudyTimerMode(mode) {
@@ -8636,7 +9039,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       document.querySelectorAll('.study-tm-mode').forEach(b => {
         const active = b.dataset.timerMode === mode;
         b.className = active
-          ? 'study-tm-mode px-2 py-1 rounded-md bg-white text-[#2D4D42] font-extrabold text-[11px]'
+          ? 'study-tm-mode px-2 py-1 rounded-md study-tab-active font-extrabold text-[11px]'
           : 'study-tm-mode px-2 py-1 rounded-md bg-white/10 text-white font-bold text-[11px]';
       });
       updateStudyTimerUI();
@@ -8771,10 +9174,10 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       if (!el) return;
       el.textContent = formatMMSS(srQElapsedSec);
       el.className = srQElapsedSec <= 90
-        ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-emerald-50 text-emerald-800'
+        ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold speed-pill-fast'
         : srQElapsedSec <= 150
-          ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-amber-50 text-amber-800'
-          : 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold bg-rose-50 text-rose-800';
+          ? 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold speed-pill-mid'
+          : 'px-2 py-1 rounded-lg text-[11px] font-mono font-extrabold speed-pill-slow';
     }
 
     function startStudyQuestionTimer() {
@@ -8817,23 +9220,35 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       srStepCursor = 0;
       document.getElementById('sr-deck-title').textContent = title;
       document.getElementById('sr-deck-sub').textContent = subtitle || `${questions.length} Questions • Swipe ←/→`;
-      document.getElementById('sr-jump-drawer').classList.add('hidden');
+      srPadOpen = false;
+      srPaletteOpen = window.innerWidth >= 1024;
       document.getElementById('study-debrief-modal').classList.add('hidden');
       switchView('view-study-runner');
+      updateStudyRunnerLayout();
       renderStudyRunnerQuestion();
     }
 
     function renderStudyJumpGrid() {
       const grid = document.getElementById('sr-jump-grid');
+      let okCnt = 0, errCnt = 0;
       grid.innerHTML = srDeck.questions.map((q, i) => {
         const chk = srChecked[i];
         let bg = 'var(--study-surface-2)';
         let col = 'var(--study-text)';
-        if (chk === 'CORRECT') { bg = 'var(--study-correct-bg)'; col = 'var(--study-correct)'; }
-        else if (chk === 'INCORRECT') { bg = 'var(--study-wrong-bg)'; col = 'var(--study-wrong)'; }
-        const ring = i === srIndex ? 'outline:2px solid var(--study-accent);' : '';
-        return `<button type="button" data-sr-idx="${i}" class="sr-jump-btn w-8 h-8 rounded-lg text-xs font-extrabold transition" style="background:${bg};color:${col};${ring}">${i + 1}</button>`;
+        if (chk === 'CORRECT') { bg = 'var(--study-correct-bg)'; col = 'var(--study-correct)'; okCnt++; }
+        else if (chk === 'INCORRECT') { bg = 'var(--study-wrong-bg)'; col = 'var(--study-wrong)'; errCnt++; }
+        const ring = i === srIndex ? 'outline:2px solid var(--study-accent);outline-offset:1px;' : '';
+        const starred = isStudyStarred(q);
+        const starDot = starred ? '<span class="absolute -top-1 -right-1 text-[9px] text-amber-400 leading-none">&#9733;</span>' : '';
+        return `<button type="button" data-sr-idx="${i}" class="sr-jump-btn relative h-9 w-full rounded-lg text-xs font-extrabold transition hover:opacity-90" style="background:${bg};color:${col};${ring}">${i + 1}${starDot}</button>`;
       }).join('');
+      const leftCnt = Math.max(0, srDeck.questions.length - okCnt - errCnt);
+      const okEl = document.getElementById('sr-stat-ok');
+      const errEl = document.getElementById('sr-stat-err');
+      const leftEl = document.getElementById('sr-stat-left');
+      if (okEl) okEl.textContent = okCnt;
+      if (errEl) errEl.textContent = errCnt;
+      if (leftEl) leftEl.textContent = leftCnt;
       grid.querySelectorAll('.sr-jump-btn').forEach(b => {
         b.addEventListener('click', () => {
           srIndex = Number(b.dataset.srIdx);
@@ -8841,6 +9256,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           srStepCursor = 0;
           saveCurrentStudySessionProgress();
           renderStudyRunnerQuestion();
+          if (window.innerWidth < 1024) toggleStudyPalette(false);
         });
       });
     }
@@ -9227,13 +9643,33 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       window._resizeStudyPad = resizePad;
     }
 
+    let srPaletteOpen = false;
+
+    function updateStudyRunnerLayout() {
+      const palette = document.getElementById('sr-jump-drawer');
+      const backdrop = document.getElementById('sr-jump-backdrop');
+      const pad = document.getElementById('sr-scratchpad-panel');
+      const mainCol = document.getElementById('sr-main-col');
+      if (!palette || !pad || !mainCol) return;
+      palette.classList.toggle('hidden', !srPaletteOpen);
+      if (backdrop) backdrop.classList.toggle('hidden', !srPaletteOpen);
+      pad.classList.toggle('hidden', !srPadOpen);
+      mainCol.classList.remove('lg:col-span-12', 'lg:col-span-9', 'lg:col-span-7');
+      if (srPadOpen) mainCol.classList.add('lg:col-span-7');
+      else if (srPaletteOpen) mainCol.classList.add('lg:col-span-9');
+      else mainCol.classList.add('lg:col-span-12');
+    }
+
+    function toggleStudyPalette(forceState = null) {
+      srPaletteOpen = forceState !== null ? forceState : !srPaletteOpen;
+      if (srPaletteOpen && srPadOpen) srPadOpen = false;
+      updateStudyRunnerLayout();
+    }
+
     function toggleScratchpad(forceState = null) {
       srPadOpen = forceState !== null ? forceState : !srPadOpen;
-      const panel = document.getElementById('sr-scratchpad-panel');
-      const mainCol = document.getElementById('sr-main-col');
-      panel.classList.toggle('hidden', !srPadOpen);
-      mainCol.classList.toggle('lg:col-span-7', srPadOpen);
-      mainCol.classList.toggle('lg:col-span-12', !srPadOpen);
+      if (srPadOpen && srPaletteOpen) srPaletteOpen = false;
+      updateStudyRunnerLayout();
       if (srPadOpen && srPadMode === 'draw' && typeof window._resizeStudyPad === 'function') {
         setTimeout(() => window._resizeStudyPad(), 40);
       }
@@ -9557,8 +9993,9 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
     // Runner Navigation & Controls
     document.getElementById('btn-sr-back').addEventListener('click', () => { stopStudyQuestionTimer(); saveCurrentStudySessionProgress(); openStudyHub('library'); renderDailyGoalStrip(); renderStudyHub(); });
-    document.getElementById('btn-sr-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.toggle('hidden'));
-    document.getElementById('btn-sr-close-jump').addEventListener('click', () => document.getElementById('sr-jump-drawer').classList.add('hidden'));
+    document.getElementById('btn-sr-jump').addEventListener('click', () => toggleStudyPalette());
+    document.getElementById('btn-sr-close-jump').addEventListener('click', () => toggleStudyPalette(false));
+    document.getElementById('sr-jump-backdrop').addEventListener('click', () => toggleStudyPalette(false));
     document.getElementById('btn-sr-star').addEventListener('click', () => {
       const q = srDeck.questions[srIndex];
       if (!q) return;
