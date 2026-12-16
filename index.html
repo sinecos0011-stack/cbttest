@@ -1506,21 +1506,41 @@
     </main>
   </div>
 
-  <!-- SLIDE-UP TRAP & FORMULA RECALL SHEET -->
+  <!-- SLIDE-UP TRAP & FORMULA RECALL SHEET (MULTI-CATEGORY NAVIGATION) -->
   <div id="study-traps-sheet" data-mode="study" class="no-print hidden fixed inset-0 z-[59] flex items-end sm:items-center justify-center bg-slate-900/60 p-0 sm:p-4">
-    <div class="study-surface border rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3 study-header flex items-center justify-between gap-2">
-        <div>
-          <h3 class="font-extrabold text-sm">&#128204; Trap Notes &amp; Formula Recall</h3>
-          <p class="text-[10px] opacity-80">Quick 2-minute skim of your saved traps &amp; key formulas.</p>
+    <div class="study-surface border rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-2xl max-h-[84vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-2.5 study-header flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h3 class="font-extrabold text-sm truncate">&#128204; Traps &amp; Formula Recall</h3>
+            <span id="traps-count-badge" class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold shrink-0">0</span>
+          </div>
         </div>
-        <button id="btn-close-traps-sheet" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">Close &times;</button>
+        <button id="btn-close-traps-sheet" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold shrink-0">Close &times;</button>
       </div>
-      <div class="px-4 py-2 study-surface-2 border-b flex items-center gap-1.5 overflow-x-auto" style="border-color:var(--study-border)" id="traps-sub-pills">
-        <button type="button" data-trap-sub="ALL" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-extrabold study-btn-primary shrink-0">All</button>
-        <button type="button" data-trap-sub="Physics" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0">Physics</button>
-        <button type="button" data-trap-sub="Chemistry" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0">Chemistry</button>
-        <button type="button" data-trap-sub="Mathematics" class="trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0">Maths</button>
+      <div class="px-3.5 py-2.5 study-surface-2 border-b space-y-2" style="border-color:var(--study-border)">
+        <!-- Search + Chapter Filter -->
+        <div class="flex items-center gap-1.5">
+          <input id="traps-search-input" type="text" placeholder="Search traps, formulas, reagents..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)" />
+          <select id="traps-chapter-select" class="max-w-[160px] px-2 py-1.5 rounded-lg border text-xs font-bold outline-none" style="background:var(--study-bg);border-color:var(--study-border);color:var(--study-text)">
+            <option value="ALL">All Chapters</option>
+          </select>
+        </div>
+        <!-- Category Type Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" id="traps-cat-pills">
+          <button type="button" data-trap-cat="ALL" class="trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary shrink-0">All</button>
+          <button type="button" data-trap-cat="MY_TRAPS" class="trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">&#9888;&#65039; My Traps</button>
+          <button type="button" data-trap-cat="FORMULAS" class="trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">&#128161; Formulas</button>
+          <button type="button" data-trap-cat="ORGANIC" class="trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">&#129514; Reagents</button>
+          <button type="button" data-trap-cat="STARRED" class="trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">&#9733; Starred</button>
+        </div>
+        <!-- Subject Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" id="traps-sub-pills">
+          <button type="button" data-trap-sub="ALL" class="trap-sub-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary shrink-0">All Subjects</button>
+          <button type="button" data-trap-sub="Physics" class="trap-sub-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">Physics</button>
+          <button type="button" data-trap-sub="Chemistry" class="trap-sub-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">Chemistry</button>
+          <button type="button" data-trap-sub="Mathematics" class="trap-sub-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0">Maths</button>
+        </div>
       </div>
       <div id="study-traps-list" class="flex-1 overflow-y-auto p-3.5 space-y-2.5"></div>
     </div>
@@ -8137,11 +8157,13 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             stars: parsed.stars && typeof parsed.stars === 'object' ? parsed.stars : {},
             notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
             leitner: parsed.leitner && typeof parsed.leitner === 'object' ? parsed.leitner : {},
+            practiced: parsed.practiced && typeof parsed.practiced === 'object' ? parsed.practiced : {},
+            resolvedMistakes: parsed.resolvedMistakes && typeof parsed.resolvedMistakes === 'object' ? parsed.resolvedMistakes : {},
             updatedAt: Number(parsed.updatedAt || 0)
           };
         }
       } catch (e) {}
-      return { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
+      return { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, updatedAt: 0 };
     }
     function writeStudyMeta(meta) {
       meta.updatedAt = Date.now();
@@ -8173,17 +8195,20 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     }
 
     function smartMergeStudyMeta(localMeta, remoteMeta) {
-      const loc = localMeta || { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
-      const rem = remoteMeta || { stars: {}, notes: {}, leitner: {}, updatedAt: 0 };
-      const out = { stars: { ...loc.stars }, notes: { ...loc.notes }, leitner: { ...loc.leitner }, updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0) };
-      Object.entries(rem.stars || {}).forEach(([k, v]) => {
-        if (!out.stars[k] || Number(v?.updatedAt || 0) > Number(out.stars[k]?.updatedAt || 0)) out.stars[k] = v;
-      });
-      Object.entries(rem.notes || {}).forEach(([k, v]) => {
-        if (!out.notes[k] || Number(v?.updatedAt || 0) > Number(out.notes[k]?.updatedAt || 0)) out.notes[k] = v;
-      });
-      Object.entries(rem.leitner || {}).forEach(([k, v]) => {
-        if (!out.leitner[k] || Number(v?.updatedAt || 0) > Number(out.leitner[k]?.updatedAt || 0)) out.leitner[k] = v;
+      const loc = localMeta || { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, updatedAt: 0 };
+      const rem = remoteMeta || { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, updatedAt: 0 };
+      const out = {
+        stars: { ...(loc.stars || {}) },
+        notes: { ...(loc.notes || {}) },
+        leitner: { ...(loc.leitner || {}) },
+        practiced: { ...(loc.practiced || {}) },
+        resolvedMistakes: { ...(loc.resolvedMistakes || {}) },
+        updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0)
+      };
+      ['stars', 'notes', 'leitner', 'practiced', 'resolvedMistakes'].forEach(field => {
+        Object.entries(rem[field] || {}).forEach(([k, v]) => {
+          if (!out[field][k] || Number(v?.updatedAt || 0) > Number(out[field][k]?.updatedAt || 0)) out[field][k] = v;
+        });
       });
       return out;
     }
@@ -8283,7 +8308,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           } else if (out.starred && !starredList.some(x => x.hash === h)) {
             starredList.push(item);
           }
-          if (isCompleted && out.result !== 'CORRECT' && !seenMistakes.has(h)) {
+          if (isCompleted && out.result !== 'CORRECT' && !seenMistakes.has(h) && !meta.resolvedMistakes[h]?.resolved) {
             seenMistakes.add(h);
             mockMistakesList.push(item);
           }
@@ -8360,7 +8385,8 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const savedSessions = typeof getStudySessionsMap === 'function' ? getStudySessionsMap() : {};
       grid.innerHTML = filtered.map(pack => {
         const qs = pack.test.questions || [];
-        const mastered = qs.filter(q => (meta.leitner[hashStudyQuestion(q)]?.box || 0) >= 3).length;
+        const practicedCount = qs.filter(q => Boolean(meta.practiced[hashStudyQuestion(q)]?.correct)).length;
+        const mastered = practicedCount;
         const pct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
         const subs = (pack.test.subjects || []).join(' • ');
         const sess = savedSessions['pack:' + pack.id];
@@ -8829,7 +8855,21 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       srQTimerFrozen = true;
       srTimes[srIndex] = srQElapsedSec;
       stopStudyQuestionTimer();
-      recordDailySolve(hashStudyQuestion(q));
+      const qh = hashStudyQuestion(q);
+      const sMeta = getStudyMeta();
+      sMeta.practiced[qh] = { correct: ok, updatedAt: Date.now() };
+      if (ok) {
+        const wasUnresolved = !sMeta.resolvedMistakes[qh]?.resolved;
+        sMeta.resolvedMistakes[qh] = { resolved: true, updatedAt: Date.now() };
+        if (wasUnresolved && srDeck.deckKey === 'smart:mistakes') {
+          showToast('Mistake corrected! Removed from Mistakes queue.', 'success');
+        }
+      } else if (sMeta.resolvedMistakes[qh]?.resolved) {
+        sMeta.resolvedMistakes[qh] = { resolved: false, updatedAt: Date.now() };
+      }
+      writeStudyMeta(sMeta);
+      scheduleAutoCloudSync();
+      recordDailySolve(qh);
       saveCurrentStudySessionProgress();
       if (navigator.vibrate) navigator.vibrate(ok ? 12 : [20, 30, 20]);
       renderStudyRunnerQuestion();
@@ -9200,34 +9240,75 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     }
 
     // -----------------------------------------------------------------------
-    // TRAP & FORMULA RECALL SHEET
+    // TRAP & FORMULA RECALL SHEET (MULTI-CATEGORY + CHAPTER + SEARCH)
     // -----------------------------------------------------------------------
     let trapSheetSub = 'ALL';
+    let trapSheetCat = 'ALL';
+
     function renderTrapsRecallSheet() {
       const listEl = document.getElementById('study-traps-list');
+      const chapEl = document.getElementById('traps-chapter-select');
+      const searchQ = (document.getElementById('traps-search-input')?.value || '').trim().toLowerCase();
       const pools = collectAllStudyAndMockQuestions();
-      const items = pools.allCombined.filter(item => {
-        const trap = getStudyTrapNote(item.q) || item.mockNote || '';
-        const formula = (item.q.keyFormula || '').trim();
+
+      const baseItems = pools.allCombined.filter(item => {
+        const q = item.q;
+        const trap = (getStudyTrapNote(q) || item.mockNote || '').trim();
+        const formula = (q.keyFormula || '').trim();
         if (!trap && !formula) return false;
-        if (trapSheetSub !== 'ALL' && !(item.q.subject || '').toLowerCase().includes(trapSheetSub.toLowerCase().slice(0, 4))) return false;
+        if (trapSheetSub !== 'ALL' && !(q.subject || '').toLowerCase().includes(trapSheetSub.toLowerCase().slice(0, 4))) return false;
+        if (trapSheetCat === 'MY_TRAPS' && !trap) return false;
+        if (trapSheetCat === 'FORMULAS' && !formula) return false;
+        if (trapSheetCat === 'STARRED' && !(isStudyStarred(q) || item.mockStarred)) return false;
+        if (trapSheetCat === 'ORGANIC') {
+          const isOrg = (q.subject || '').toLowerCase().includes('chem') && (q.reactionScheme || q.smiles || (q.molecules && q.molecules.length) || String(q.question + ' ' + formula).includes('\ce{'));
+          if (!isOrg) return false;
+        }
         return true;
       });
 
+      // Dynamically populate Chapters dropdown for current subject/category
+      const chapters = [...new Set(baseItems.map(i => (i.q.topic || 'General').trim()))].sort();
+      const prevChap = chapEl ? chapEl.value : 'ALL';
+      if (chapEl) {
+        chapEl.innerHTML = `<option value="ALL">All Chapters (${chapters.length})</option>` +
+          chapters.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (chapters.includes(prevChap)) chapEl.value = prevChap;
+      }
+      const activeChap = chapEl ? chapEl.value : 'ALL';
+
+      const items = baseItems.filter(item => {
+        const q = item.q;
+        if (activeChap !== 'ALL' && (q.topic || 'General').trim() !== activeChap) return false;
+        if (searchQ) {
+          const trap = (getStudyTrapNote(q) || item.mockNote || '').toLowerCase();
+          const formula = (q.keyFormula || '').toLowerCase();
+          const topic = (q.topic || '').toLowerCase();
+          const stem = (q.question || '').toLowerCase();
+          if (!trap.includes(searchQ) && !formula.includes(searchQ) && !topic.includes(searchQ) && !stem.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      const cntBadge = document.getElementById('traps-count-badge');
+      if (cntBadge) cntBadge.textContent = `${items.length}`;
+
       if (items.length === 0) {
-        listEl.innerHTML = `<div class="py-10 text-center text-xs study-muted">No trap notes or formula hints found for this subject yet.</div>`;
+        listEl.innerHTML = `<div class="py-10 text-center text-xs study-muted">No traps or formulas match this filter.</div>`;
         return;
       }
 
-      listEl.innerHTML = items.slice(0, 80).map((item, idx) => {
-        const trap = getStudyTrapNote(item.q) || item.mockNote || '';
+      listEl.innerHTML = items.slice(0, 100).map((item, idx) => {
+        const trap = (getStudyTrapNote(item.q) || item.mockNote || '').trim();
         const formula = (item.q.keyFormula || '').trim();
+        const isStar = isStudyStarred(item.q) || item.mockStarred;
         return `
           <div class="study-surface border rounded-xl p-3 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold study-surface-2 shrink-0">${escapeHtml(item.q.subject || 'JEE')}</span>
                 <span class="text-xs font-bold truncate">${escapeHtml(item.q.topic || 'General')}</span>
+                ${isStar ? '<span class="text-amber-400 text-xs shrink-0">&#9733;</span>' : ''}
               </div>
               <button type="button" data-trap-jump="${idx}" class="trap-jump-btn px-2 py-0.5 rounded-md study-btn-primary text-[10px] font-extrabold shrink-0">Practice &nearr;</button>
             </div>
@@ -9399,17 +9480,30 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     document.getElementById('btn-study-open-traps').addEventListener('click', () => { renderTrapsRecallSheet(); trapsSheet.classList.remove('hidden'); });
     document.getElementById('btn-close-traps-sheet').addEventListener('click', () => trapsSheet.classList.add('hidden'));
     trapsSheet.addEventListener('click', (e) => { if (e.target === trapsSheet) trapsSheet.classList.add('hidden'); });
+    document.querySelectorAll('.trap-cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        trapSheetCat = btn.dataset.trapCat;
+        document.querySelectorAll('.trap-cat-pill').forEach(b => {
+          b.className = b === btn
+            ? 'trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary shrink-0'
+            : 'trap-cat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0';
+        });
+        renderTrapsRecallSheet();
+      });
+    });
     document.querySelectorAll('.trap-sub-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         trapSheetSub = btn.dataset.trapSub;
         document.querySelectorAll('.trap-sub-pill').forEach(b => {
           b.className = b === btn
-            ? 'trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-extrabold study-btn-primary shrink-0'
-            : 'trap-sub-pill px-2.5 py-1 rounded-lg text-xs font-bold study-surface border shrink-0';
+            ? 'trap-sub-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold study-btn-primary shrink-0'
+            : 'trap-sub-pill px-2.5 py-1 rounded-lg text-[11px] font-bold study-surface border shrink-0';
         });
         renderTrapsRecallSheet();
       });
     });
+    document.getElementById('traps-chapter-select').addEventListener('change', renderTrapsRecallSheet);
+    document.getElementById('traps-search-input').addEventListener('input', renderTrapsRecallSheet);
 
     document.getElementById('study-tab-library').addEventListener('click', () => switchStudyTab('library'));
     document.getElementById('study-tab-flashcards').addEventListener('click', () => switchStudyTab('flashcards'));
