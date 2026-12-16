@@ -252,6 +252,103 @@
       color: #0f172a;
     }
 
+
+    /* === ENHANCED DARK MODE FOR CHEM DIAGRAMS, OPTIONS, ARROWS & MODALS === */
+    html.dark .opt-visual-box {
+      background: #13201b !important;
+      border: 1px solid #2c4439 !important;
+      border-radius: 0.75rem !important;
+      padding: 0.5rem 0.65rem !important;
+      width: 100%;
+    }
+    html.dark:not([data-mode="study"]) .opt-visual-box {
+      background: #131c2e !important;
+      border-color: #334155 !important;
+    }
+    html.dark .chem-scheme,
+    html.dark .chem-mol-card,
+    html.dark .chem-inline-mol {
+      background: #13201b !important;
+      border-color: #2c4439 !important;
+      color: #e4ede8 !important;
+    }
+    html.dark:not([data-mode="study"]) .chem-scheme,
+    html.dark:not([data-mode="study"]) .chem-mol-card,
+    html.dark:not([data-mode="study"]) .chem-inline-mol {
+      background: #131c2e !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark .chem-mol-label,
+    html.dark .chem-arrow-cond,
+    html.dark .chem-plus {
+      color: #e4ede8 !important;
+    }
+    html.dark .chem-mol-sublabel {
+      background: #20352c !important;
+      color: #a7f3d0 !important;
+    }
+    html.dark .chem-box {
+      background: #1c2e27 !important;
+      border-color: #6fa68f !important;
+      color: #e4ede8 !important;
+    }
+    html.dark .chem-arrow-line svg path,
+    html.dark .chem-arrow-line svg line,
+    html.dark .chem-arrow-line svg polygon {
+      stroke: #cbd5e1 !important;
+      fill: #cbd5e1 !important;
+    }
+    html.dark .diagram-zoom-btn {
+      background: rgba(17, 24, 21, 0.88) !important;
+      border-color: #3a5448 !important;
+      color: #d1fae5 !important;
+    }
+    html.dark .diagram-zoom-btn:hover {
+      background: #20352c !important;
+      border-color: #6fa68f !important;
+    }
+    /* Non-SMILES Physics/Math custom SVGs (often black-ink) stay crisp on a glare-free soft slate card */
+    html.dark [data-zoom-content="1"] svg:not(.smiles-svg),
+    html.dark #sr-q-stem svg:not(.smiles-svg),
+    html.dark #sr-step-content svg:not(.smiles-svg),
+    html.dark #sfc-body svg:not(.smiles-svg) {
+      background: #e2e8f0;
+      border-radius: 0.65rem;
+      padding: 6px;
+    }
+    /* Crisp option & card readability in Dark Mode */
+    html.dark .sr-opt-btn {
+      color: #e4ede8 !important;
+    }
+    html.dark .sr-opt-btn .text-slate-800,
+    html.dark .sr-opt-btn .text-slate-700 {
+      color: #e4ede8 !important;
+    }
+    html.dark .katex {
+      color: #eef5f0;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: #163024 !important;
+      color: #86efac !important;
+    }
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .text-amber-800,
+    html.dark .text-amber-900 {
+      color: #fcd34d !important;
+    }
+    html.dark .text-rose-800,
+    html.dark .text-red-700,
+    html.dark .text-red-600 {
+      color: #fca5a5 !important;
+    }
+    html.dark #zoom-modal-stage {
+      background: #0f172a !important;
+    }
+
     /* Study Mode Specific Helpers */
     .study-shell {
       background-color: var(--study-bg);
@@ -3313,7 +3410,22 @@ EXACT V2.0 JSON SCHEMA:
       B: '#d97706',
       SI: '#475569',
       H: '#334155',
-      BACKGROUND: '#ffffff'
+      BACKGROUND: 'transparent'
+    };
+    const CHEM_THEME_DARK = {
+      C: '#e2e8f0',
+      O: '#f87171',
+      N: '#60a5fa',
+      F: '#4ade80',
+      CL: '#4ade80',
+      BR: '#fb923c',
+      I: '#c084fc',
+      P: '#fb923c',
+      S: '#facc15',
+      B: '#fbbf24',
+      SI: '#94a3b8',
+      H: '#cbd5e1',
+      BACKGROUND: 'transparent'
     };
 
     function preprocessInlineSmiles(rawHtml) {
@@ -3524,8 +3636,9 @@ EXACT V2.0 JSON SCHEMA:
       if (targets.length === 0) return;
 
       const hasDrawer = typeof window.SmilesDrawer !== 'undefined' && typeof window.SmilesDrawer.parse === 'function';
+      const activeThemeName = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
       targets.forEach(el => {
-        if (el.dataset.smilesRendered === '1') return;
+        if (el.dataset.smilesRendered === '1' && el.dataset.smilesTheme === activeThemeName) return;
         const smi = (el.dataset.smiles || '').trim();
         if (!smi) return;
 
@@ -3561,19 +3674,21 @@ EXACT V2.0 JSON SCHEMA:
             isomeric: true,
             explicitHydrogens: false,
             showCarbons,
-            themes: { light: CHEM_THEME }
+            themes: { light: CHEM_THEME, dark: CHEM_THEME_DARK }
           };
 
           const DrawerClass = window.SmilesDrawer.SvgDrawer || window.SmilesDrawer.Drawer;
           const drawer = new DrawerClass(opts);
+          svgEl.classList.add('smiles-svg');
 
           window.SmilesDrawer.parse(
             smi,
             (tree) => {
               el.innerHTML = '';
               el.appendChild(svgEl);
-              drawer.draw(tree, svgEl, 'light', false);
+              drawer.draw(tree, svgEl, activeThemeName, false);
               el.dataset.smilesRendered = '1';
+              el.dataset.smilesTheme = activeThemeName;
             },
             (err) => {
               console.warn('SmilesDrawer parse warning for', smi, err);
@@ -7871,6 +7986,9 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         btn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
       });
       try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      if (typeof renderSmilesInElement === 'function') {
+        renderSmilesInElement(document.body);
+      }
     }
 
     function initTheme() {
@@ -8663,15 +8781,22 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
             const optHtml = renderStudyOptionHtml(opt, idx + 1);
             return `
-              <button type="button" data-sr-opt="${val}" class="sr-opt-btn w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5" style="background:${bg};border-color:${bd}">
+              <div role="button" tabindex="0" data-sr-opt="${val}" class="sr-opt-btn cursor-pointer w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5 hover:brightness-105" style="background:${bg};border-color:${bd}">
                 <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5" style="background:${badgeBg};color:${badgeCol}">${mark}</span>
-                <div class="flex-1 text-sm">${optHtml}</div>
-              </button>`;
+                <div class="flex-1 min-w-0 text-sm">${optHtml}</div>
+              </div>`;
           }).join('') + `</div>`;
 
         optEl.querySelectorAll('.sr-opt-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', (e) => {
+            if (e.target.closest('.diagram-zoom-btn')) return;
             evaluateCurrentStudyQuestion(btn.dataset.srOpt);
+          });
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              evaluateCurrentStudyQuestion(btn.dataset.srOpt);
+            }
           });
         });
       } else {
