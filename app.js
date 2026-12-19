@@ -1320,7 +1320,6 @@ EXACT V2.0 JSON SCHEMA:
     dropzone.setAttribute('role','button');
     dropzone.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fileInput.click();}});
     dropzone.addEventListener('click', e => {if(e.target!==fileInput) fileInput.click();});
-    document.getElementById('demo').onclick=()=>handleLoadTest(SAMPLE_TEST);
     fileInput.addEventListener('change', (e) => { if (e.target.files[0]) readJsonFile(e.target.files[0]); fileInput.value = ''; });
     dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dropzone-active'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dropzone-active'));
@@ -6948,7 +6947,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       renderSavedTestsList();
       updateCloudSyncUI();
       initSilentPwaSupport();
-      switchView('view-launcher');
+      openStudyHub('library');
       scheduleAutoCloudSync();
     });
 
