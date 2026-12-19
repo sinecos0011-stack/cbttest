@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update CBT</title><body style="font:18px system-ui;background:#153b33;color:white;padding:8vw">
+<h1>Study Mode</h1><p id="status">Updating offline files…</p>
+<a style="color:white" href="./index.html">Open CBT</a>
+<script>
+(async()=>{
+ if(!navigator.serviceWorker)return location.replace('./index.html');
+ const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+ await reg.update();
+ const worker=reg.installing||reg.waiting||reg.active;
+ if(worker.state!=='activated')await new Promise((resolve,reject)=>{
+   worker.onstatechange=()=>{if(worker.state==='activated')resolve();if(worker.state==='redundant')reject()};
+   setTimeout(reject,30000);
+ });
+ location.replace('./index.html');
+})().catch(()=>document.querySelector('#status').textContent='Update incomplete. Check your connection and reload this page.');
+</script></body></html>

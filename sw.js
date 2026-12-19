@@ -1,9 +1,9 @@
 const prefix='jee-cbt:'+self.registration.scope+':';
-const key=prefix+'2.3.1';
+const key=prefix+'2.3.2';
 const assets=[
   "./",
   "./index.html",
-  "./app.js",
+  "./app.js?v=232",
   "./config.js",
   "./manifest.json",
   "./vendor/katex.min.js",
@@ -35,7 +35,7 @@ const assets=[
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
-self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"}))).then(()=>self.skipWaiting()))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==key)await caches.delete(k);
   await self.clients.claim();
@@ -43,7 +43,17 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 const paths=new Set(assets.map(a=>new URL(a,self.registration.scope).href));
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
-  url.search='';
-  if(e.request.method!=='GET'||!paths.has(url.href))return;
-  e.respondWith(caches.open(key).then(async c=>(await c.match(url.href))||fetch(e.request)));
+  if(url.origin!==self.location.origin)return;
+  const path=new URL(url.pathname,url.origin).href;
+  if(e.request.mode==='navigate' && paths.has(path)){
+    e.respondWith((async()=>{
+      try{
+        const response=await fetch(e.request,{cache:'no-store'});
+        if(response.ok)return response;
+      }catch{}
+      return (await caches.open(key)).match('./index.html');
+    })());
+    return;
+  }
+  if(paths.has(url.href))e.respondWith(caches.open(key).then(async c=>(await c.match(url.href))||fetch(e.request)));
 });

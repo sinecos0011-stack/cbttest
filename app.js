@@ -153,245 +153,6 @@ EXACT V2.0 JSON SCHEMA:
     ];
 
     /*************************************************************************
-     * 2. BUILT-IN V2 SAMPLE TEST (9 QUESTIONS WITH FULL PRO METADATA)
-     *************************************************************************/
-    const SAMPLE_TEST = {
-      meta: {
-        id: 'nta-v2-sample-9q',
-        title: 'JEE Main · Sample paper (9 questions)',
-        durationMinutes: 25,
-        totalMarks: 36,
-        sectionBAttemptLimit: 1,
-        markingScheme: {
-          A: { correct: 4, incorrect: -1, unattempted: 0 },
-          B: { correct: 4, incorrect: -1, unattempted: 0 }
-        },
-        tolerance: 0.02
-      },
-      questions: [
-        {
-          id: 1,
-          subject: 'Physics',
-          section: 'A',
-          type: 'mcq',
-          topic: 'Work, Energy & Power',
-          difficulty: 'Medium',
-          idealTimeSec: 90,
-          question: 'A block of mass $m$ is taken slowly from $A$ to $B$ along a smooth quarter-circular arc of radius $R$ under the action of a constant horizontal force $F$ as shown. The work done by the force $F$ is:',
-          svg: `<svg viewBox="0 0 280 185" class="w-full max-w-xs h-auto">
-            <defs><marker id="demoArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#1e3a8a"/></marker></defs>
-            <line x1="55" y1="28" x2="200" y2="28" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
-            <line x1="55" y1="28" x2="55" y2="162" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
-            <rect x="55" y="28" width="15" height="15" fill="none" stroke="#475569" stroke-width="1.4"/>
-            <text x="76" y="48" font-size="12" fill="#0f172a">90°</text>
-            <path d="M 55 162 A 135 135 0 0 0 200 28" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4"/>
-            <rect x="132" y="112" width="32" height="24" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-            <text x="142" y="129" font-size="14" font-weight="bold">m</text>
-            <line x1="164" y1="124" x2="225" y2="124" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#demoArr)"/>
-            <text x="232" y="129" font-size="15" font-weight="bold" fill="#1e3a8a">F</text>
-            <text x="48" y="20" font-size="13" font-weight="bold">O</text>
-            <text x="198" y="20" font-size="13" font-weight="bold">B</text>
-            <text x="38" y="172" font-size="13" font-weight="bold">A</text>
-            <text x="35" y="100" font-size="13" font-weight="bold">R</text>
-          </svg>`,
-          options: ['$FR$', '$\\frac{\\pi}{2}FR$', '$\\frac{FR}{\\sqrt{2}}$', '$2FR$'],
-          answer: 1,
-          keyFormula: 'For a constant force, $W = \\vec{F}\\cdot\\vec{d} = F_x\\Delta x + F_y\\Delta y$ (path-independent).',
-          solution: 'Since $\\vec{F} = F\\hat{i}$ is constant, work done depends only on horizontal displacement $\\Delta x = R$: $$W = \\vec{F}\\cdot\\vec{d} = (F\\hat{i})\\cdot(R\\hat{i} + R\\hat{j}) = FR.$$'
-        },
-        {
-          id: 2,
-          subject: 'Physics',
-          section: 'A',
-          type: 'mcq',
-          topic: 'Kinematics',
-          difficulty: 'Easy',
-          idealTimeSec: 65,
-          question: 'The position of a particle in the $x-y$ plane is given by $x = at^3$ and $y = 2at$. The magnitude of acceleration of the particle at $t = 1\\text{ s}$ is:',
-          options: ['$3a$', '$6a$', '$2a$', '$\\sqrt{40}\\,a$'],
-          answer: 2,
-          keyFormula: '$a_x = \\frac{d^2x}{dt^2}$, $a_y = \\frac{d^2y}{dt^2}$, and $|\\vec{a}| = \\sqrt{a_x^2 + a_y^2}$.',
-          solution: 'Differentiating twice: $a_x = 6at$ and $a_y = 0$. At $t = 1\\text{ s}$, $|\\vec{a}| = 6a$.'
-        },
-        {
-          id: 3,
-          subject: 'Physics',
-          section: 'B',
-          type: 'numerical',
-          topic: 'Modern Physics',
-          difficulty: 'Easy',
-          idealTimeSec: 75,
-          question: 'Photons of ultraviolet light of energy $12\\text{ eV}$ are incident on a metal surface whose work function is $4\\text{ eV}$. Find the stopping potential (in $\\text{V}$).',
-          answer: 8,
-          keyFormula: 'Einstein\'s Photoelectric Equation: $eV_s = h\\nu - \\phi$.',
-          solution: '$$eV_s = 12\\text{ eV} - 4\\text{ eV} = 8\\text{ eV} \\implies V_s = 8\\text{ V}.$$'
-        },
-        {
-          id: 4,
-          subject: 'Chemistry',
-          section: 'A',
-          type: 'mcq',
-          topic: 'Aldehydes, Ketones & Carboxylic Acids',
-          difficulty: 'Medium',
-          idealTimeSec: 65,
-          question: 'In the following multi-step organic synthesis starting from toluene, identify the major product $\\mathbf{P}$:',
-          reactionScheme: {
-            caption: 'Two-step aromatic side-chain oxidation and nucleophilic addition',
-            steps: [
-              { type: 'mol', smiles: 'Cc1ccccc1', label: 'Toluene' },
-              { type: 'arrow', above: '$\\ce{1. CrO2Cl2 / CS2}$', below: '$\\ce{2. H3O+}$', kind: 'right' },
-              { type: 'box', label: 'A' },
-              { type: 'arrow', above: '$\\ce{1. CH3MgBr / dry ether}$', below: '$\\ce{2. H3O+}$', kind: 'right' },
-              { type: 'box', label: 'Major Product P' }
-            ]
-          },
-          options: [
-            { smiles: 'CC(O)c1ccccc1', text: '1-Phenylethanol' },
-            { smiles: 'CC(=O)c1ccccc1', text: 'Acetophenone' },
-            { smiles: 'OCc1ccccc1', text: 'Benzyl alcohol' },
-            { smiles: 'Cc1ccc(O)cc1', text: 'p-Cresol' }
-          ],
-          answer: 1,
-          keyFormula: 'Etard Reaction: $\\ce{Ar-CH3 ->[CrO2Cl2 / CS2][H3O+] Ar-CHO}$; Grignard + Aldehyde $\\to 2^\\circ$ alcohol.',
-          solution: 'Step 1 (Etard reaction) selectively oxidizes toluene to benzaldehyde ($\\mathbf{A}$, $\\ce{C6H5CHO}$). Step 2 adds the nucleophilic methyl group from $\\ce{CH3MgBr}$ to the aldehyde carbonyl followed by acidic workup to yield the secondary alcohol <strong>1-phenylethanol</strong> ($\\ce{C6H5-CH(OH)-CH3}$).',
-          solutionReactionScheme: {
-            caption: 'Intermediate & Product Pathway',
-            steps: [
-              { type: 'mol', smiles: 'Cc1ccccc1', label: 'Toluene' },
-              { type: 'arrow', above: 'Etard', kind: 'right' },
-              { type: 'mol', smiles: 'O=Cc1ccccc1', label: 'Benzaldehyde (A)' },
-              { type: 'arrow', above: '$\\ce{CH3MgBr / H3O+}$', kind: 'right' },
-              { type: 'mol', smiles: 'CC(O)c1ccccc1', label: '1-Phenylethanol (P)' }
-            ]
-          }
-        },
-        {
-          id: 5,
-          subject: 'Chemistry',
-          section: 'A',
-          type: 'mcq',
-          topic: 'General Organic Chemistry & Stereochemistry',
-          difficulty: 'Medium',
-          idealTimeSec: 60,
-          question: 'Consider the two chair conformations of <em>trans</em>-1-tert-butyl-4-methylcyclohexane shown below. Which statement is correct regarding their relative stability?',
-          svg: `<svg viewBox="0 0 360 155" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0" y="0" width="360" height="155" fill="#ffffff" rx="8"/>
-            <!-- Chair I (di-equatorial) -->
-            <g stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="42,88 76,68 124,78 152,58 118,78" opacity="0"/>
-              <polygon points="40,86 78,66 124,78 148,58 110,78 64,66" opacity="0"/>
-              <path d="M 42 86 L 78 66 L 122 76 L 150 56 L 114 96 L 70 86 Z" stroke="#0f172a" stroke-width="2.1"/>
-              <!-- Equatorial t-Bu at C1 (rightmost) -->
-              <line x1="150" y1="56" x2="176" y2="62" stroke="#1e3a8a" stroke-width="2.2"/>
-              <!-- Equatorial Me at C4 (leftmost) -->
-              <line x1="42" y1="86" x2="18" y2="80" stroke="#16a34a" stroke-width="2.2"/>
-            </g>
-            <text x="178" y="66" font-size="11" font-weight="700" fill="#1e3a8a">t-Bu (eq)</text>
-            <text x="4" y="75" font-size="11" font-weight="700" fill="#16a34a">Me (eq)</text>
-            <text x="95" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#003366">Conformer I</text>
-            <!-- Equilibrium Arrow -->
-            <g stroke="#475569" stroke-width="1.8">
-              <line x1="194" y1="74" x2="226" y2="74"/>
-              <polyline points="220,70 226,74 220,78" fill="none"/>
-              <line x1="226" y1="82" x2="194" y2="82"/>
-              <polyline points="200,78 194,82 200,86" fill="none"/>
-            </g>
-            <!-- Chair II (di-axial) -->
-            <g stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M 244 58 L 280 78 L 324 68 L 348 88 L 312 108 L 268 98 Z" stroke="#0f172a" stroke-width="2.1"/>
-              <!-- Axial t-Bu up at C1 -->
-              <line x1="244" y1="58" x2="244" y2="30" stroke="#dc2626" stroke-width="2.2"/>
-              <!-- Axial Me down at C4 -->
-              <line x1="348" y1="88" x2="348" y2="116" stroke="#dc2626" stroke-width="2.2"/>
-            </g>
-            <text x="244" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">t-Bu (ax)</text>
-            <text x="346" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Me (ax)</text>
-            <text x="296" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#003366">Conformer II</text>
-          </svg>`,
-          diagramCaption: 'Ring-flip equilibrium between diequatorial (I) and diaxial (II) conformers',
-          options: [
-            'Conformer I is overwhelmingly more stable because both bulky groups occupy equatorial positions, avoiding 1,3-diaxial steric repulsions.',
-            'Conformer II is more stable due to hyperconjugation between axial $\\ce{C-C}$ bonds.',
-            'Both conformers have identical energy at $298\\text{ K}$ ($K_{\\text{eq}} = 1$).',
-            'Conformer II dominates because the $\\ce{-C(CH3)3}$ group prefers the axial position.'
-          ],
-          answer: 1,
-          keyFormula: 'Bulky $\\ce{-C(CH3)3}$ acts as a conformational lock ($A\\text{-value} \\approx 20\\text{ kJ mol}^{-1}$), strongly favoring the equatorial position.',
-          solution: 'In <em>trans</em>-1,4-disubstituted cyclohexane, the two chair conformers are $(e,e)$ and $(a,a)$. Placing both $\\ce{-C(CH3)3}$ and $\\ce{-CH3}$ equatorial in <strong>Conformer I</strong> eliminates severe 1,3-diaxial steric clashes, making Conformer I overwhelmingly favored ($>99.9\\%$).'
-        },
-        {
-          id: 6,
-          subject: 'Chemistry',
-          section: 'B',
-          type: 'numerical',
-          topic: 'Chemical Kinetics',
-          difficulty: 'Medium',
-          idealTimeSec: 80,
-          question: 'The reaction between $X$ and $Y$ is first order with respect to $X$ and zero order with respect to $Y$. From the kinetic data in the table below, calculate the ratio $M / L$:',
-          tableHtml: `<table class="w-full max-w-md text-center border-collapse border border-slate-300 text-xs sm:text-sm bg-white">
-            <thead class="bg-slate-200 text-slate-800">
-              <tr>
-                <th class="border border-slate-300 px-3 py-1.5">Exp.</th>
-                <th class="border border-slate-300 px-3 py-1.5">[X] (mol L⁻¹)</th>
-                <th class="border border-slate-300 px-3 py-1.5">[Y] (mol L⁻¹)</th>
-                <th class="border border-slate-300 px-3 py-1.5">Initial Rate (mol L⁻¹ min⁻¹)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="border border-slate-300 px-3 py-1.5 font-semibold">I</td><td class="border border-slate-300 px-3 py-1.5">0.1</td><td class="border border-slate-300 px-3 py-1.5">0.1</td><td class="border border-slate-300 px-3 py-1.5">2 &times; 10⁻³</td></tr>
-              <tr class="bg-slate-50"><td class="border border-slate-300 px-3 py-1.5 font-semibold">II</td><td class="border border-slate-300 px-3 py-1.5 font-bold text-blue-700">L</td><td class="border border-slate-300 px-3 py-1.5">0.2</td><td class="border border-slate-300 px-3 py-1.5">4 &times; 10⁻³</td></tr>
-              <tr><td class="border border-slate-300 px-3 py-1.5 font-semibold">III</td><td class="border border-slate-300 px-3 py-1.5">0.4</td><td class="border border-slate-300 px-3 py-1.5">0.4</td><td class="border border-slate-300 px-3 py-1.5 font-bold text-blue-700">M &times; 10⁻³</td></tr>
-            </tbody>
-          </table>`,
-          answer: 40,
-          keyFormula: '$\\text{Rate} = k[X]^1[Y]^0 \\implies \\frac{r_2}{r_1} = \\frac{[X]_2}{[X]_1}$.',
-          solution: 'Rate is directly proportional to $[X]$. Doubling the rate gives $L = 0.2$; quadrupling $[X]$ gives $M = 8$. Hence $M/L = 8 / 0.2 = 40$.'
-        },
-        {
-          id: 7,
-          subject: 'Mathematics',
-          section: 'A',
-          type: 'mcq',
-          topic: 'Definite Integration',
-          difficulty: 'Medium',
-          idealTimeSec: 120,
-          question: 'The value of the definite integral $$I = \\int_0^{\\pi/4} \\frac{\\sec^2 x}{(1+\\tan x)(2+\\tan x)}\\,dx$$ is:',
-          options: ['$\\log_e \\frac{2}{3}$', '$\\log_e 3$', '$\\frac{1}{2}\\log_e \\frac{4}{3}$', '$\\log_e \\frac{4}{3}$'],
-          answer: 4,
-          keyFormula: 'Put $t = \\tan x \\Rightarrow dt = \\sec^2 x\\,dx$, then split via partial fractions $\\frac{1}{(1+t)(2+t)} = \\frac{1}{1+t} - \\frac{1}{2+t}$.',
-          solution: '$$I = \\int_0^1 \\left(\\frac{1}{1+t} - \\frac{1}{2+t}\\right)dt = \\left[\\ln\\frac{1+t}{2+t}\\right]_0^1 = \\ln\\frac{2}{3} - \\ln\\frac{1}{2} = \\log_e\\frac{4}{3}.$$'
-        },
-        {
-          id: 8,
-          subject: 'Mathematics',
-          section: 'A',
-          type: 'mcq',
-          topic: 'Complex Numbers',
-          difficulty: 'Easy',
-          idealTimeSec: 90,
-          question: 'The smallest positive integer $n$ for which $\\left(\\frac{1+i}{1-i}\\right)^n = -1$ is:',
-          options: ['$1$', '$2$', '$3$', '$4$'],
-          answer: 2,
-          keyFormula: 'Standard identity: $\\frac{1+i}{1-i} = i$ and $\\frac{1-i}{1+i} = -i$.',
-          solution: 'Since $\\frac{1+i}{1-i} = i$, we solve $i^n = -1$. The smallest positive integer is $n = 2$.'
-        },
-        {
-          id: 9,
-          subject: 'Mathematics',
-          section: 'B',
-          type: 'numerical',
-          topic: 'Matrices & Determinants',
-          difficulty: 'Hard',
-          idealTimeSec: 150,
-          question: 'If $A$ is a $3\\times 3$ square matrix such that $A(\\text{adj } A) = 3I_3$, then the value of $\\frac{|\\text{adj}(\\text{adj } A)|}{|\\text{adj } A|}$ is equal to ______.',
-          answer: 9,
-          keyFormula: 'For an $n\\times n$ matrix: $A(\\text{adj } A) = |A|I_n$, $|\\text{adj } A| = |A|^{n-1}$, and $|\\text{adj}(\\text{adj } A)| = |A|^{(n-1)^2}$.',
-          solution: 'From $A(\\text{adj } A) = 3I_3$, $|A| = 3$. With $n = 3$, $|\\text{adj}(\\text{adj } A)| = 3^4$ and $|\\text{adj } A| = 3^2$, so the ratio is $3^4 / 3^2 = 9$.'
-        }
-      ]
-    };
-
-    /*************************************************************************
      * 3. GLOBAL ENGINE STATE & STORAGE
      *************************************************************************/
     const SAVED_TESTS_KEY = 'nta_universal_cbt_v2_store';
@@ -1347,10 +1108,6 @@ Return ONLY valid JSON with:
 }
 RULES: Always include a crisp keyFormula and multi-step solution separated by blank lines (\n\n) so Progressive 3-Stage Reveal and Auto Flashcards work smoothly.`;
 
-    document.getElementById('btn-download-sample').addEventListener('click', () => {
-      downloadFile(JSON.stringify(SAMPLE_TEST, null, 2), 'nta_v2.0_sample.json', 'application/json');
-      showToast('v2.0 Sample JSON downloaded!', 'success');
-    });
 
     const schemaModal = document.getElementById('schema-modal');
     document.getElementById('ai-prompt-preview').textContent = AI_CONVERSION_PROMPT;
@@ -4386,21 +4143,6 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const entries = Object.values(store).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
       const pool = [];
 
-      if (entries.length === 0) {
-        const sampleParsed = parseAndValidateTest(SAMPLE_TEST);
-        sampleParsed.questions.forEach(q => {
-          pool.push({
-            q,
-            testId: null,
-            sourceTitle: 'Sample Deck',
-            result: 'UNATTEMPTED',
-            starred: false,
-            note: '',
-            tags: []
-          });
-        });
-        return pool;
-      }
 
       const seen = new Set();
       entries.forEach(entry => {
@@ -5107,7 +4849,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         window.location.hostname === 'localhost' ||
         window.location.hostname === '127.0.0.1';
       if (isHttpsOrLocal && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: "none" }).catch(() => {});
       }
     }
 
