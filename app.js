@@ -146,6 +146,8 @@ EXACT V2.0 JSON SCHEMA:
     const MISTAKE_TAGS = [
       'Conceptual Gap',
       'Formula Forgot',
+      'Calculation Error',
+      'Silly Mistake',
       'Silly / Calc Error',
       'Misread Q',
       'Time Pressure',
@@ -2694,7 +2696,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         const activeTags = session.mistakeTags[q.id] || [];
         const noteText = session.mistakeNotes[q.id] || '';
 
-        const tagButtonsHtml = MISTAKE_TAGS.map(tag => {
+        const tagButtonsHtml = MISTAKE_TAGS.filter(t => t !== 'Silly / Calc Error' || activeTags.includes(t)).map(tag => {
           const isOn = activeTags.includes(tag);
           return `<button type="button" data-qid="${q.id}" data-tag="${escapeHtml(tag)}" class="mistake-tag-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${
             isOn ? 'bg-red-600 text-white border-red-600' : 'bg-white text-slate-600 border-slate-300 hover:border-red-400'
@@ -4711,7 +4713,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             writeStudyDeletedTombstones(finalStudyDeleted);
           }
           if (typeof smartMergeStudyMeta === 'function' && remote.studyMeta) {
-            finalStudyMeta = smartMergeStudyMeta(finalStudyMeta, remote.studyMeta);
+            finalStudyMeta = smartMergeStudyMeta(getStudyMeta(), remote.studyMeta);
             writeStudyMeta(finalStudyMeta);
           }
           renderSavedTestsList();
@@ -4734,7 +4736,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
               writeStudyDeletedTombstones(finalStudyDeleted);
             }
             if (typeof smartMergeStudyMeta === 'function' && remote.studyMeta) {
-              finalStudyMeta = smartMergeStudyMeta(finalStudyMeta, remote.studyMeta);
+              finalStudyMeta = smartMergeStudyMeta(getStudyMeta(), remote.studyMeta);
               writeStudyMeta(finalStudyMeta);
             }
             renderSavedTestsList();
@@ -4953,16 +4955,20 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
             leitner: parsed.leitner && typeof parsed.leitner === 'object' ? parsed.leitner : {},
             practiced: parsed.practiced && typeof parsed.practiced === 'object' ? parsed.practiced : {},
+            causes: parsed.causes && typeof parsed.causes === 'object' ? parsed.causes : {},
+            recallCards: parsed.recallCards && typeof parsed.recallCards === 'object' ? parsed.recallCards : {},
+            recallRatings: parsed.recallRatings && typeof parsed.recallRatings === 'object' ? parsed.recallRatings : {},
             resolvedMistakes: parsed.resolvedMistakes && typeof parsed.resolvedMistakes === 'object' ? parsed.resolvedMistakes : {},
             updatedAt: Number(parsed.updatedAt || 0)
           };
         }
       } catch (e) {}
-      return { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, updatedAt: 0 };
+      return { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, causes: {}, recallCards: {}, recallRatings: {}, updatedAt: 0 };
     }
     function writeStudyMeta(meta) {
       meta.updatedAt = Date.now();
-      try { localStorage.setItem(STUDY_META_KEY, JSON.stringify(meta)); } catch (e) {}
+      try { localStorage.setItem(STUDY_META_KEY, JSON.stringify(meta)); return true; }
+      catch { showToast('Could not save study progress. Check browser storage.', 'error'); return false; }
     }
 
     function smartMergeStudyPacks(localPacks, remotePacks, localDel = {}, remoteDel = {}) {
@@ -4990,17 +4996,20 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     }
 
     function smartMergeStudyMeta(localMeta, remoteMeta) {
-      const loc = localMeta || { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, updatedAt: 0 };
-      const rem = remoteMeta || { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, updatedAt: 0 };
+      const loc = localMeta || { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, causes: {}, recallCards: {}, recallRatings: {}, updatedAt: 0 };
+      const rem = remoteMeta || { stars: {}, notes: {}, leitner: {}, practiced: {}, resolvedMistakes: {}, causes: {}, recallCards: {}, recallRatings: {}, updatedAt: 0 };
       const out = {
         stars: { ...(loc.stars || {}) },
         notes: { ...(loc.notes || {}) },
         leitner: { ...(loc.leitner || {}) },
         practiced: { ...(loc.practiced || {}) },
+        causes: { ...(loc.causes || {}) },
+        recallCards: { ...(loc.recallCards || {}) },
+        recallRatings: { ...(loc.recallRatings || {}) },
         resolvedMistakes: { ...(loc.resolvedMistakes || {}) },
         updatedAt: Math.max(loc.updatedAt || 0, rem.updatedAt || 0)
       };
-      ['stars', 'notes', 'leitner', 'practiced', 'resolvedMistakes'].forEach(field => {
+      ['stars', 'notes', 'leitner', 'practiced', 'resolvedMistakes', 'causes', 'recallCards', 'recallRatings'].forEach(field => {
         Object.entries(rem[field] || {}).forEach(([k, v]) => {
           if (!out[field][k] || Number(v?.updatedAt || 0) > Number(out[field][k]?.updatedAt || 0)) out[field][k] = v;
         });
@@ -5069,12 +5078,15 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const dueList = [];
       const starredList = [];
       const mockMistakesList = [];
+      const missed = new Map();
+      const recallSources = [];
       const allCombined = [];
       const seenCombined = new Set();
 
       studyPacks.forEach(pack => {
         (pack.test?.questions || []).forEach(q => {
           const h = hashStudyQuestion(q);
+          if (q.keyFormula) recallSources.push({ q, source: pack.test.meta.title, packId: pack.id });
           if (seenCombined.has(h)) return;
           seenCombined.add(h);
           const item = { q, hash: h, sourceTitle: pack.test.meta.title, origin: 'study', packId: pack.id };
@@ -5085,15 +5097,16 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         });
       });
 
-      const seenMistakes = new Set();
       mockEntries.forEach(entry => {
         const t = entry.test;
         if (!t || !Array.isArray(t.questions)) return;
         const isCompleted = entry.session?.phase === 'result';
+        const submittedAt = Date.parse(entry.session?.submittedAt) || 0;
         t.questions.forEach(q => {
           const h = hashStudyQuestion(q);
           const out = getEntryQuestionOutcome(entry, q);
-          const item = { q, hash: h, sourceTitle: t.meta.title, origin: 'mock', testId: t.meta.id, result: out.result, mockStarred: out.starred, mockNote: out.note };
+          if (isCompleted && q.keyFormula) recallSources.push({ q, source: t.meta.title });
+          const item = { q, hash: h, sourceTitle: t.meta.title, origin: 'mock', tags: out.tags, testId: t.meta.id, result: out.result, mockStarred: out.starred, mockNote: out.note };
           if (!seenCombined.has(h)) {
             seenCombined.add(h);
             allCombined.push(item);
@@ -5103,14 +5116,26 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           } else if (out.starred && !starredList.some(x => x.hash === h)) {
             starredList.push(item);
           }
-          if (isCompleted && out.result !== 'CORRECT' && !seenMistakes.has(h) && !meta.resolvedMistakes[h]?.resolved) {
-            seenMistakes.add(h);
-            mockMistakesList.push(item);
+          if (isCompleted && out.result !== 'CORRECT' && (!missed.has(h) || submittedAt > missed.get(h).submittedAt)) {
+            missed.set(h, { ...item, submittedAt });
           }
         });
       });
 
-      return { dueList, starredList, mockMistakesList, allCombined };
+      const corrected = item => {
+        const resolved = meta.resolvedMistakes[item.hash];
+        return !!resolved?.resolved && Number(resolved.updatedAt || 0) >= (item.submittedAt || 0);
+      };
+      for (const item of missed.values()) if (!corrected(item)) mockMistakesList.push(item);
+      for (const item of allCombined) {
+        const h = item.hash;
+        if (!missed.has(h) && (meta.practiced[h]?.correct === false || meta.practiced[h]?.everWrong || meta.causes[h])) missed.set(h, item);
+      }
+      const mistakes = Array.from(missed.values()).map(item => ({
+        ...item, resolved: corrected(item),
+        causes: meta.causes[item.hash]?.tags ?? item.tags ?? []
+      }));
+      return { dueList, starredList, mockMistakesList, allCombined, mistakes, recallSources };
     }
 
     // Study Hub UI State
@@ -5151,7 +5176,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       document.getElementById('smart-due-count').textContent = pools.dueList.length;
       document.getElementById('smart-due-sub').textContent = `${pools.dueList.length} question${pools.dueList.length === 1 ? '' : 's'} due`;
       document.getElementById('smart-starred-count').textContent = pools.starredList.length;
-      document.getElementById('smart-mistakes-count').textContent = pools.mockMistakesList.length;
+      document.getElementById('smart-mistakes-count').textContent = pools.mistakes.filter(m => !m.resolved).length;
 
       const packs = Object.values(getStudyPacks()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       const searchQ = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
@@ -5209,7 +5234,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             <div class="flex items-center gap-1.5 pt-1">
               <button type="button" data-open-pack="${escapeHtml(pack.id)}" class="study-open-pack-btn flex-1 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">${hasResume ? `Resume Q${resumeNum} &rarr;` : 'Practice &rarr;'}</button>
               ${hasResume ? `<button type="button" data-reset-pack="${escapeHtml(pack.id)}" title="Restart from Q1" class="study-reset-pack-btn px-2.5 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#8634;</button>` : ''}
-              <button type="button" data-rename-pack="${escapeHtml(pack.id)}" aria-label="Rename ${escapeHtml(pack.test.meta.title)}" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">Rename</button>
+              <button type="button" data-rename-pack="${escapeHtml(pack.id)}" aria-label="Rename ${escapeHtml(pack.test.meta.title)}" title="Rename" class="study-surface-2 border rounded-lg p-2 shrink-0"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button>
               <button type="button" data-fc-pack="${escapeHtml(pack.id)}" title="Flashcards" class="study-fc-pack-btn px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#9889;</button>
             </div>
           </div>`;
@@ -5746,7 +5771,10 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       stopStudyQuestionTimer();
       const qh = hashStudyQuestion(q);
       const sMeta = getStudyMeta();
-      sMeta.practiced[qh] = { correct: ok, updatedAt: Date.now() };
+      const previous = sMeta.practiced[qh];
+      sMeta.practiced[qh] = {
+        correct: ok, everWrong: !ok || previous?.correct === false || !!previous?.everWrong, updatedAt: Date.now()
+      };
       if (ok) {
         const wasUnresolved = !sMeta.resolvedMistakes[qh]?.resolved;
         sMeta.resolvedMistakes[qh] = { resolved: true, updatedAt: Date.now() };
@@ -5897,6 +5925,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         fb.classList.add('hidden');
       }
 
+      studyTools.showQuestion(q, checkedState);
       renderStudyRevealBox(q);
       renderStudyJumpGrid();
       startStudyQuestionTimer();
@@ -6438,11 +6467,6 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const p = collectAllStudyAndMockQuestions().starredList;
       startStudyRunnerDeck({ title: '★ Starred Questions', subtitle: `${p.length} Bookmarked`, questions: p.map(x => x.q) });
     });
-    document.getElementById('btn-smart-mistakes').addEventListener('click', () => {
-      const p = collectAllStudyAndMockQuestions().mockMistakesList;
-      startStudyRunnerDeck({ deckKey: 'smart:mistakes', title: 'Mock Mistakes Harvester', subtitle: `Read-Only • ${p.length} Missed Qs`, questions: p.map(x => x.q) });
-    });
-
     // Import / Use Mock Modal Listeners
     document.getElementById('btn-study-add-pack').addEventListener('click', () => { switchStudyImportTab('json'); studyImportModal.classList.remove('hidden'); });
     document.getElementById('btn-study-use-mock').addEventListener('click', () => { switchStudyImportTab('mock'); studyImportModal.classList.remove('hidden'); });

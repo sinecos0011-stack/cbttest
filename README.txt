@@ -1,4 +1,4 @@
-JEE Main CBT 2.3.3 | GitHub Pages
+JEE Main CBT 2.4.0 | GitHub Pages
 
 Back up your current library first. Extract the archive and commit ALL its contents into the existing Pages publishing directory, keeping index.html at the same level as before. Keep app.js, config.js, sw.js, manifest.json, vendor/, licenses/ and icons/ together. No build step needed.
 
@@ -8,3 +8,9 @@ Study Mode opens first. Use Mock to open the test launcher. Each retake creates 
 
 Backup includes mock attempts, study packs and study metadata. Cloud credentials, daily goals and unfinished study deck positions are device-local. Import only trusted papers and backups. A browser-only mock test is for personal practice.
 If an older launcher still appears, finish any exam, then open update.html online once. This updates the app cache without clearing saved data.
+
+
+Study tools (2.4.0)
+Mistakes combines incorrect Study answers and missed questions from completed mocks. Pick a cause after answering or in the log. Practice a filtered set to clear mistakes. Mock scores stay unchanged.
+Formula Recall uses keyFormula from study packs and completed mocks. Add custom cards with a cue and an answer. Use $...$ for inline math. Again returns the card for another round. Ratings and personal cards use Study metadata, like classifications.
+Photos are saved on this browser in IndexedDB. Use Photo Log > Export photos to keep a separate backup before clearing site data or switching devices. Restore photos imports that backup without overwriting existing photos. Photos are excluded from Cloud Sync and the regular library backup.

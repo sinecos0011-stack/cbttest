@@ -1,6 +1,6 @@
 {
-  "name": "NTA JEE (Main) CBT Engine v2.3.3",
-  "short_name": "NTA CBT v2.3.3",
+  "name": "NTA JEE (Main) CBT Engine v2.4.0",
+  "short_name": "NTA CBT v2.4.0",
   "description": "NTA JEE (Main) Mock Test Engine & Dedicated Study Mode with Spaced Repetition, Flashcards & Master Analytics.",
   "start_url": "./index.html",
   "display": "standalone",
