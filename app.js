@@ -4704,7 +4704,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           if(writeSavedStore(finalStore)===false)throw Error('Insufficient local storage.');
           writeDeletedTombstones(finalDeleted);
           if (typeof smartMergeStudyPacks === 'function') {
-            const mStudy = smartMergeStudyPacks(finalStudyPacks, remote.studyPacks, finalStudyDeleted, remote.deletedStudyPacks);
+            const mStudy = smartMergeStudyPacks(getStudyPacks(), remote.studyPacks, getStudyDeletedTombstones(), remote.deletedStudyPacks);
             finalStudyPacks = mStudy.packs;
             finalStudyDeleted = mStudy.deleted;
             writeStudyPacks(finalStudyPacks);
@@ -4727,7 +4727,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             if(writeSavedStore(finalStore)===false)throw Error('Insufficient local storage.');
             writeDeletedTombstones(finalDeleted);
             if (typeof smartMergeStudyPacks === 'function') {
-              const mStudy = smartMergeStudyPacks(finalStudyPacks, remote.studyPacks, finalStudyDeleted, remote.deletedStudyPacks);
+              const mStudy = smartMergeStudyPacks(getStudyPacks(), remote.studyPacks, getStudyDeletedTombstones(), remote.deletedStudyPacks);
               finalStudyPacks = mStudy.packs;
               finalStudyDeleted = mStudy.deleted;
               writeStudyPacks(finalStudyPacks);
@@ -5192,7 +5192,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           <div class="study-surface border rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-xs">
             <div class="space-y-1.5">
               <div class="flex items-start justify-between gap-2">
-                <h3 class="text-sm font-extrabold leading-snug">${escapeHtml(pack.test.meta.title)}</h3>
+                <h3 class="text-sm font-extrabold leading-snug [overflow-wrap:anywhere]">${escapeHtml(pack.test.meta.title)}</h3>
                 <button type="button" data-del-pack="${escapeHtml(pack.id)}" title="Delete Study Pack" class="study-del-pack-btn text-xs study-muted hover:text-red-500 px-1.5 py-0.5 rounded">&times;</button>
               </div>
               <div class="text-[11px] study-muted font-semibold">${escapeHtml(subs)} &bull; ${qs.length} Qs${hasResume ? ` &bull; ${solvedInSess} done` : ''}</div>
@@ -5209,6 +5209,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             <div class="flex items-center gap-1.5 pt-1">
               <button type="button" data-open-pack="${escapeHtml(pack.id)}" class="study-open-pack-btn flex-1 py-2 rounded-xl study-btn-primary text-xs font-extrabold transition">${hasResume ? `Resume Q${resumeNum} &rarr;` : 'Practice &rarr;'}</button>
               ${hasResume ? `<button type="button" data-reset-pack="${escapeHtml(pack.id)}" title="Restart from Q1" class="study-reset-pack-btn px-2.5 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#8634;</button>` : ''}
+              <button type="button" data-rename-pack="${escapeHtml(pack.id)}" aria-label="Rename ${escapeHtml(pack.test.meta.title)}" class="px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">Rename</button>
               <button type="button" data-fc-pack="${escapeHtml(pack.id)}" title="Flashcards" class="study-fc-pack-btn px-3 py-2 rounded-xl study-surface-2 border text-xs font-bold transition">&#9889;</button>
             </div>
           </div>`;
@@ -5244,6 +5245,18 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         });
       });
 
+      grid.querySelectorAll('[data-rename-pack]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pack = getStudyPacks()[btn.dataset.renamePack];
+          if (!pack) return renderStudyHub();
+          renameDialog.dataset.packId = pack.id;
+          renameInput.value = pack.test.meta.title;
+          renameError.textContent = '';
+          renameDialog.showModal();
+          renameInput.select();
+        });
+      });
+
       grid.querySelectorAll('.study-del-pack-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.delPack;
@@ -5259,6 +5272,48 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         });
       });
     }
+
+    const renameDialog = document.getElementById('study-rename-dialog');
+    const renameInput = document.getElementById('study-rename-title');
+    const renameError = document.getElementById('study-rename-error');
+    renameInput.addEventListener('input', () => { renameError.textContent = ''; });
+    document.getElementById('study-rename-cancel').addEventListener('click', () => renameDialog.close());
+    document.getElementById('study-rename-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = renameInput.value.trim();
+      if (!title) {
+        renameError.textContent = 'Enter a pack name.';
+        renameInput.focus();
+        return;
+      }
+      // Read again in case sync or another tab changed the library while editing.
+      const packs = getStudyPacks();
+      const id = renameDialog.dataset.packId;
+      const pack = packs[id];
+      if (!pack) {
+        renameDialog.close();
+        renderStudyHub();
+        showToast('This study pack is no longer available.', 'error');
+        return;
+      }
+      if (title === pack.test.meta.title) return renameDialog.close();
+      pack.test.meta.title = title;
+      pack.updatedAt = Date.now();
+      try {
+        writeStudyPacks(packs);
+      } catch {
+        renameError.textContent = 'Could not save the new name. Check browser storage and try again.';
+        return;
+      }
+      renameDialog.close();
+      const search = document.getElementById('study-search-input');
+      if (!title.toLowerCase().includes(search.value.trim().toLowerCase())) search.value = '';
+      renderStudyHub();
+      const button = Array.from(document.querySelectorAll('[data-rename-pack]')).find(b => b.dataset.renamePack === id);
+      button?.focus();
+      showToast('Study pack renamed.', 'success');
+      scheduleAutoCloudSync();
+    });
 
     // Add Study JSON & Use Mock Test Modal
     const studyImportModal = document.getElementById('study-import-modal');
