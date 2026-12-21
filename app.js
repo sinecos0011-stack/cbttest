@@ -5144,20 +5144,21 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
     function switchStudyTab(tab) {
       activeStudyTab = tab;
-      const libPanel = document.getElementById('study-panel-library');
-      const fcPanel = document.getElementById('study-panel-flashcards');
-      const libBtn = document.getElementById('study-tab-library');
-      const fcBtn = document.getElementById('study-tab-flashcards');
-      libPanel.classList.toggle('hidden', tab !== 'library');
-      fcPanel.classList.toggle('hidden', tab !== 'flashcards');
+      for (const name of ['library','revision','flashcards']) {
+        const active = tab === name;
+        document.getElementById('study-panel-'+name).classList.toggle('hidden', !active);
+        const button = document.getElementById('study-tab-'+name);
+        button.setAttribute('aria-pressed', active);
+        button.className = active
+          ? 'px-3 py-1 rounded-lg text-xs font-extrabold study-tab-active shadow-xs transition'
+          : 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition';
+      }
       if (tab === 'library') {
-        libBtn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold study-tab-active shadow-xs transition';
-        fcBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition';
         renderDailyGoalStrip();
         renderStudyHub();
+      } else if (tab === 'revision') {
+        revisionTab.open();
       } else {
-        fcBtn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold study-tab-active shadow-xs transition';
-        libBtn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition';
         rebuildStudyFlashcards();
       }
     }
@@ -6443,6 +6444,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     document.getElementById('traps-chapter-select').addEventListener('change', renderTrapsRecallSheet);
     document.getElementById('traps-search-input').addEventListener('input', renderTrapsRecallSheet);
 
+    document.getElementById('study-tab-revision').addEventListener('click', () => switchStudyTab('revision'));
     document.getElementById('study-tab-library').addEventListener('click', () => switchStudyTab('library'));
     document.getElementById('study-tab-flashcards').addEventListener('click', () => switchStudyTab('flashcards'));
 
