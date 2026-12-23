@@ -1,5 +1,5 @@
 const prefix='jee-cbt:'+self.registration.scope+':';
-const key=prefix+'2.8.2';
+const key=prefix+'2.9.0';
 const assets=[
   "./",
   "./index.html",
@@ -10,8 +10,8 @@ const assets=[
   "./revision-methods.js?v=260",
   "./revision-additions.js?v=270",
   "./revision-physics.js?v=281",
-  "./revision.js?v=282",
-  "./revision.css?v=280",
+  "./revision.js?v=290",
+  "./revision.css?v=290",
   "./config.js",
   "./manifest.json",
   "./vendor/katex.min.js",
