@@ -265,7 +265,7 @@ const revisionTab = (() => {
         if(n) summary.push(count(n,kind.toLowerCase()));
       }
     }
-    const figure=!recall && mode==='All' && !onlySaved && !el('physics-new').checked && !el('search').value ? diagram(ch.name) : '';
+    const figure=!recall && ['All','Formulae','Concepts'].includes(mode) && !onlySaved && !el('search').value ? (ch.subject==='Physics'?physicsAtlas(ch.name):mode==='All'?diagram(ch.name):'') : '';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
     const entries=el('entries');
@@ -399,10 +399,10 @@ const revisionTab = (() => {
   window.addEventListener('DOMContentLoaded',()=>{
     const url=new URL(location.href);
     const focus=url.searchParams.get('physics')?.toLowerCase();
-    if(focus==='formulae'||focus==='methods') {
+    if(focus==='formulae'||focus==='methods'||focus==='visuals') {
       subject='Physics';
-      mode=focus==='formulae'?'Formulae':'Methods';
-      el('physics-new').checked=true;
+      mode=focus==='visuals'?'All':focus==='formulae'?'Formulae':'Methods';
+      el('physics-new').checked=focus!=='visuals';
       switchStudyTab('revision');
       url.searchParams.delete('physics');
       history.replaceState(history.state,'',url);
@@ -451,8 +451,8 @@ const revisionTab = (() => {
       case 'circle':case 'orbit':case 'magcircle':return c(155,77,48)+a(203,77,203,22)+a(203,77,155,77)+t(225,25,'v')+t(180,96,k==='orbit'?'Fg':k==='magcircle'?'FB':'a')+c(155,77,3);
       case 'incline':return p('M30 130H280L280 30Z')+'<g transform="translate(155 80) rotate(-22)">'+b(-20,-20,40,30)+'</g>'+a(155,80,155,132)+a(155,80,130,20)+a(155,80,215,56)+t(170,135,'mg')+t(117,20,'N')+t(225,53,'f (if sliding down)');
       case 'pulley':return c(160,35,22)+p('M138 35V95M182 35V110')+b(122,95,32,30)+b(166,110,32,30)+a(110,110,110,65)+a(210,110,210,145)+t(95,65,'a')+t(225,143,'a');
-      case 'bank':return p('M35 125L285 45')+b(140,69,40,25)+a(160,82,160,135)+a(160,82,140,20)+t(177,136,'mg')+t(130,18,'N')+a(160,82,105,82)+t(85,76,'inward');
-      case 'vertical':return c(160,82,48)+c(160,34,4)+a(160,34,160,77)+a(160,34,160,98)+t(145,78,'T')+t(182,98,'mg ↓');
+      case 'bank':return p('M35 125L285 45')+'<g transform="translate(160 82) rotate(-18)">'+b(-20,-15,40,25)+'</g>'+a(160,82,160,135)+a(160,82,140,20)+t(177,136,'mg')+t(130,18,'N')+a(160,82,105,82)+t(85,76,'inward');
+      case 'vertical':return c(160,82,48)+c(160,34,4)+a(156,34,156,77)+a(164,34,164,98)+t(145,78,'T')+t(182,98,'mg ↓');
       case 'springgraph':return ax('x','F')+'<path d="M35 125L275 25V125Z" fill="currentColor" opacity=".14"/>'+p('M35 125L275 25','accent')+t(220,108,'½kx²');
       case 'well':return graph('M45 25Q165 220 285 25','x','U')+t(165,116,'stable');
       case 'collision':return c(80,48,18)+c(240,48,18)+a(100,48,145,48)+a(220,48,175,48)+c(80,112,18)+c(240,112,18)+a(60,112,20,112)+a(260,112,300,112)+t(160,23,'Before')+t(160,95,'After (example)');
@@ -476,7 +476,7 @@ const revisionTab = (() => {
       case 'doppler':return [25,45,65,85].map((r,i)=>c(190-i*15,75,r)).join('')+a(190,75,250,75)+t(255,65,'source v');
       case 'dipole':case 'magnet':return c(85,75,12)+c(235,75,12)+t(85,79,k==='dipole'?'+':'N')+t(235,79,k==='dipole'?'−':'S')+p('M97 75H223M85 63C85 5 235 5 235 63M85 87C85 145 235 145 235 87')+a(150,75,175,75)+a(150,20,175,20)+a(150,130,175,130);
       case 'gauss':return c(160,75,55)+c(160,75,8)+t(160,79,'+')+Array.from({length:8},(_,i)=>{let q=i*Math.PI/4;return a(160+15*Math.cos(q),75+15*Math.sin(q),160+67*Math.cos(q),75+67*Math.sin(q));}).join('');
-      case 'ringfield':return '<ellipse cx="80" cy="75" rx="25" ry="55"/>'+p('M80 75H290','gridline')+a(80,20,235,75)+a(80,130,235,75)+a(235,75,295,75)+t(270,65,'E net');
+      case 'ringfield':return '<ellipse cx="80" cy="75" rx="25" ry="55"/>'+p('M80 75H290','gridline')+a(235,75,285,93)+a(235,75,285,57)+p('M80 20L235 75M80 130L235 75','gridline')+a(235,75,295,75)+t(270,65,'E net');
       case 'plates':return p('M80 15V135M240 15V135')+[35,60,85,110].map(y=>t(65,y,'+')+t(255,y,'−')+a(90,y,230,y)).join('');
       case 'capseries':return p('M25 75H90M90 40V110M105 40V110M105 75H215M215 40V110M230 40V110M230 75H300')+t(97,130,'C₁')+t(222,130,'C₂')+t(160,55,'Q equal');
       case 'parallel':return p('M30 75H60V35H115M60 75V115H115M205 35H260V115H205M260 75H300')+b(115,25,90,20)+b(115,105,90,20)+t(160,39,'R₁')+t(160,119,'R₂');
