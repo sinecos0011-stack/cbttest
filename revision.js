@@ -24,16 +24,23 @@ const revisionTab = (() => {
     'Atomic structure':'structure of atom'
   };
   const byChapter=new Map();
-  for(const bank of [revisionMethods,revisionAdditions]) {
+  const physicsChapters=new Set(revisionBook.filter(([s])=>s==='Physics').map(c=>c[2]));
+  for(const bank of [revisionMethods,revisionAdditions,physicsMethods]) {
     for(const [name,kind,label,prompt,cue,example,trap,alternate] of bank) {
       if(!byChapter.has(name)) byChapter.set(name,[]);
-      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh:bank===revisionAdditions});
+      const fresh=physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions;
+      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh});
     }
   }
   const chapters = revisionBook.map(([subject, unit, name, entries],index) => {
     const notes=entries.map(([label,eq,cue])=>({label,eq,cue}));
     for(const [chapter,label,eq,cue] of revisionNotes) {
       if(chapter===name) notes.push({label,eq,cue});
+    }
+    if(subject==='Physics') {
+      for(const [chapter,label,eq,cue] of physicsNotes) {
+        if(chapter===name) notes.push({label,eq,cue,fresh:true});
+      }
     }
     const cards=byChapter.get(name)||[];
     const rows=[...notes,...cards].map((row,i)=>{
@@ -106,13 +113,16 @@ const revisionTab = (() => {
   }
   function refresh(preferFirst=false,typing=false) {
     el('two').hidden=mode!=='Methods';
+    const recent=el('physics-new');
+    if(subject!=='Physics'||mode==='Exceptions') recent.checked=false;
     const terms=plain(el('search').value).split(' ').filter(Boolean);
     results=chapters.map(c=>({...c,rows:c.rows.filter(r=>
+      (!recent.checked || c.subject!=='Physics' || r.fresh) &&
       (!onlySaved || saved.has(r.id)) && inView(r) &&
       terms.every(w=>r.text.includes(w)))})).filter(c=>c.rows.length);
-    if (preferFirst && results.length && !results.some(c=>c.subject===subject)) subject=results[0].subject;
+    if (!recent.checked && preferFirst && results.length && !results.some(c=>c.subject===subject)) subject=results[0].subject;
     // A matching title is more helpful than scattered words in another chapter.
-    if(typing && terms.length) {
+    if(!recent.checked && typing && terms.length) {
       const phrase=terms.join(' ');
       const hits=results.filter(c=>c.rows.some(r=>plain(r.label).includes(phrase)));
       const best=hits.find(c=>c.index===current.index) || hits.find(c=>c.subject===subject) || hits[0];
@@ -122,6 +132,8 @@ const revisionTab = (() => {
       }
     }
     matches=results.filter(c=>c.subject===subject);
+    el('physics-option').hidden=subject!=='Physics'||mode==='Exceptions';
+    el('pair-label').textContent=subject==='Physics'?'Two solutions only':'Show only questions with two solutions';
     group('subjects',subjects,subject,s=>{subject=s;refresh();});
     group('views',views,mode,v=>{mode=v;refresh(true);});
     saveLabel();
@@ -148,7 +160,7 @@ const revisionTab = (() => {
       picker.add(new Option('No matching chapters',''));
       const hint=onlySaved && !saved.size?'Star an entry to save it here.':results.length?'Try another subject.':'Try a shorter search or clear the filters.';
       el('content').innerHTML=`<div class="rv-sheet rv-empty"><strong>No matches in ${esc(subject)}</strong><p>${hint}</p><button class="rv-button" type="button">Clear filters</button></div>`;
-      el('content').querySelector('button').onclick=()=>{el('search').value='';el('paired').checked=false;onlySaved=false;mode='All';refresh();};
+      el('content').querySelector('button').onclick=()=>{el('search').value='';el('paired').checked=false;recent.checked=false;onlySaved=false;mode='All';refresh();};
     }
   }
   function updateStar(b,row) {
@@ -233,6 +245,12 @@ const revisionTab = (() => {
       p.textContent=row.cue;
       if(row.cue.includes('$')) renderMath(p);
       node.append(p);
+    } else if(row.fresh) {
+      const use=document.createElement('details');
+      use.className='rv-use';
+      use.innerHTML='<summary>When to use</summary>';
+      note(use,'condition','',row.cue);
+      node.append(use);
     }
   }
   function renderPage(ch) {
@@ -247,7 +265,7 @@ const revisionTab = (() => {
         if(n) summary.push(count(n,kind.toLowerCase()));
       }
     }
-    const figure=!recall && mode==='All' && !onlySaved && !el('search').value ? diagram(ch.name) : '';
+    const figure=!recall && mode==='All' && !onlySaved && !el('physics-new').checked && !el('search').value ? diagram(ch.name) : '';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
     const entries=el('entries');
@@ -256,6 +274,7 @@ const revisionTab = (() => {
       article.className='rv-entry';
       article.dataset.number=row.number;
       article.innerHTML=`<div class="rv-line"><h3><small>${n2(row.number)}</small>${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
+      if(!row.kind && row.fresh) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
       if(row.kind) {
         article.dataset.kind=row.kind;
         const title=article.querySelector('h3');
@@ -299,6 +318,7 @@ const revisionTab = (() => {
     subject=ch.subject;
     mode=row.kind+'s';
     onlySaved=false;
+    el('physics-new').checked=false;
     el('paired').checked=false;
     el('search').value='';
     refresh();
@@ -378,6 +398,16 @@ const revisionTab = (() => {
   el('open-report').onclick=()=>openReport(subject);
   window.addEventListener('DOMContentLoaded',()=>{
     const url=new URL(location.href);
+    const focus=url.searchParams.get('physics')?.toLowerCase();
+    if(focus==='formulae'||focus==='methods') {
+      subject='Physics';
+      mode=focus==='formulae'?'Formulae':'Methods';
+      el('physics-new').checked=true;
+      switchStudyTab('revision');
+      url.searchParams.delete('physics');
+      history.replaceState(history.state,'',url);
+      return;
+    }
     const requested=url.searchParams.get('report')?.toLowerCase();
     const name=subjects.find(s=>s.toLowerCase()===requested);
     if(!name) return;
@@ -390,6 +420,7 @@ const revisionTab = (() => {
   el('picker').onchange=e=>select(Number(e.target.value));
   el('search').oninput=()=>refresh(true,true);
   el('paired').onchange=()=>refresh(true);
+  el('physics-new').onchange=()=>refresh();
   el('saved').onclick=()=>{onlySaved=!onlySaved;refresh(true);};
   el('recall').onclick=()=>{recall=!recall;refresh();};
   return {open:()=>{refresh();window.scrollTo({top:0,behavior:'instant'});}};

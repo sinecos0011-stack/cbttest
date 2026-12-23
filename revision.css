@@ -140,8 +140,8 @@
  #rv-search {font-size:12px}
 }
 #rv-bar {display:block}
-#rv-two:not([hidden]) {display:flex;align-items:center;gap:8px;padding:9px 4px 0;font-size:12px;font-weight:600;cursor:pointer;color:var(--quiet)}
-#rv-paired {accent-color:var(--ink);width:16px;height:16px}
+.rv-options label:not([hidden]) {display:flex;align-items:center;gap:8px;padding:9px 4px 0;font-size:12px;font-weight:600;cursor:pointer;color:var(--quiet)}
+.rv-options input {accent-color:var(--ink);width:16px;height:16px}
 @media(max-width:350px){
  .rv-example p .katex {font-size:1em}
 }
@@ -202,3 +202,9 @@ body:has(#rv-report[open]) {overflow:hidden}
 .rv-report-back:hover {text-decoration:underline}
 .rv-report-chapter button span:first-child {margin-right:auto}
 .rv-report-chapter button::after {content:"";width:6px;height:6px;flex:none;transform:rotate(-45deg);border-right:1.5px solid var(--quiet);border-bottom:1.5px solid var(--quiet);margin:0 3px}
+
+.rv-options {display:flex;align-items:center;flex-wrap:wrap;column-gap:14px}
+.rv-use summary {width:fit-content}
+.rv-entry .rv-use p {padding:8px 12px;border-left:2px solid var(--ink);background:var(--study-bg)}
+.rv-line h3 .rv-new {align-self:center}
+@media(max-width:365px){.rv-options {column-gap:10px}.rv-options label:not([hidden]) {font-size:11px;gap:5px}}
