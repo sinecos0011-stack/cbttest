@@ -145,3 +145,60 @@
 @media(max-width:350px){
  .rv-example p .katex {font-size:1em}
 }
+
+/* Subject report */
+.rv-heading-line,.rv-report-tools,.rv-report-tools label,#rv-open-report {display:flex;gap:9px;align-items:center}
+.rv-heading-line {justify-content:space-between;gap:16px}
+#rv-open-report {gap:5px;color:var(--ink);background:var(--study-accent-soft);padding:7px 10px;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap}
+#rv-open-report:hover {box-shadow:inset 0 0 0 1px var(--ink)}
+.rv-new {font-size:10px;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-weight:700}
+.rv-entry[data-kind] {scroll-margin-top:112px}
+.rv-entry[data-kind]:focus {outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+body:has(#rv-report[open]) {overflow:hidden}
+#rv-report {margin:auto;padding:0;width:min(800px,95vw);max-width:96vw;height:min(810px,92vh);height:min(810px,92dvh);border:1px solid var(--line);color:var(--study-text);background:var(--study-bg);border-radius:18px;box-shadow:0 16px 60px #10271f48;overflow:hidden}
+#rv-report::backdrop {background:rgb(11 27 24 / .58)}
+#rv-report[open] {display:flex;flex-direction:column}
+.rv-report-head {padding:16px 20px 10px;border-bottom:1px solid var(--line);background:var(--paper)}
+#rv-report-title {font-weight:800;font-size:20px;letter-spacing:-.03em}
+#rv-report-subjects {display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;background:var(--wash);padding:3px;border-radius:11px}
+#rv-report-subjects button[aria-pressed=true] {background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #14271912}
+.rv-report-tools {justify-content:space-between}
+#rv-report-search {flex:1;min-width:0;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--study-bg);color:inherit}
+.rv-report-tools label {gap:6px;font-size:12px;font-weight:650;cursor:pointer;padding:7px 3px}
+#rv-report-new {accent-color:var(--ink);width:16px;height:16px}
+#rv-report-count {margin-top:10px;font-variant-numeric:tabular-nums}
+#rv-report-list {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;padding:15px 18px}
+.rv-report-chapter {background:var(--paper);border-radius:13px;border:1px solid var(--line);padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.rv-report-chapter+.rv-report-chapter {margin-top:12px}
+.rv-report-chapter h3 {grid-column:1/-1;font-size:15px;font-weight:780;display:flex;align-items:baseline;gap:9px}
+.rv-report-chapter small {font-size:10px;color:var(--quiet);white-space:nowrap;font-weight:650}
+.rv-report-chapter h4 {font-size:10px;color:var(--ink);text-transform:uppercase;letter-spacing:.09em;font-weight:800}
+.rv-report-chapter [data-kind=Exception] h4 {color:var(--study-warn)}
+.rv-report-chapter div:only-of-type {grid-column:1/-1}
+.rv-report-chapter button {width:100%;text-align:left;display:flex;align-items:center;gap:7px;justify-content:space-between;padding:8px 0;font-size:13px;line-height:1.4;font-weight:550}
+.rv-report-chapter button+button {border-top:1px solid var(--line)}
+.rv-report-chapter button:hover {color:var(--ink);text-decoration:underline}
+.rv-report-chapter button span:first-child {overflow:auto;overflow-wrap:anywhere;min-width:0}
+.rv-report-chapter .katex {font-size:1.05em}
+@media(max-width:870px){
+ .rv-heading,.rv-actions {width:100%}
+ #rv-search {width:100%}
+}
+@media(max-width:600px){
+ #rv-report {border-radius:14px}
+ .rv-report-head {padding:11px 12px 9px}
+ #rv-report-title {font-size:17px}
+ .rv-heading-line {gap:5px}
+ #rv-report-subjects button {font-size:11px;padding:7px 1px}
+ #rv-report-list {padding:10px}
+ .rv-report-chapter {grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+ #rv-open-report {font-size:11px;padding:7px}
+}
+@media(max-width:345px){
+ #rv-open-report svg {display:none}
+ .rv-top h1 {font-size:19px}
+}
+.rv-report-back {font-weight:700;font-size:12px;color:var(--ink);padding:4px 0 9px}
+.rv-report-back:hover {text-decoration:underline}
+.rv-report-chapter button span:first-child {margin-right:auto}
+.rv-report-chapter button::after {content:"";width:6px;height:6px;flex:none;transform:rotate(-45deg);border-right:1.5px solid var(--quiet);border-bottom:1.5px solid var(--quiet);margin:0 3px}

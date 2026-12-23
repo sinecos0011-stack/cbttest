@@ -24,9 +24,11 @@ const revisionTab = (() => {
     'Atomic structure':'structure of atom'
   };
   const byChapter=new Map();
-  for(const [name,kind,label,prompt,cue,example,trap,alternate] of revisionMethods) {
-    if(!byChapter.has(name)) byChapter.set(name,[]);
-    byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[]});
+  for(const bank of [revisionMethods,revisionAdditions]) {
+    for(const [name,kind,label,prompt,cue,example,trap,alternate] of bank) {
+      if(!byChapter.has(name)) byChapter.set(name,[]);
+      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh:bank===revisionAdditions});
+    }
   }
   const chapters = revisionBook.map(([subject, unit, name, entries],index) => {
     const notes=entries.map(([label,eq,cue])=>({label,eq,cue}));
@@ -252,11 +254,12 @@ const revisionTab = (() => {
     for (const row of ch.rows) {
       const article=document.createElement('article');
       article.className='rv-entry';
+      article.dataset.number=row.number;
       article.innerHTML=`<div class="rv-line"><h3><small>${n2(row.number)}</small>${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
       if(row.kind) {
         article.dataset.kind=row.kind;
         const title=article.querySelector('h3');
-        title.innerHTML=`<small>${row.kind}</small>${recall?'':esc(row.label)}`;
+        title.innerHTML=`<small>${row.kind}</small>${row.fresh?'<span class="rv-new">New</span>':''}${recall?'':esc(row.label)}`;
         note(article,'prompt','',row.prompt);
       }
       const star=article.querySelector('button');
@@ -283,6 +286,107 @@ const revisionTab = (() => {
       if(target) el(name).onclick=()=>select(target.index);
     }
   }
+  // Reports use the same records as the chapter reader, regardless of its filters.
+  const report=el('report'), reportList=el('report-list');
+  let reportSubject, reportPosition=0;
+  function closeReport() {
+    reportPosition=reportList.scrollTop;
+    report.close();
+  }
+  function openCard(ch,row) {
+    closeReport();
+    current=ch;
+    subject=ch.subject;
+    mode=row.kind+'s';
+    onlySaved=false;
+    el('paired').checked=false;
+    el('search').value='';
+    refresh();
+    const card=el('entries').querySelector('[data-number="'+row.number+'"]');
+    const back=document.createElement('button');
+    back.type='button';
+    back.className='rv-report-back';
+    back.textContent='← Back to '+subject+' report';
+    back.onclick=()=>openReport(ch.subject);
+    card.prepend(back);
+    card.tabIndex=-1;
+    card.focus({preventScroll:true});
+    card.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function showReportRows() {
+    const terms=plain(el('report-search').value).split(' ').filter(Boolean);
+    const fresh=el('report-new').checked;
+    const list=document.createDocumentFragment();
+    let size=0,methods=0,exceptions=0;
+    for(const ch of chapters) {
+      if(ch.subject!==reportSubject) continue;
+      const rows=ch.rows.filter(r=>r.kind && (!fresh || r.fresh) && terms.every(t=>r.text.includes(t)));
+      if(!rows.length) continue;
+      const block=document.createElement('section');
+      block.className='rv-report-chapter';
+      size++;
+      block.innerHTML='<h3><small>Unit '+n2(ch.unit)+'</small>'+esc(ch.name)+'</h3>';
+      for(const kind of ['Method','Exception']) {
+        const part=rows.filter(r=>r.kind===kind);
+        if(!part.length) continue;
+        if(kind==='Method') methods+=part.length;
+        else exceptions+=part.length;
+        const col=document.createElement('div');
+        col.dataset.kind=kind;
+        col.innerHTML='<h4>'+kind+'s</h4>';
+        for(const row of part) {
+          const b=document.createElement('button');
+          b.type='button';
+          const label=document.createElement('span');
+          label.textContent=recall?row.prompt:row.label;
+          if(recall && row.prompt.includes('$')) renderMath(label);
+          b.append(label);
+          if(row.fresh && !fresh) b.insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
+          b.onclick=()=>openCard(ch,row);
+          col.append(b);
+        }
+        block.append(col);
+      }
+      list.append(block);
+    }
+    el('report-count').textContent=[count(size,'chapter'),count(methods,'method'),count(exceptions,'exception')].join(' · ');
+    reportList.replaceChildren(list);
+    if(!size) {
+      reportList.innerHTML='<div class="rv-empty">No matching cards. <button type="button" class="rv-button">Clear filters</button></div>';
+      reportList.querySelector('button').onclick=()=>resetReport(reportSubject);
+    }
+    reportList.scrollTop=0;
+  }
+  function resetReport(name) {
+    reportSubject=name;
+    el('report-search').value='';
+    el('report-new').checked=false;
+    group('report-subjects',subjects,name,resetReport);
+    showReportRows();
+  }
+  function openReport(name) {
+    const resume=name===reportSubject;
+    if(resume) showReportRows();
+    else resetReport(name);
+    report.showModal();
+    reportList.scrollTop=resume?reportPosition:0;
+  }
+  el('report-search').oninput=showReportRows;
+  el('report-new').onchange=showReportRows;
+  el('report-close').onclick=closeReport;
+  report.oncancel=()=>{reportPosition=reportList.scrollTop;};
+  el('open-report').onclick=()=>openReport(subject);
+  window.addEventListener('DOMContentLoaded',()=>{
+    const url=new URL(location.href);
+    const requested=url.searchParams.get('report')?.toLowerCase();
+    const name=subjects.find(s=>s.toLowerCase()===requested);
+    if(!name) return;
+    subject=name;
+    switchStudyTab('revision');
+    openReport(name);
+    url.searchParams.delete('report');
+    history.replaceState(history.state,'',url);
+  });
   el('picker').onchange=e=>select(Number(e.target.value));
   el('search').oninput=()=>refresh(true,true);
   el('paired').onchange=()=>refresh(true);
