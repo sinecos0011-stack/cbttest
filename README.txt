@@ -1,4 +1,4 @@
-JEE Main CBT 2.5.0 | GitHub Pages
+JEE Main CBT 2.6.0 | GitHub Pages
 
 Back up your current library first. Extract the archive and commit ALL its contents into the existing Pages publishing directory, keeping index.html at the same level as before. Keep app.js, config.js, sw.js, manifest.json, vendor/, licenses/ and icons/ together. No build step needed.
 
@@ -10,10 +10,12 @@ Backup includes mock attempts, study packs and study metadata. Cloud credentials
 If an older launcher still appears, finish any exam, then open update.html online once. This updates the app cache without clearing saved data.
 
 
-Study tools (2.5.0)
+Study tools (2.6.0)
 Mistakes combines incorrect Study answers and missed questions from completed mocks. Pick a cause after answering or in the log. Practice a filtered set to clear mistakes. Mock scores stay unchanged.
 Formula Recall uses keyFormula from study packs and completed mocks. Add custom cards with a cue and an answer. Use $...$ for inline math. Again returns the card for another round. Ratings and personal cards use Study metadata, like classifications.
 Photos are saved on this browser in IndexedDB. Use Photo Log > Export photos to keep a separate backup before clearing site data or switching devices. Restore photos imports that backup without overwriting existing photos. Photos are excluded from Cloud Sync and the regular library backup.
 
-Revision tab (2.5.0)
-revision-data.js is an independently authored chapter bank for JEE Main Paper 1, separate from study packs, mock questions and Formula Recall. Keep revision.js, revision-data.js and revision.css alongside index.html. Stars and your last chapter are local to this browser. The scope reference is https://jeemain.nta.nic.in/document/syllabus-2027/
+Revision tab (2.6.0)
+revision-data.js is an independently authored chapter bank for JEE Main Paper 1, separate from study packs, mock questions and Formula Recall. Keep revision.js, revision-data.js, revision-methods.js and revision.css alongside index.html. Stars and your last chapter are local to this browser. The scope reference is https://jeemain.nta.nic.in/document/syllabus-2027/
+
+Use Methods for worked shortcuts (tick the two-solution filter to compare approaches) and Exceptions for conditions and counterexamples. Switch on Recall to see a prompt before revealing the reasoning. Search and Saved work with all five views. The example bank in revision-methods.js ships offline and does not read question data.

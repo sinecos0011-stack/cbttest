@@ -4,7 +4,7 @@ const revisionTab = (() => {
   const el = name => document.getElementById('rv-' + name);
   const esc = escapeHtml;
   const subjects = ['Physics', 'Chemistry', 'Mathematics'];
-  const views = ['Both','Formulae','Concepts'];
+  const views = ['All','Formulae','Concepts','Methods','Exceptions'];
   const key = 'nta_cbt_revision_v1';
   const plain = s => s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\u0370-\u03ff]+/g,' ').trim();
   const aliases = {
@@ -23,19 +23,31 @@ const revisionTab = (() => {
     'Ionic equilibrium':'acid base pH salt hydrolysis',
     'Atomic structure':'structure of atom'
   };
-  const chapters = revisionBook.map(([subject, unit, name, entries],index) => ({
-    subject,unit,name,index,
-    rows:entries.map(([label,eq,cue],i)=>({
-      label,eq,cue,number:i+1, id:[subject,name,label].join('/'),
-      text:plain([name,aliases[name]||'',subject,label,cue,...eq].join(' '))
-    }))
-  }));
+  const byChapter=new Map();
+  for(const [name,kind,label,prompt,cue,example,trap,alternate] of revisionMethods) {
+    if(!byChapter.has(name)) byChapter.set(name,[]);
+    byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[]});
+  }
+  const chapters = revisionBook.map(([subject, unit, name, entries],index) => {
+    const notes=entries.map(([label,eq,cue])=>({label,eq,cue}));
+    for(const [chapter,label,eq,cue] of revisionNotes) {
+      if(chapter===name) notes.push({label,eq,cue});
+    }
+    const cards=byChapter.get(name)||[];
+    const rows=[...notes,...cards].map((row,i)=>{
+      const {label,eq,cue,kind,prompt,example,trap,alternate}=row;
+      const tags=kind==='Method'?'methods tricks tips shortcut':kind?'exceptions traps':'';
+      return {...row,number:i+1,id:[subject,name,label].join('/'),
+        text:plain([name,aliases[name]||'',subject,label,cue,...eq,tags,prompt,example,trap,alternate,alternate?'another way alternative':''].join(' '))};
+    });
+    return {subject,unit,name,index,rows};
+  });
   const all = chapters.flatMap(c=>c.rows);
   let preferences;
   try { preferences=JSON.parse(localStorage.getItem(key)) || {}; } catch { preferences={}; }
   const saved = new Set(Array.isArray(preferences.saved) ? preferences.saved : []);
   let current = chapters.find(c=>c.name===preferences.chapter) || chapters[0];
-  let subject=current.subject, mode='Both', recall=false, onlySaved=false, matches=[], results=[];
+  let subject=current.subject, mode='All', recall=false, onlySaved=false, matches=[], results=[];
   const n2 = n=>String(n).padStart(2,'0');
   const count = (n,one,many=one+'s')=>n+' '+(n===1?one:many);
   const eqCount = rows=>rows.reduce((n,r)=>n+r.eq.length,0);
@@ -50,9 +62,8 @@ const revisionTab = (() => {
   }
   function group(name,options,active,handler) {
     const parent=el(name);
-    parent.replaceChildren();
     options.forEach((label,i)=>{
-      const button=document.createElement('button');
+      const button=parent.children[i] || document.createElement('button');
       button.type='button';
       button.setAttribute('aria-pressed',active===label);
       button.textContent=label;
@@ -62,7 +73,7 @@ const revisionTab = (() => {
         button.append(badge);
       }
       button.onclick=()=>handler(label,i);
-      parent.append(button);
+      if(!button.parentNode) parent.append(button);
     });
   }
   function select(index,jump=true) {
@@ -85,15 +96,32 @@ const revisionTab = (() => {
       if(top<0) window.scrollBy({top,behavior:'instant'});
     }
   }
-  function refresh(preferFirst=false) {
+  function inView(row) {
+    if(mode==='All') return true;
+    if(mode==='Methods' && el('paired').checked) return !!row.alternate;
+    if(row.kind) return mode===row.kind+'s';
+    return mode==='Concepts' || (mode==='Formulae' && row.eq.length>0);
+  }
+  function refresh(preferFirst=false,typing=false) {
+    el('two').hidden=mode!=='Methods';
     const terms=plain(el('search').value).split(' ').filter(Boolean);
     results=chapters.map(c=>({...c,rows:c.rows.filter(r=>
-      (!onlySaved || saved.has(r.id)) && (mode!=='Formulae'||r.eq.length) &&
+      (!onlySaved || saved.has(r.id)) && inView(r) &&
       terms.every(w=>r.text.includes(w)))})).filter(c=>c.rows.length);
     if (preferFirst && results.length && !results.some(c=>c.subject===subject)) subject=results[0].subject;
+    // A matching title is more helpful than scattered words in another chapter.
+    if(typing && terms.length) {
+      const phrase=terms.join(' ');
+      const hits=results.filter(c=>c.rows.some(r=>plain(r.label).includes(phrase)));
+      const best=hits.find(c=>c.index===current.index) || hits.find(c=>c.subject===subject) || hits[0];
+      if(best) {
+        subject=best.subject;
+        current=chapters[best.index];
+      }
+    }
     matches=results.filter(c=>c.subject===subject);
     group('subjects',subjects,subject,s=>{subject=s;refresh();});
-    group('views',views,mode,v=>{mode=v;refresh();});
+    group('views',views,mode,v=>{mode=v;refresh(true);});
     saveLabel();
     el('recall').setAttribute('aria-pressed',recall);
     el('recall').textContent=recall?'✓ Recall':'Recall';
@@ -118,14 +146,14 @@ const revisionTab = (() => {
       picker.add(new Option('No matching chapters',''));
       const hint=onlySaved && !saved.size?'Star an entry to save it here.':results.length?'Try another subject.':'Try a shorter search or clear the filters.';
       el('content').innerHTML=`<div class="rv-sheet rv-empty"><strong>No matches in ${esc(subject)}</strong><p>${hint}</p><button class="rv-button" type="button">Clear filters</button></div>`;
-      el('content').querySelector('button').onclick=()=>{el('search').value='';onlySaved=false;mode='Both';refresh();};
+      el('content').querySelector('button').onclick=()=>{el('search').value='';el('paired').checked=false;onlySaved=false;mode='All';refresh();};
     }
   }
   function updateStar(b,row) {
     const isSaved=saved.has(row.id);
     b.textContent=isSaved?'★':'☆';
     b.setAttribute('aria-pressed',isSaved);
-    b.setAttribute('aria-label',(isSaved?'Unsave ':'Save ')+row.label);
+    b.setAttribute('aria-label',(isSaved?'Unsave ':'Save ')+(recall && row.kind?'prompt '+row.number:row.label));
   }
   // Shrink modest overflows, keep long equations legible and individually scrollable.
   function fitMath() {
@@ -160,7 +188,31 @@ const revisionTab = (() => {
   }
   window.addEventListener('resize',()=>{ if(activeStudyTab==='revision') queueFit(); });
   document.fonts?.addEventListener('loadingdone',()=>{ if(activeStudyTab==='revision') queueFit(); });
+  function note(node,style,label,value) {
+    const block=document.createElement('div');
+    block.className='rv-'+style;
+    const p=document.createElement('p');
+    p.textContent=value;
+    if(label) {
+      const head=document.createElement('strong');
+      head.textContent=label;
+      block.append(head);
+    }
+    block.append(p);
+    if(value.includes('$')) renderMath(p);
+    node.append(block);
+  }
   function fillAnswer(node,row) {
+    if(row.kind) {
+      const answer=document.createElement('div');
+      answer.className='rv-steps';
+      note(answer,'reason',recall?row.label:'',row.cue);
+      note(answer,'example','Worked example',row.example);
+      if(row.alternate) note(answer,'alternate','Another way',row.alternate);
+      note(answer,'trap','Watch out',row.trap);
+      node.append(answer);
+      return;
+    }
     if(mode!=='Concepts' && row.eq.length) {
       const equations=document.createElement('div');
       equations.className='rv-eqs';
@@ -184,15 +236,29 @@ const revisionTab = (() => {
   function renderPage(ch) {
     const host=el('content');
     const where=matches.indexOf(ch);
-    const summary=count(ch.rows.length,'entry','entries')+' · '+count(eqCount(ch.rows),'formula line');
-    const figure=!recall && mode==='Both' && !onlySaved && !el('search').value ? diagram(ch.name) : '';
-    host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Recall each title, then reveal the answer.':summary}</div></div>${figure}<div id="rv-entries"></div></div>
+    const lines=eqCount(ch.rows);
+    const summary=[count(ch.rows.length,'entry','entries')];
+    if(lines && mode!=='Concepts') summary.push(count(lines,'formula line'));
+    if(mode==='All') {
+      for(const kind of ['Method','Exception']) {
+        const n=ch.rows.filter(r=>r.kind===kind).length;
+        if(n) summary.push(count(n,kind.toLowerCase()));
+      }
+    }
+    const figure=!recall && mode==='All' && !onlySaved && !el('search').value ? diagram(ch.name) : '';
+    host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
     const entries=el('entries');
     for (const row of ch.rows) {
       const article=document.createElement('article');
       article.className='rv-entry';
       article.innerHTML=`<div class="rv-line"><h3><small>${n2(row.number)}</small>${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
+      if(row.kind) {
+        article.dataset.kind=row.kind;
+        const title=article.querySelector('h3');
+        title.innerHTML=`<small>${row.kind}</small>${recall?'':esc(row.label)}`;
+        note(article,'prompt','',row.prompt);
+      }
       const star=article.querySelector('button');
       updateStar(star,row);
       star.onclick=()=>{
@@ -218,7 +284,8 @@ const revisionTab = (() => {
     }
   }
   el('picker').onchange=e=>select(Number(e.target.value));
-  el('search').oninput=()=>refresh(true);
+  el('search').oninput=()=>refresh(true,true);
+  el('paired').onchange=()=>refresh(true);
   el('saved').onclick=()=>{onlySaved=!onlySaved;refresh(true);};
   el('recall').onclick=()=>{recall=!recall;refresh();};
   return {open:()=>{refresh();window.scrollTo({top:0,behavior:'instant'});}};
