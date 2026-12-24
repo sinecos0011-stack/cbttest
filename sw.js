@@ -1,9 +1,9 @@
 const prefix='jee-cbt:'+self.registration.scope+':';
-const key=prefix+'2.9.0';
+const key=prefix+'2.9.1';
 const assets=[
   "./",
   "./index.html",
-  "./app.js?v=250",
+  "./app.js?v=291",
   "./study-tools.js?v=240",
   "./study-tools.css?v=240",
   "./revision-data.js?v=250",

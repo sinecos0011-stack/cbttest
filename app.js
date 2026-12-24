@@ -5051,21 +5051,51 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       writeStudyMeta(meta);
       scheduleAutoCloudSync();
     }
+    function isActiveStudyLeitner(entry) {
+      return !!entry && !entry.cleared && [1, 2, 3].includes(Number(entry.box));
+    }
     function getStudyLeitner(q) {
-      const meta = getStudyMeta();
-      return meta.leitner[hashStudyQuestion(q)] || null;
+      const entry = getStudyMeta().leitner[hashStudyQuestion(q)];
+      return isActiveStudyLeitner(entry) ? entry : null;
+    }
+    function isStudyReviewDue(entry, now) {
+      return isActiveStudyLeitner(entry) && entry.nextDue != null
+        && Number.isFinite(Number(entry.nextDue)) && Number(entry.nextDue) <= now;
+    }
+    function clearedStudyLeitnerEntry(reviewedAt) {
+      // Keep a timestamped tombstone (no nextDue) so an older cloud backup
+      // cannot resurrect a completed review.
+      return { box: 0, cleared: true, updatedAt: reviewedAt };
+    }
+    function makeStudyLeitnerEntry(box, reviewedAt = Date.now()) {
+      // 1 = Re-do now, 2 = Shaky (3 days), 3 = Got It (7 days).
+      const offsetMs = box === 1 ? 0 : (box === 2 ? 3 : 7) * 24 * 60 * 60 * 1000;
+      return { box, nextDue: reviewedAt + offsetMs, updatedAt: reviewedAt };
     }
     function rateStudyLeitner(q, box) {
-      // box: 1 = Re-do (due immediately in Due Today!), 2 = Shaky (3d), 3 = Got It (7d)
-      const offsetMs = box === 1 ? 0 : (box === 2 ? 3 : 7) * 24 * 60 * 60 * 1000;
       const meta = getStudyMeta();
-      meta.leitner[hashStudyQuestion(q)] = {
-        box,
-        nextDue: Date.now() + offsetMs,
-        updatedAt: Date.now()
-      };
+      const hash = hashStudyQuestion(q);
+      const entry = makeStudyLeitnerEntry(box);
+      entry.updatedAt = Math.max(entry.updatedAt, Number(meta.leitner[hash]?.updatedAt || 0) + 1);
+      meta.leitner[hash] = entry;
       writeStudyMeta(meta);
       scheduleAutoCloudSync();
+    }
+
+    // Repair reviews answered correctly before automatic scheduling was introduced.
+    // Use the original answer time, and never override a later explicit rating.
+    function reconcileStudyReviews(meta, now) {
+      let changed = false;
+      for (const [hash, entry] of Object.entries(meta.leitner)) {
+        const practice = meta.practiced[hash];
+        const reviewedAt = Number(practice?.updatedAt || 0);
+        if (isActiveStudyLeitner(entry) && practice?.correct === true
+            && reviewedAt > Number(entry?.updatedAt || 0) && reviewedAt <= now) {
+          meta.leitner[hash] = clearedStudyLeitnerEntry(reviewedAt);
+          changed = true;
+        }
+      }
+      if (changed && writeStudyMeta(meta)) scheduleAutoCloudSync();
     }
 
     // Collect Smart Deck Pools (Read-Only on Mock Tests)
@@ -5074,6 +5104,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const mockEntries = Object.values(getSavedStore()).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
       const meta = getStudyMeta();
       const now = Date.now();
+      reconcileStudyReviews(meta, now);
 
       const dueList = [];
       const starredList = [];
@@ -5092,7 +5123,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           const item = { q, hash: h, sourceTitle: pack.test.meta.title, origin: 'study', packId: pack.id };
           allCombined.push(item);
           const lt = meta.leitner[h];
-          if (lt && lt.nextDue <= now) dueList.push(item);
+          if (isStudyReviewDue(lt, now)) dueList.push(item);
           if (meta.stars[h]?.val) starredList.push(item);
         });
       });
@@ -5111,7 +5142,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
             seenCombined.add(h);
             allCombined.push(item);
             const lt = meta.leitner[h];
-            if (lt && lt.nextDue <= now) dueList.push(item);
+            if (isStudyReviewDue(lt, now)) dueList.push(item);
             if (meta.stars[h]?.val || out.starred) starredList.push(item);
           } else if (out.starred && !starredList.some(x => x.hash === h)) {
             starredList.push(item);
@@ -5773,17 +5804,31 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const qh = hashStudyQuestion(q);
       const sMeta = getStudyMeta();
       const previous = sMeta.practiced[qh];
+      const reviewedAt = Date.now();
       sMeta.practiced[qh] = {
-        correct: ok, everWrong: !ok || previous?.correct === false || !!previous?.everWrong, updatedAt: Date.now()
+        correct: ok, everWrong: !ok || previous?.correct === false || !!previous?.everWrong, updatedAt: reviewedAt
       };
+      // A correct answer completes the review without scheduling another one.
+      // Only explicit Re-do / Shaky / Got It actions create future reviews.
+      const review = sMeta.leitner[qh];
+      if (ok && isActiveStudyLeitner(review)) {
+        sMeta.leitner[qh] = clearedStudyLeitnerEntry(Math.max(reviewedAt, Number(review.updatedAt || 0) + 1));
+        srLeitnerSession[srIndex] = 0;
+      } else if (!ok && review?.cleared && srLeitnerSession[srIndex] === 0) {
+        // If the answer is changed back to incorrect during this same review,
+        // keep the question pending instead of incorrectly treating it as done.
+        sMeta.leitner[qh] = makeStudyLeitnerEntry(1, reviewedAt);
+        sMeta.leitner[qh].updatedAt = Math.max(reviewedAt, Number(review.updatedAt || 0) + 1);
+        srLeitnerSession[srIndex] = 1;
+      }
       if (ok) {
         const wasUnresolved = !sMeta.resolvedMistakes[qh]?.resolved;
-        sMeta.resolvedMistakes[qh] = { resolved: true, updatedAt: Date.now() };
+        sMeta.resolvedMistakes[qh] = { resolved: true, updatedAt: reviewedAt };
         if (wasUnresolved && srDeck.deckKey === 'smart:mistakes') {
           showToast('Mistake corrected! Removed from Mistakes queue.', 'success');
         }
       } else if (sMeta.resolvedMistakes[qh]?.resolved) {
-        sMeta.resolvedMistakes[qh] = { resolved: false, updatedAt: Date.now() };
+        sMeta.resolvedMistakes[qh] = { resolved: false, updatedAt: reviewedAt };
       }
       writeStudyMeta(sMeta);
       scheduleAutoCloudSync();
@@ -5915,7 +5960,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         fb.style.background = 'var(--study-correct-bg)';
         fb.style.color = 'var(--study-correct)';
         fb.style.borderColor = 'var(--study-correct)';
-        fb.innerHTML = `&#10003; Correct! (${formatMMSS(srTimes[srIndex] || 0)}) &bull; Answer: ${escapeHtml(String(q.answer))}`;
+        fb.innerHTML = `&#10003; Correct! (${formatMMSS(srTimes[srIndex] || 0)}) &bull; Answer: ${escapeHtml(String(q.answer))}${srLeitnerSession[srIndex] === 0 && !lt ? ' &bull; Review cleared' : ''}`;
       } else if (checkedState === 'INCORRECT') {
         fb.classList.remove('hidden');
         fb.style.background = 'var(--study-wrong-bg)';
@@ -6527,8 +6572,21 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       showToast('Trap note saved!', 'success');
     });
 
-    const advanceRunner = (delta) => {
+    const advanceRunner = (delta, verifyPending = false) => {
       if (srDeck.questions.length === 0) return;
+      // On Next/Finish, a typed numerical response can be submitted directly.
+      // Blank answers remain skipped; manual Leitner rating buttons bypass this.
+      if (delta > 0 && verifyPending) {
+        const q = srDeck.questions[srIndex];
+        const input = document.getElementById('sr-num-input');
+        if (q && input && String(q.type || '').toLowerCase() !== 'mcq') {
+          const resp = input.value.trim();
+          if (resp && Number.isFinite(Number(resp))) {
+            const state = isResponseCorrect(q, resp, 0.02) ? 'CORRECT' : 'INCORRECT';
+            if (srChecked[srIndex] !== state) evaluateCurrentStudyQuestion(resp);
+          }
+        }
+      }
       if (delta > 0 && srIndex === srDeck.questions.length - 1) {
         openStudyDebriefModal();
         return;
@@ -6540,7 +6598,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       renderStudyRunnerQuestion();
     };
     document.getElementById('btn-sr-prev').addEventListener('click', () => advanceRunner(-1));
-    document.getElementById('btn-sr-next').addEventListener('click', () => advanceRunner(1));
+    document.getElementById('btn-sr-next').addEventListener('click', () => advanceRunner(1, true));
 
     const rateRunnerLeitner = (box, msg) => {
       const q = srDeck.questions[srIndex];
@@ -6553,7 +6611,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       showToast(msg, box === 3 ? 'success' : 'info');
       setTimeout(() => advanceRunner(1), 260);
     };
-    document.getElementById('btn-sr-redo').addEventListener('click', () => rateRunnerLeitner(1, 'Re-do (1d)'));
+    document.getElementById('btn-sr-redo').addEventListener('click', () => rateRunnerLeitner(1, 'Re-do (due now)'));
     document.getElementById('btn-sr-shaky').addEventListener('click', () => rateRunnerLeitner(2, 'Shaky (3d)'));
     document.getElementById('btn-sr-gotit').addEventListener('click', () => rateRunnerLeitner(3, 'Got It (7d)!'));
 
@@ -6563,7 +6621,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     });
 
     // Attach Touch Swipe to Runner Card & Flashcard
-    attachHorizontalSwipe(document.getElementById('sr-q-card'), () => advanceRunner(1), () => advanceRunner(-1));
+    attachHorizontalSwipe(document.getElementById('sr-q-card'), () => advanceRunner(1, true), () => advanceRunner(-1));
     attachHorizontalSwipe(
       document.getElementById('sfc-card'),
       () => { if (sfcDeck.length) { sfcIndex = (sfcIndex + 1) % sfcDeck.length; sfcFlipped = false; renderStudyFlashcard(); } },
@@ -6643,7 +6701,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           const starred = Boolean(meta.stars[h]?.val);
           if (filterMode === 'UNMASTERED' && lt && lt.box >= 3) return;
           if (filterMode === 'STARRED' && !starred) return;
-          if (filterMode === 'REDO_SHAKY' && (!lt || lt.box >= 3)) return;
+          if (filterMode === 'REDO_SHAKY' && (!isActiveStudyLeitner(lt) || lt.box >= 3)) return;
           seen.add(h);
           out.push({ ...q, tolerance:q.tolerance ?? p.test.meta.tolerance, id: out.length + 1 });
         });
