@@ -42,6 +42,11 @@ const revisionTab = (() => {
         if(chapter===name) notes.push({label,eq,cue,fresh:true});
       }
     }
+    if(subject==='Chemistry' && typeof organicNotes!=='undefined') {
+      for(const [chapter,label,eq,cue] of organicNotes) {
+        if(chapter===name) notes.push({label,eq,cue,fresh:true});
+      }
+    }
     const cards=byChapter.get(name)||[];
     const rows=[...notes,...cards].map((row,i)=>{
       const {label,eq,cue,kind,prompt,example,trap,alternate}=row;
@@ -266,10 +271,12 @@ const revisionTab = (() => {
         if(n) summary.push(count(n,kind.toLowerCase()));
       }
     }
-    const visual=ch.subject==='Physics' && ['All','Formulae','Concepts'].includes(mode);
+    const hasOrgAtlas=ch.subject==='Chemistry' && typeof organicDiagrams!=='undefined' && Array.isArray(organicDiagrams[ch.name]) && organicDiagrams[ch.name].length>0;
+    const visual=(ch.subject==='Physics' || hasOrgAtlas) && ['All','Formulae','Concepts'].includes(mode);
     const vm=recall?'Recall':visualMode;
     const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+['Learn','Recall','Reverse Recall','Rapid Revision'].map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak diagrams</button></div>':'';
-    const figure=visual?toolbar+physicsAtlas(ch.name,null,weakVisuals?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
+    const getAtlas=(n,t,m)=>hasOrgAtlas?organicAtlas(n,t,m):physicsAtlas(n,t,m);
+    const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
     const entries=el('entries');
@@ -292,7 +299,7 @@ const revisionTab = (() => {
         updateStar(star,row); saveLabel(); storePrefs();
         if(onlySaved) refresh(true);
       };
-      const inline=visual?physicsAtlas(ch.name,row.label,vm):'';
+      const inline=visual?getAtlas(ch.name,row.label,vm):'';
       if(inline) article.insertAdjacentHTML('beforeend',inline);
       if(recall || (visual && vm==='Recall')) {
         const details=document.createElement('details');
@@ -835,8 +842,27 @@ const revisionTab = (() => {
     return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual Physics Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
   }
 
+  function organicAtlas(name, target=null, visualMode='Learn') {
+    if(typeof organicDiagrams==='undefined') return '';
+    let list=organicDiagrams[name]||[];
+    if(!list.length) return '';
+    if(target) list=list.filter(([entry])=>entry===target);
+    if(weakVisuals && !target) list=list.filter(([,,k])=>['Forgot','Partial'].includes((preferences?.visualRatings||{})[name+'/'+k]));
+    if(!list.length) return weakVisuals && !target?'<p class="rv-meta">No weak diagrams marked in this chapter yet.</p>':'';
+    const card=([_,title,k,cue,q,inner])=>{
+      const id=name+'/'+k;
+      const svg='<svg viewBox="0 0 340 165" width="340" height="165" role="img" aria-label="'+esc(title)+'" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" style="display:block;width:100%;max-width:495px;height:auto;margin:6px auto 2px">'+inner+'</svg>';
+      const rating='<div class="rv-visual-rating" data-visual="'+esc(id)+'">'+['Forgot','Partial','Remembered'].map(v=>'<button type="button" class="rv-button" data-rating="'+v+'">'+v+'</button>').join('')+'</div>';
+      const prompt='<p><strong>'+esc(q)+'</strong></p>';
+      const body=visualMode==='Reverse Recall'?'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
+      return '<figure class="rv-diagram" style="margin:8px 0;min-width:0"><strong>'+esc(title)+'</strong>'+body+rating+'</figure>';
+    };
+    const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px">'+list.map(card).join('')+'</div>';
+    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual Organic Chemistry Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
+  }
+
   function diagram(name) {
-    const atlas=physicsAtlas(name); if(atlas)return atlas;
+    const atlas=physicsAtlas(name)||organicAtlas(name); if(atlas)return atlas;
     const path=(d,c='')=>`<path d="${d}"${c?` class="${c}"`:''}/>`;
     const grid=d=>path(d,'gridline'), warm=d=>path(d,'accent');
     const label=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
