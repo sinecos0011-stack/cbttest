@@ -1,14 +1,13 @@
-// JEE Main Organic Chemistry missing formulae & Visual Organic Atlas (v2.9.5).
-// Extracted from the 6 Organic Chemistry notes PDFs and cross-checked against v2.9.4.
+// Organic Chemistry revision bank: original cards, checked corrections and visual atlas.
 const organicNotes = [
  [
   "Alkanes, alkenes & alkynes",
   "Carbon free radical reactions & non-rearrangement",
   [
-   "\\ce{R^.}\\ (sp^2,\\ \\text{trigonal planar,\\ incomplete octet})",
-   "1^\\circ/2^\\circ:\\ \\text{combination}\\ (\\ce{R-R});\\quad 3^\\circ:\\ \\text{disproportionation}\\ (\\text{alkane}+\\text{alkene})"
+   "\\ce{R^.}\\quad\\text{usually near-planar at a simple alkyl radical centre}",
+   "\\text{termination: combination or disproportionation}"
   ],
-  "JEE syllabus mein carbon free radical rearrange nahi karta. 3° radicals steric repulsion ki wajah se combine nahi karte, disproportionate hote hain."
+  "Ordinary alkyl radicals do not undergo the usual carbocation-like 1,2 shifts in elementary JEE mechanisms; radical rearrangements do exist in other systems. Combination and disproportionation compete; tertiary radicals can combine but steric hindrance may favour disproportionation."
  ],
  [
   "Alkanes, alkenes & alkynes",
@@ -23,46 +22,44 @@ const organicNotes = [
   "Alkanes, alkenes & alkynes",
   "Kolbe's electrolysis",
   [
-   "\\ce{2RCOONa + 2H2O ->[\\text{electrolysis}] R-R + 2CO2\\uparrow\\text{ (anode)} + H2\\uparrow\\text{ (cathode)} + 2NaOH}",
-   "\\ce{HCOONa -> H2\\uparrow + CO2\\uparrow},\\quad \\text{pH of solution increases}"
+   "\\ce{2RCOONa + 2H2O -> R-R + 2CO2 + H2 + 2NaOH}"
   ],
-  "Free radical mechanism se even alkanes bante hain; CH₄ nahi ban sakta. Vicinal dicarboxylate salts se alkene ya alkyne milta hai aur NaOH banne se pH badhta hai."
+  "Anodic decarboxylation gives radicals, often coupling to symmetrical even-carbon alkanes from a single suitable carboxylate. Formate does not give methane; mixed salts may give mixtures. Cathode evolves hydrogen."
  ],
  [
   "Alkanes, alkenes & alkynes",
   "Wurtz, Fittig, Wurtz–Fittig, Ullmann & Frankland",
   [
-   "\\ce{R-X + Ph-X ->[Na/\\text{dry ether}] R-Ph\\ (major)}",
-   "\\ce{2Ph-I ->[Cu/\\Delta] Ph-Ph\\ (Ullmann)},\\quad \\ce{2R-X ->[Zn/\\Delta] R-R\\ (Frankland)}"
+   "\\ce{2RX + 2Na ->[dry ether] R-R + 2NaX}",
+   "\\ce{RX + ArX + 2Na -> ArR + 2NaX}"
   ],
-  "Dry ether zaroori hai warna Na moisture se react kar lega. Wurtz reactivity order: R-I > R-Br > R-Cl > R-F; Ullmann Cu/Δ se aur Frankland Zn/Δ se hota hai."
+  "Wurtz works best for suitable primary alkyl halides; mixed substrates can give mixtures, so do not assume cross product always major. Fittig aryl–aryl, Wurtz–Fittig alkyl–aryl; Ullmann copper-mediated aryl coupling."
  ],
  [
   "Alkanes, alkenes & alkynes",
   "Sodalime decarboxylation rate & carbanion stability",
   [
-   "\\ce{R-COONa ->[NaOH:CaO\\ (3:1)][\\Delta] R-H + Na2CO3}",
-   "\\text{Rate}:\\ \\ce{HC#C-COONa}\\ (sp) > \\ce{CH2=CH-COONa}\\ (sp^2) > \\ce{CH3CH2-COONa}\\ (sp^3)"
+   "\\ce{RCOONa + NaOH ->[CaO,\\Delta] RH + Na2CO3}"
   ],
-  "Carbanion intermediate banta hai, isliye rate carbanion stability ke proportional hai. Jitna zyada %s-character, utna stable negative charge aur fast decarboxylation."
+  "One carbon fewer than acid salt; no universal rate ranking based solely on hybridisation. Use textbook transformation and distinguish from Kolbe electrolysis."
  ],
  [
   "Alkanes, alkenes & alkynes",
   "Grignard acid–base vs nucleophilic substitution",
   [
-   "\\ce{RMgX + H-A -> R-H + Mg(A)X}\\quad (\\ce{H2O,\\ ROH,\\ RSH,\\ RNH2,\\ RC#CH,\\ RCOOH})",
-   "\\ce{RMgX + R'-X -> R-R' + MgX2}"
+   "\\ce{RMgX + H-A -> R-H + MgAX}",
+   "\\ce{RMgX + R'CHO ->[1.ether][2.H3O+] R'CH(OH)R}"
   ],
-  "Koi bhi acidic hydrogen milte hi Grignard sabse pehle acid-base reaction karke alkane (R-H) bana deta hai. Active H na hone par alkyl halide se substitution karta hai."
+  "Active acidic H quenches RMgX. Carbonyl addition is standard. Direct coupling with ordinary alkyl halides is not a general reliable Grignard substitution; organocuprates or suitable catalysts are preferred."
  ],
  [
   "Alkanes, alkenes & alkynes",
   "Hydrogenation stereochemistry (CAR / TAC rule)",
   [
-   "\\text{Rate of hydrogenation}\\propto\\frac{1}{\\text{steric crowding}}\\quad (\\text{4-MCTS, syn-addition})",
-   "\\text{Cis}+\\text{Syn}\\to\\text{Erythro},\\ \\text{Cis}+\\text{Anti}\\to\\text{Threo},\\ \\text{Trans}+\\text{Syn}\\to\\text{Threo},\\ \\text{Trans}+\\text{Anti}\\to\\text{Erythro}"
+   "\\text{Catalytic hydrogenation: usually syn}",
+   "\\text{Alkene bromination: usually anti}"
   ],
-  "Jaisi alkene waisa addition toh Erythro (bada naam), ulta addition toh Threo (chhota naam). Metal surface (H₂/Pt, Pd, Ni) par hamesha syn-addition hota hai."
+  "Use actual substrate and stereochemical drawing. Erythro/threo depend on Fischer projection and substituent identities, not a universal cis/syn mnemonic. For 2-butene anti bromination: cis gives racemic RR/SS, trans gives meso."
  ],
  [
   "Alkanes, alkenes & alkynes",
@@ -158,19 +155,19 @@ const organicNotes = [
   "Haloalkanes & haloarenes",
   "Sₙ2 transition state & α-EWG acceleration",
   [
-   "\\text{Rate}=k[\\ce{RX}][\\ce{Nu-}],\\quad sp^2\\text{ pentacoordinate TS (10 }e^-\\text{ on C)}",
-   "\\text{Steric order}:\\ 1^\\circ > 2^\\circ > 3^\\circ;\\quad \\text{LG}:\\ \\ce{R-I > R-Br > R-Cl > R-F}"
+   "\\text{rate}=k[RX][Nu^-]",
+   "\\text{TS: partial C-Nu and C-X bonds; inversion}"
   ],
-  "TS electron-rich (10 e⁻) hota hai, isliye α-EWG (jaise Ph-CH₂-Cl ya -CO-CH₂-Cl) TS ko stabilise karke Sₙ2 rate badha deta hai. Walden inversion hota hai."
+  "Transition state has partial incoming/outgoing bonds, not a stable expanded-octet carbon. Methyl typically faster than primary then secondary; tertiary strongly hindered. Activated benzylic or alpha-carbonyl substrates can be fast; no universal EWG rule."
  ],
  [
   "Haloalkanes & haloarenes",
   "Sₙ1 branching rule & unreactive halides",
   [
-   "\\text{Same degree }R\\text{-X}:\\ \\text{Rate of }\\mathrm{S_N1}\\propto\\text{branching (steric relief)}",
-   "\\text{No }\\mathrm{S_N1/S_N2}:\\ \\text{aryl halides (}\\ce{Ar-X}\\text{), vinyl halides, bridgehead halides}"
+   "\\text{Classical SN1: rate}=k[RX]",
+   "\\text{Carbocation stability and ionising solvent matter}"
   ],
-  "Sₙ1 rate initially formed carbocation ki stability se decide hoti hai (rearranged wale se nahi). Aryl, vinyl (partial double bond) aur bridgehead (cannot flatten) Sₙ1/Sₙ2 nahi dete."
+  "Initial ionisation barrier matters; no universal same-degree branching rule. Ordinary aryl/vinyl halides resist classical SN1/SN2. Special activated substrates can follow other mechanisms."
  ],
  [
   "Haloalkanes & haloarenes",
@@ -203,27 +200,26 @@ const organicNotes = [
   "Haloalkanes & haloarenes",
   "Allylic Sₙ1′ / Sₙ2′ & diazonium Sₙ1-Ar",
   [
-   "\\ce{Ar-N2+Cl- ->[\\text{r.d.s.}][-N2] Ar+ ->[H2O] Ar-OH}\\quad (\\mathrm{S_N1\\text{-}Ar},\\ \\text{rate independent of }\\ce{Nu-})",
-   "\\text{Allylic halide}+\\ce{Nu-}\\to\\text{direct }(\\mathrm{S_N1/S_N2})+\\text{rearranged }(\\mathrm{S_N1'/S_N2'})"
+   "\\ce{ArN2+ + H2O ->[\\Delta] ArOH + N2 + H+}",
+   "\\text{Allylic substitution: direct or rearranged connectivity}"
   ],
-  "Benzene diazonium chloride mein N₂ bahut accha leaving group hai, isliye phenyl cation banta hai. Allylic systems mein resonance ya concerted attack se Sₙ1′/Sₙ2′ products milte hain."
+  "Aryl diazonium hydrolysis loses N2; do not treat every diazonium substitution as proceeding through a freely solvated phenyl cation. Allylic substitution can occur at either end depending on mechanism."
  ],
  [
   "Haloalkanes & haloarenes",
   "Sₙ2-Ar (Meisenheimer complex) & halogen reactivity order",
   [
-   "\\text{Rate of }\\mathrm{S_N2\\text{-}Ar}:\\quad \\ce{Ar-F > Ar-Cl > Ar-Br > Ar-I}\\quad (\\text{driven by }-I\\text{ of LG})",
-   "\\text{Requires }o/p\\text{-EWG (}-\\ce{NO2}\\text{)};\\quad \\text{meta-EWG gives NO }\\mathrm{S_N2\\text{-}Ar}"
+   "\\text{Activated SNAr: ArF often faster than ArCl, ArBr, ArI}"
   ],
-  "Two-step addition-elimination via Meisenheimer carbanion; negative charge sirf ortho/para par disperse hota hai. First step RDS hai, isliye strong -I wala Ar-F sabse fast react karta hai."
+  "Use addition–elimination terminology rather than ordinary SN2. Ortho/para nitro stabilises the Meisenheimer intermediate; meta nitro has mainly inductive effect, so activation much weaker. Other mechanisms may operate."
  ],
  [
   "Haloalkanes & haloarenes",
   "Neighbouring Group Participation (Sₙ-NGP)",
   [
-   "\\text{Internal }\\ce{Nu}\\ (-\\ce{O-,-COO-,-SR,-NR2,-I,-Br, C=C})\\text{ anti to LG}\\implies\\text{Double inversion}=\\text{100\\% Retention}"
+   "\\text{intramolecular attack}\\to\\text{bridged intermediate}\\to\\text{external attack}"
   ],
-  "Internal nucleophile backside se LG ko kick karta hai (cyclic intermediate), phir external Nu ring kholta hai. Net result: 100% retention + huge rate boost (anchimeric assistance)."
+  "Double inversion at the same centre can give net retention, but regioisomers, alternative opening and ion-pair effects are possible. Do not assume 100% retention for all NGP."
  ],
  [
   "Haloalkanes & haloarenes",
@@ -238,19 +234,21 @@ const organicNotes = [
   "Alcohols, phenols & ethers",
   "Reducing agents selectivity (LAH, SBH, DIBAL-H, B₂H₆)",
   [
-   "\\ce{LiAlH4}:\\ \\text{all except alkene, alkyne, ether, amine};\\quad \\ce{NaBH4}:\\ \\text{ONLY aldehyde, ketone, RCOCl, imine}",
-   "\\text{DIBAL-H (1 eq.)}:\\ \\ce{RCOOR' > RCOOH}\\ (\\to\\ce{RCHO});\\quad \\ce{B2H6\\text{-}THF}:\\ \\ce{RCOOH > RCOOR'}\\ (\\to\\ce{RCH2OH})"
+   "\\ce{NaBH4}:\\ \\text{usually aldehydes and ketones}",
+   "\\ce{LiAlH4}:\\ \\text{aldehydes, ketones, acids, esters, amides, nitriles}",
+   "\\text{DIBAL-H, controlled cold: ester/nitrile}\\to\\text{aldehyde}",
+   "\\ce{BH3}:\\ \\text{carboxylic acid reduction}"
   ],
-  "LAH protic solvent mein blast/react karta hai, SBH kisi bhi solvent mein safe hai. Excess DIBAL-H ya B₂H₆ dono groups reduce kar dete hain; 1 eq. par exact selectivity lagao."
+  "Selectivity depends on substrate, equivalents, temperature and workup. LiAlH4 must be used in suitable dry solvent; NaBH4 is milder but not universally compatible with every solvent. Borane preferentially reduces many acids; not a blanket ranking."
  ],
  [
   "Alcohols, phenols & ethers",
   "Grignard moles consumed & hard/soft conjugate addition",
   [
-   "\\text{Moles of }\\ce{RMgX}=(\\text{No. of leaving groups}+1)\\quad (\\text{aldehyde/ketone: }1,\\ \\text{ester/RCOCl: }2)",
-   "\\alpha,\\beta\\text{-unsat. }\\ce{C=O}:\\ \\ce{RMgX}\\to\\text{1,2-addn (hard Nu)};\\quad \\ce{R2CuLi\\text{ or }RMgX/CuX}\\to\\text{1,4-addn (soft Nu)}"
+   "\\text{Aldehyde/ketone: usually 1 eq. RMgX; ester: usually 2 eq.}",
+   "\\alpha,\\beta\\text{-unsaturated ketone: RMgX often 1,2; organocuprate often 1,4}"
   ],
-  "Grignard reaction priority: Acid-base > π-bond > σ-bond. Copper salt (CuX / R₂CuLi) add karte hi nucleophile soft ban jata hai aur C=C par conjugate 1,4-addition major hota hai."
+  "Count acidic protons that quench reagent separately. Acyl chlorides commonly overadd with Grignard; special conditions can differ. Hard/soft selectivity is a useful tendency, not absolute."
  ],
  [
   "Alcohols, phenols & ethers",
@@ -283,10 +281,10 @@ const organicNotes = [
   "Alcohols, phenols & ethers",
   "Ether cleavage cases (Sₙ1 vs Sₙ2, cold vs hot HI)",
   [
-   "\\text{Case 1 (}3^\\circ\\text{/benzyl/allyl)}:\\ \\mathrm{S_N1}\\ (\\ce{I-}\\text{ goes to stable C}^+)",
-   "\\text{Case 2 (}1^\\circ/2^\\circ):\\ \\mathrm{S_N2}\\ (\\ce{I-}\\text{ attacks less crowded C});\\quad \\text{Cold HI}\\to\\ce{RI+ROH},\\ \\text{Hot HI}\\to\\ce{2RI}"
+   "\\ce{ROR' + HI -> RI + R'OH}",
+   "\\ce{PhOCH3 + HI -> PhOH + CH3I}"
   ],
-  "Williamson shortcut: 'Jo 1° ho use -X dena hai'. Agar ether ke dono sides aryl/vinyl hain toh resonance ke kaaran HI cleavage nahi hota. Unspecified HI ko cold maano."
+  "After protonation, I− usually attacks less hindered alkyl carbon by SN2, or tertiary cleavage may proceed by SN1/E1. Excess HX can convert the remaining alkyl alcohol to halide; phenol stays phenol. Conditions must be stated, not assumed."
  ],
  [
   "Alcohols, phenols & ethers",
@@ -337,10 +335,10 @@ const organicNotes = [
   "Carbonyl compounds & acids",
   "Tollen's, Fehling's, Benedict's, Schiff's & Popoff's rule",
   [
-   "\\text{Fehling / Benedict}:\\ \\text{aliphatic }\\ce{RCHO}\\ (\\ce{Cu2O}\\text{ red ppt});\\ \\text{NO reaction with }\\ce{ArCHO}",
-   "\\text{Popoff's rule}:\\ \\text{unsym. ketone}+\\text{hot }\\ce{KMnO4}\\to\\text{cleavage via most stable enol}"
+   "\\text{Tollens: Ag mirror; Fehling/Benedict: Cu}_2\\text{O}",
+   "\\text{Schiff: magenta with many aldehydes}"
   ],
-  "Tollen's test aldehydes, HCOOH, hemiacetals aur α-hydroxy ketones dete hain (terminal alkyne white ppt deta hai). Schiff's base (colourless) sirf free -CHO par magenta-pink restore karta hai."
+  "Aldehydes, formic acid and reducing sugars can reduce Tollens; some alpha-hydroxy ketones also positive. Terminal alkynes can give silver acetylide precipitate, not a silver mirror. Vigorous ketone oxidation may cleave, but Popoff is not a universal mechanistic rule."
  ],
  [
   "Carbonyl compounds & acids",
@@ -400,10 +398,10 @@ const organicNotes = [
   "Amines & diazonium salts",
   "Gas-phase vs aqueous-phase basicity of Me & Et amines",
   [
-   "\\text{Gas phase (inductive)}:\\ 3^\\circ > 2^\\circ > 1^\\circ > \\ce{NH3}",
-   "\\text{Aqueous}:\\ \\ce{R=Me}:\\ 2^\\circ > 1^\\circ > 3^\\circ > \\ce{NH3};\\qquad \\ce{R=Et}:\\ 2^\\circ > 3^\\circ > 1^\\circ > \\ce{NH3}"
+   "\\text{Aqueous Me: }2^\\circ>1^\\circ>3^\\circ>\\ce{NH3}",
+   "\\text{Aqueous Et: }2^\\circ>3^\\circ>1^\\circ>\\ce{NH3}"
   ],
-  "Aqueous phase mein solvation (1°>2°>3°) aur +I effect (3°>2°>1°) dono compete karte hain, isliye 2° amine dono cases mein strongest base hota hai (shortcut: 213 for Me, 231 for Et)."
+  "Textbook order for methyl/ethyl amines in water reflects inductive effect and hydration. Gas-phase simple alkylamines generally follow 3° > 2° > 1° > NH3; not universal for all structures."
  ],
  [
   "Amines & diazonium salts",
@@ -418,10 +416,11 @@ const organicNotes = [
   "Amines & diazonium salts",
   "Carbylamine common-ion effect & HNO₂ vs Tilden reagent",
   [
-   "\\text{Carbylamine}:\\ \\ce{:CCl2}\\text{ intermediate};\\ \\text{adding }\\ce{KCl}\\downarrow\\text{rate (common ion)};\\ 3\\text{ mol KOH}",
-   "\\ce{R2NH + HNO2 -> R2N-NO\\ (yellow oil)};\\quad \\ce{CH3NH2 + HNO2 -> CH3OCH3};\\quad \\ce{NOCl\\ (Tilden)} \\to \\ce{R-Cl}"
+   "\\ce{RNH2 + CHCl3 + 3KOH -> RNC + 3KCl + 3H2O}",
+   "\\ce{CH3NH2 + HNO2 -> CH3OH + N2 + H2O}",
+   "\\ce{R2NH + HNO2 -> R2N-NO + H2O}"
   ],
-  "HNO₂ mein NO⁺ electrophile hai aur aliphatic 1° amine carbocation rearrangement dikhata hai. 2° amine yellow oily nitrosoamine deta hai aur 3° aliphatic amine salt banata hai."
+  "Only primary aliphatic or aromatic amines give carbylamine. Methylamine gives methanol, not dimethyl ether. Larger primary alkyl diazonium intermediates may rearrange; aryl diazonium prepared cold. Avoid universal common-ion rate claim."
  ],
  [
   "Amines & diazonium salts",
@@ -476,19 +475,1113 @@ const organicNotes = [
    "\\text{DDT}:\\ 2\\,\\ce{PhCl} + \\ce{CCl3CHO\\ (chloral) ->[conc.\\ H2SO4] (ClC6H4)2CH-CCl3}"
   ],
   "Strongly deactivated rings (-NO₂, -CN, -SO₃H) aur aniline (AlCl₃ ke saath salt complex) Friedel-Crafts nahi dete. Weak Lewis acid (FeX₃) se alkylation mein rearrangement avoid hota hai."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Parent chain and suffix selection",
+  [],
+  "Principal functional group ko suffix do; eligible parent mein maximum principal groups, then relevant unsaturation and chain length according to nomenclature rules. Number principal suffix first, then multiple bonds, then substituents. Alphabetical order does not decide principal group."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Functional group seniority in common JEE cases",
+  [
+   "\\text{COOH}>\\text{SO}_3\\text{H}>\\text{COOR}>\\text{COX}>\\text{CONH}_2>\\text{CN}>\\text{CHO}>\\text{CO}>\\text{OH}>\\text{NH}_2"
+  ],
+  "Common suffix priorities only; ether, halo and nitro usually prefixes. Carboxylic acid carbon and nitrile carbon count in an open-chain parent."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Bond and lone-pair hybridisation",
+  [
+   "sp:50\\%\\ s,\\quad sp^2:33.3\\%,\\quad sp^3:25\\%"
+  ],
+  "Count sigma bonds and localized lone pairs, not pi bonds. Amide N and pyrrole N are approximately sp² because a lone pair participates in conjugation."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Index of hydrogen deficiency with nitrogen and halogens",
+  [
+   "DBE=(2C+2+N-H-X)/2"
+  ],
+  "Neutral closed-shell ordinary-valence compounds; O and divalent S ignored. Each ring or double bond contributes 1, triple contributes 2. Benzene DBE=4."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Counting chain and position isomers",
+  [],
+  "First list distinct carbon skeletons, then functional group positions using symmetry. Reverse numbering does not create a new molecule. Check functional isomers and rings separately."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Metamerism and ring-chain isomerism",
+  [],
+  "Ethers, secondary amines and esters may differ in carbon distribution around polyvalent groups. Propene and cyclopropane are ring-chain isomers. Metamers are constitutional isomers, not conformers."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Degree of substitution versus carbon classification",
+  [],
+  "Classify a carbon by directly attached carbons. Classify alcohol by carbon bearing OH, amine by number of carbon groups attached to N. Neopentyl halide is primary but very hindered."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Formal charge and valid resonance structures",
+  [
+   "FC=V-N_{\\rm nonbonding}-\\tfrac12N_{\\rm bonding}"
+  ],
+  "Move electrons only, never atoms or sigma skeleton. Prefer octets, minimal charge separation and negative charge on more electronegative atoms, when otherwise comparable."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Conjugation paths and cross-conjugation",
+  [],
+  "Continuous p-orbital overlap requires adjacent suitable orbitals. Saturated sp³ atoms generally interrupt it. A lone pair or vacant p orbital may join. Cross-conjugated branches do not behave as one linear path."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Inductive effect versus resonance",
+  [],
+  "Inductive effect travels through sigma bonds and decays with distance. Resonance requires orbital overlap and can redistribute charge over many atoms. Compare actual conjugate bases rather than memorize a universal effect order."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Hyperconjugation and alpha hydrogen counting",
+  [
+   "N_{\\rm classical\\ forms}=N_{\\alpha H}"
+  ],
+  "In traditional no-bond representation count C–H bonds on carbons adjacent to the empty p orbital or double bond; original structure is additional. Other sigma donors can also hyperconjugate; this is a textbook counting model."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Carbocation shape and rearrangement",
+  [],
+  "Ordinary alkyl carbocation approximately planar sp². Hydride or alkyl shift moves a bond pair and positive charge to the donor carbon. Ring expansion may relieve strain; never shift without checking new connectivity."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Carbanion stability and geometry",
+  [],
+  "Simple alkyl carbanions usually pyramidal; conjugated carbanions may be planar. EWG, resonance and higher s-character often stabilise charge. For comparable isolated alkyl carbanions methyl is more stable than tertiary."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Radical stability and radical resonance",
+  [],
+  "Allylic and benzylic radicals delocalise spin; ordinary alkyl radicals often follow tertiary > secondary > primary > methyl. This is not a universal ranking across substituted or conjugated systems."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Acid strength by conjugate base and equilibrium",
+  [
+   "K=10^{pK_a(\\mathrm{HA_{product}})-pK_a(\\mathrm{HA_{reactant}})}"
+  ],
+  "Draw the conjugate base after removing the exact proton. Charge, atom, resonance, induction, orbital and solvation matter. Acid-base equilibrium favours weaker acid and base."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Ortho effect and substituted benzoic acids",
+  [],
+  "Many ortho-substituted benzoic acids are more acidic than benzoic acid, even with electron donors. Steric and solvation effects complicate resonance. Do not assume a universal ortho effect for all acids or bases."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Basicity versus nucleophilicity",
+  [],
+  "Basicity is equilibrium proton affinity; nucleophilicity is kinetic attack at an electrophile. tert-Butoxide is strong base but hindered nucleophile. Iodide can be a good nucleophile yet weak base."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Aromatic electron counting by orbital participation",
+  [
+   "4n+2\\quad(n=0,1,2,\\ldots)"
+  ],
+  "Cyclic, planar, continuously conjugated first. Pyridine lone pair outside pi system; pyrrole lone pair supplies two electrons. Empty p orbital supplies zero; p lone pair two; radical one."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Antiaromatic versus nonaromatic",
+  [
+   "4n\\quad(n=1,2,\\ldots)"
+  ],
+  "Cyclobutadiene antiaromatic in planar conjugated geometry. Cyclooctatetraene adopts nonplanar tub, nonaromatic. Cyclopentadienyl anion has 6 pi electrons; cyclopropenyl cation 2."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Keto-enol tautomerism and enol stabilisation",
+  [
+   "\\ce{RCOCH2R' <=> RC(OH)=CHR'}"
+  ],
+  "Transfer an alpha proton and shift pi bond. Tautomers are actual constitutional isomers, not resonance forms. Conjugation, aromaticity and intramolecular H-bonding can favour enol, e.g. beta-dicarbonyl compounds."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "CIP priority tie-break and multiple bonds",
+  [],
+  "Compare atomic number first, isotope mass next; compare sorted next-layer atomic-number lists at first difference. Duplicate atoms for multiple bonds. Do not prioritize molecular mass or longest chain."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Fischer projection sign rules",
+  [],
+  "Horizontal bonds point toward viewer, vertical away. Rotate Fischer 180° in plane without changing configuration; 90° is not equivalent. One interchange inverts, two retain. Reverse clockwise result if lowest priority horizontal."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "R/S versus optical rotation and D/L",
+  [],
+  "R/S is configuration; (+)/(−) is measured rotation; D/L is relative configuration, not optical sign. No universal R means positive. Glycine is achiral; L-cysteine usually R by CIP."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Meso compounds and symmetry",
+  [],
+  "A meso stereoisomer has stereogenic centres but is achiral by internal symmetry. For 2,3-dichlorobutane RR and SS are enantiomers; RS and SR are same meso compound. Racemate is mixture, meso is one compound."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Counting stereoisomers without blind powers",
+  [
+   "N_{\\max}=2^n"
+  ],
+  "For n independent tetrahedral stereocentres this is an upper bound. Include independent E/Z or other stereogenic elements, remove symmetry duplicates, identify meso and mirror pairs. Do not assume every centre independently variable in constrained rings."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Enantiomers, diastereomers and epimers",
+  [],
+  "Mirror nonsuperimposable = enantiomers; stereoisomers not mirror = diastereomers. Epimers differ at exactly one of several stereocentres; anomers differ at newly formed anomeric centre. Enantiomers share most achiral physical properties."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Optical purity and specific rotation",
+  [
+   "\\alpha_{\\rm obs}=[\\alpha]lc,\\quad ee=\\frac{"
+  ],
+  "n_R-n_S"
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "E/Z and cis/trans eligibility",
+  [],
+  "Each alkene carbon must carry two different groups. Rank both ends separately by CIP: same side higher priorities Z, opposite E. Cis/trans for comparable named groups may differ from E/Z."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Ring stereochemistry and cis/trans substitution",
+  [],
+  "For substituted cycloalkanes compare up/down rather than axial/equatorial. A chair flip swaps axial and equatorial but preserves cis/trans and configuration. Small rings constrain trans cycloalkenes."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Allenes and axial chirality · extension",
+  [],
+  "Odd number of cumulated double bonds (e.g. three) has coplanar terminal substituent planes; even number (allene) perpendicular. Allene with two different groups at each end can be axially chiral without tetrahedral centre."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Newman projection and ethane torsional energy",
+  [],
+  "View along C–C bond: front dot, rear circle. Staggered minima, eclipsed maxima; 60° separates them. Conformations interconvert without breaking bonds."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Butane anti, gauche and eclipsed conformations",
+  [],
+  "Anti at 180° is lowest; gauche at ±60° local minima; fully eclipsed methyl/methyl at 0° highest. Other eclipsed conformations at 120° and 240°."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Cyclohexane chair flip and stability",
+  [],
+  "Chair lowest; twist-boat below boat; half-chair high barrier. Axial bonds alternate up/down. Bulky groups prefer equatorial to avoid 1,3-diaxial interactions."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Disubstituted cyclohexane diequatorial test",
+  [],
+  "Trans-1,2; cis-1,3; trans-1,4 can be diequatorial. Other corresponding cis/trans patterns must be axial/equatorial in either chair. Largest substituent generally prefers equatorial."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Reaction coordinate diagram and rate law",
+  [
+   "k=Ae^{-E_a/RT}"
+  ],
+  "Transition state is maximum; intermediate is local minimum. Rate depends on barrier from preceding state and concentrations. Catalyst changes path not equilibrium constant."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Electron-pushing conventions",
+  [],
+  "Full curved arrow starts at lone pair or bond and ends at electron acceptor or new bond; fishhook moves one electron. Check charge and valence after each step."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Steric versus stereoelectronic constraints",
+  [],
+  "Strong nucleophile may fail if backside access blocked; E2 often needs anti-periplanar bonds. Conformation and orbital geometry must be checked before using reactivity rankings."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Chemoselective, regioselective and stereoselective",
+  [],
+  "Chemoselective chooses functional group, regioselective chooses position, stereoselective prefers one stereoisomer. Stereospecific mechanism maps distinct starting stereoisomers to distinct products."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Statistical radical halogenation products",
+  [
+   "f_i=n_i k_i/\\sum_jn_jk_j"
+  ],
+  "Count chemically equivalent hydrogens and relative per-H rates at specified conditions. Bromination much more selective than chlorination. Include stereoisomers only if asked."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Radical chain initiation propagation termination",
+  [
+   "\\ce{Cl2 ->[h\\nu] 2Cl^.}",
+   "\\ce{Cl^. + RH -> HCl + R^.}",
+   "\\ce{R^. + Cl2 -> RCl + Cl^.}"
+  ],
+  "Propagation regenerates radical; termination combines radicals or disproportionates. Product distribution depends on rate, hydrogen type and conditions."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Sabatier reduction and metal surface",
+  [
+   "\\ce{RCH=CHR' + H2 ->[Ni/Pd/Pt] RCH2CH2R'}"
+  ],
+  "Hydrogen atoms usually add syn to an adsorbed pi bond; alkene reduction does not automatically create stereocentres."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Alkene elimination substrate and base choice",
+  [],
+  "Small strong base often gives Zaitsev; bulky base favours accessible beta H and Hofmann product. Conjugation and anti geometry may override substitution count."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Alkene stability versus heat of hydrogenation",
+  [],
+  "For isomeric alkenes giving same alkane, lower heat released means more stable starting alkene. Trans often more stable than cis; conjugation stabilises. Compare like endpoints only."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Hydroboration oxidation and stereochemistry",
+  [
+   "\\ce{RCH=CH2 ->[1.BH3][2.H2O2/OH-] RCH2CH2OH}"
+  ],
+  "Boron adds to less hindered carbon, H and B syn; oxidation replaces B by OH with retention. No free carbocation or rearrangement."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "HBr radical anti-Markovnikov mechanism",
+  [
+   "\\ce{Br^. + CH2=CHR -> BrCH2-CH^.R}",
+   "\\ce{BrCH2-CH^.R + HBr -> BrCH2CH2R + Br^.}"
+  ],
+  "Peroxide initiates chain for HBr; HCl/HI propagation energetics unsuitable. Regioselectivity follows radical stability."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Ozonolysis inverse reconstruction",
+  [
+   "\\ce{R2C=CR'2 ->[1.O3][2.Zn/H2O] R2C=O + R'2C=O}"
+  ],
+  "Join carbonyl carbon atoms by double bond and remove both O atoms. Reductive workup retains aldehydes; oxidative workup may convert aldehydes to acids."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Oxidative cleavage of alkene by hot permanganate",
+  [],
+  "Alkene carbon with no H yields ketone; one H gives carboxylic acid; terminal CH2 can oxidize to CO2 under vigorous conditions. Draw cleavage before counting carbons."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Alkyne hydration regioselectivity",
+  [
+   "\\ce{RC#CH ->[HgSO4/H2SO4][H2O] RCOCH3}",
+   "\\ce{RC#CH ->[1.R2BH][2.H2O2/OH-] RCH2CHO}"
+  ],
+  "Ethyne with Hg²⁺ gives acetaldehyde, not methyl ketone. Bulky borane favours terminal aldehyde; enol tautomerises."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Acetylide synthesis and its limitations",
+  [
+   "\\ce{RC#CH + NaNH2 -> RC#CNa + NH3}",
+   "\\ce{RC#CNa + R'X -> RC#CR' + NaX}"
+  ],
+  "Primary or methyl electrophile preferred; secondary/tertiary favour elimination. Terminal alkyne has acidic proton; internal does not."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Diene addition 1,2 versus 1,4",
+  [],
+  "Allylic carbocation resonance places charge at two sites. For simple conjugated diene HBr addition, low-temperature short-time kinetic product often 1,2; equilibrium often more stable 1,4. Not universal."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Diels–Alder cycloaddition · extension",
+  [],
+  "Conjugated diene must adopt s-cis; alkene/alkyne dienophile forms six-membered ring. Stereospecific: dienophile relative configuration preserved. Electron-rich diene plus electron-poor dienophile favoured."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Allylic and benzylic bromination with NBS",
+  [
+   "\\ce{RCH=CHCH3 ->[NBS,h\\nu] RCH=CHCH2Br}"
+  ],
+  "Low Br2 concentration favours radical substitution over addition. Allylic resonance may give multiple positional products; shown product is one possible outcome."
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Epoxidation and anti diol formation",
+  [
+   "\\ce{C=C ->[mCPBA] epoxide ->[H3O+] trans\\ diol}"
+  ],
+  "Epoxidation is stereospecific syn oxygen transfer; anti diol results from subsequent backside opening. Do not call direct epoxidation anti addition."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Aromatic ions and heterocycles",
+  [],
+  "Cyclopentadienyl anion, tropylium cation, pyrrole, furan, thiophene and pyridine each have six aromatic pi electrons. In furan and thiophene only one lone pair participates."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "EAS sigma complex resonance",
+  [],
+  "Electrophile adds to ring, forming nonaromatic arenium ion; base removes H to restore aromaticity. Identify charge-bearing resonance positions to explain orientation."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Directing effects of protonated and acylated amino groups",
+  [],
+  "NH2 strongly o/p directs; NH3+ meta directs; NHCOCH3 o/p directs but less activating. Protonation changes lone pair availability."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Multiple substituents and competing directors",
+  [],
+  "If directing groups agree, site reinforced. If conflict, stronger activator often controls, with steric preference away from crowded positions. Predict major not exclusive product."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Friedel–Crafts alkylation versus acylation",
+  [
+   "\\ce{C6H6 + RCOCl ->[AlCl3][H2O] C6H5COR}"
+  ],
+  "Acylium ion resonance stabilised, no ordinary alkyl carbocation shift; acylation deactivates ring and limits further substitution. Strongly deactivated rings fail; free amines complex Lewis acid."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Benzylic side-chain oxidation condition",
+  [
+   "\\ce{ArCH2R ->[KMnO4,\\Delta] ArCOOH}"
+  ],
+  "At least one benzylic H needed for ordinary alkylbenzene oxidation. tert-Butylbenzene resists. Carbon side chain beyond benzylic carbon lost under vigorous oxidation."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Sulfonation as reversible blocking strategy",
+  [
+   "\\ce{ArH <=>[SO3/H2SO4][H3O+,\\Delta] ArSO3H}"
+  ],
+  "SO3H meta directing/deactivating; install and remove if suitable for directing other substitutions. Product ratios depend on conditions."
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Toluene ring versus side-chain halogenation",
+  [
+   "\\ce{PhCH3 ->[Cl2/FeCl3] o/p-ClC6H4CH3}",
+   "\\ce{PhCH3 ->[Cl2,h\\nu] PhCH2Cl}"
+  ],
+  "Lewis acid promotes ring EAS, light radical side-chain substitution. Excess chlorine can replace additional benzylic hydrogens."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "SN1 kinetic and stereochemical limits",
+  [
+   "\\text{rate}=k[RX]"
+  ],
+  "Carbocation formation slow in classical SN1. Planar intermediate often gives both faces, but ion-pair shielding may yield unequal amounts. Rearrangements possible; not always exactly 50:50."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "SN2 backside substitution decision",
+  [
+   "\\text{rate}=k[RX][Nu^-]"
+  ],
+  "Methyl > primary > secondary, tertiary usually inaccessible. Inversion of geometry does not guarantee R to S because priority order may change."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Substitution and elimination competition",
+  [],
+  "Primary strong small nucleophile often SN2; bulky strong base E2; tertiary strong base E2, weak nucleophile in ionising solvent SN1/E1; secondary needs solvent, temperature and base comparison."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "E2 stereochemistry on a chair",
+  [],
+  "For cyclohexane E2, leaving group and beta hydrogen must be trans-diaxial in standard chair mechanism. If leaving group equatorial, flip first. Check whether beta axial H actually exists."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Neopentyl, allylic, benzylic and vinyl halides",
+  [],
+  "Neopentyl is primary yet slow SN2 due to beta branching. Allylic/benzylic can be fast. Vinylic and aryl halides resist ordinary SN1/SN2 due to bonding and geometry."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Solvent effects on halide nucleophilicity",
+  [],
+  "In protic solvents, I− often more nucleophilic than F− due to strong solvation of small F−; polar aprotic often reverses for comparable counterion. Substrate and solvent matter."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Finkelstein equilibrium and precipitation",
+  [
+   "\\ce{RCl/RBr + NaI ->[acetone] RI + NaCl/NaBr v}"
+  ],
+  "Precipitation drives reaction in dry acetone. Primary SN2 favourable. Swarts uses metal fluorides for alkyl fluoride."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Cyanide and nitrite ambident products",
+  [
+   "\\ce{RX + KCN -> RCN}",
+   "\\ce{RX + AgCN -> RNC}",
+   "\\ce{RX + KNO2 -> RONO}",
+   "\\ce{RX + AgNO2 -> RNO2}"
+  ],
+  "Standard JEE major products for suitable alkyl halides. Carbon attack adds one carbon to chain; nitro vs nitrite connectivity differs."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Aryl nucleophilic substitution by benzyne · extension",
+  [],
+  "Strong base removes ortho H and halide, forms benzyne; nucleophile adds to either aryne carbon. Can give regioisomers. Requires suitable adjacent H in classical elimination–addition."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Grignard reagent preparation and incompatibilities",
+  [
+   "\\ce{RX + Mg ->[dry ether] RMgX}"
+  ],
+  "Dry ether coordinates Mg; active H in water, alcohol, acid or terminal alkyne quenches reagent. Direct coupling of ordinary alkyl halides with RMgX is not a general clean reaction."
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Chlorobenzene to phenol conditions",
+  [
+   "\\ce{C6H5Cl ->[NaOH,623 K,300 atm] C6H5ONa ->[H+] C6H5OH}"
+  ],
+  "Unactivated aryl halide needs harsh Dow conditions. Activated o/p nitro haloarene can undergo nucleophilic aromatic substitution much more readily."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Alcohol dehydration versus intermolecular ether formation",
+  [
+   "\\ce{2C2H5OH ->[conc.H2SO4,413 K] C2H5OC2H5 + H2O}",
+   "\\ce{C2H5OH ->[conc.H2SO4,443 K] CH2=CH2 + H2O}"
+  ],
+  "Standard ethanol case. Secondary and tertiary alcohols often favour elimination; temperature alone not universal."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Alcohol oxidation with PCC, Jones and Cu",
+  [
+   "\\ce{RCH2OH ->[PCC] RCHO}",
+   "\\ce{RCH2OH ->[Cr(VI),H2O] RCOOH}",
+   "\\ce{R2CHOH ->[Cu,573 K] R2CO + H2}"
+  ],
+  "Tertiary alcohol lacks carbinol H; ordinary oxidation not clean, hot Cu favours dehydration. Primary on hot Cu yields aldehyde."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Grignard carbonyl carbon accounting",
+  [
+   "\\ce{RMgX + HCHO ->[1.ether][2.H3O+] RCH2OH}",
+   "\\ce{RMgX + CO2 ->[1.ether][2.H3O+] RCOOH}"
+  ],
+  "Formaldehyde primary, other aldehyde secondary, ketone tertiary after workup. CO2 adds one carbon. Esters generally consume two equivalents for tertiary alcohol."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Epoxide opening regiochemistry",
+  [
+   "\\ce{epoxide + RMgX ->[1.ether][2.H3O+] alcohol}"
+  ],
+  "Under basic/nucleophilic conditions attack less substituted epoxide carbon by SN2. Acid-catalysed opening often favours more substituted carbon with carbocation-like character; backside opening."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Alcohol acidity and sodium versus hydroxide",
+  [],
+  "Alcohols evolve H2 with sodium metal; ordinary alcohols not appreciably deprotonated by aqueous NaOH. Phenols react with NaOH but ordinary phenol does not react with NaHCO3 to release CO2."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Phenol acidity and nitro positional effects",
+  [],
+  "Nitro at ortho/para stabilises phenoxide by resonance plus induction; meta mainly induction. Multiple nitro groups strengthen acidity. Solvation and intramolecular H-bonding influence exact order."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Phenol to benzene and quinone",
+  [
+   "\\ce{C6H5OH + Zn ->[\\Delta] C6H6 + ZnO}",
+   "\\ce{phenol ->[oxidation] p-benzoquinone}"
+  ],
+  "Zinc dust removes oxygen; suitable strong oxidation gives quinone, not a general simple oxidation of phenol to ketone."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Phenol substitution reagent control",
+  [
+   "\\ce{PhOH ->[Br2/H2O] 2,4,6-tribromophenol}",
+   "\\ce{PhOH ->[Br2/CS2] o/p-bromophenol}"
+  ],
+  "Aqueous bromine gives white precipitate; controlled nonpolar medium gives mono substitution, often para major."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Williamson ether retrosynthesis",
+  [],
+  "Break target C–O at methyl/primary carbon if possible; use that side as alkyl halide, other as alkoxide/phenoxide. Anisole from phenoxide plus methyl iodide, not bromobenzene plus methoxide."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Ether cleavage of anisole and unsymmetrical ethers",
+  [
+   "\\ce{PhOCH3 + HI -> PhOH + CH3I}"
+  ],
+  "Aryl sp² carbon does not undergo SN2, so attack methyl. For two alkyl groups consider primary SN2 versus tertiary SN1/E1. Excess hot HX only converts cleavable alkyl alcohols further."
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Esterification equilibrium and isotope tracing",
+  [
+   "\\ce{RCOOH + R'OH <=>[H+] RCOOR' + H2O}"
+  ],
+  "In Fischer esterification, alcohol oxygen usually stays in ester alkoxy group; water loss from acid OH plus H after proton exchange. Remove water or excess reactant drives equilibrium."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Carbonyl electrophilicity and steric control",
+  [],
+  "Generally HCHO > aliphatic aldehyde > comparable ketone for nucleophilic addition; electron-withdrawing substituents increase electrophilicity. Conjugation and steric effects can alter order."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Rosenmund, Stephen and DIBAL aldehydes",
+  [
+   "\\ce{RCOCl + H2 ->[Pd/BaSO4] RCHO + HCl}",
+   "\\ce{RCN ->[SnCl2/HCl][H2O] RCHO}",
+   "\\ce{RCOOR' ->[DIBAL-H,-78^\\circ C][H2O] RCHO}"
+  ],
+  "Poisoned Pd stops acid chloride at aldehyde; Stephen hydrolyses iminium salt; controlled low-temperature DIBAL can stop ester reduction. Not universal at excess/warm conditions."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Etard and Gattermann–Koch formylation",
+  [
+   "\\ce{PhCH3 ->[CrO2Cl2][H2O] PhCHO}",
+   "\\ce{C6H6 + CO + HCl ->[AlCl3/CuCl] PhCHO}"
+  ],
+  "Etard oxidises benzylic methyl; Gattermann–Koch formylates aromatic ring under suitable conditions."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Acid derivative reactivity order",
+  [
+   "\\text{acid chloride}>\\text{anhydride}>\\text{ester}\\sim\\text{acid}>\\text{amide}"
+  ],
+  "Approximate nucleophilic acyl substitution trend under suitable conditions, not a universal rate order. Leaving-group ability and activation matter; carboxylate is particularly unreactive."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Acyl substitution mechanism",
+  [],
+  "Nucleophile attacks carbonyl, tetrahedral intermediate collapses and leaving group departs. Aldehyde/ketone usually addition because no suitable leaving group bonded to carbonyl carbon."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "HCN addition and new stereocentre",
+  [
+   "\\ce{RCHO + HCN <=> RCH(OH)CN}"
+  ],
+  "CN− attacks planar carbonyl then protonation. Achiral substrate with unequal R/H often yields racemic cyanohydrin; formaldehyde product achiral."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Imine, oxime and hydrazone identities",
+  [
+   "\\ce{R2CO + H2NOH -> R2C=NOH + H2O}",
+   "\\ce{R2CO + H2NNH2 -> R2C=NNH2 + H2O}"
+  ],
+  "Primary amine gives imine, hydroxylamine oxime, hydrazine hydrazone, semicarbazide semicarbazone. Mild acid promotes dehydration; strong acid protonates nucleophile."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Acetal protection and hydrolysis",
+  [
+   "\\ce{RCHO + 2R'OH <=>[H+] RCH(OR')2 + H2O}"
+  ],
+  "Acetal stable to many bases/nucleophiles; hydrolysed under aqueous acid. Hemiacetal has one OH and one OR on same carbon. Ketal analog from ketone."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Aldol donor and acceptor mapping",
+  [
+   "\\ce{2CH3CHO ->[dil.NaOH] CH3CH(OH)CH2CHO ->[\\Delta] CH3CH=CHCHO + H2O}"
+  ],
+  "Donor alpha carbon bonds to acceptor carbonyl carbon. At least donor has alpha H. Cross aldol with two enolizable partners may form mixtures."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Intramolecular aldol ring size",
+  [],
+  "Locate enolate alpha carbon and other carbonyl carbon; count existing path atoms plus new bond. Five and six membered rings generally favoured. Product beta-hydroxy carbonyl may dehydrate."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Cannizzaro and formaldehyde cross reaction",
+  [
+   "\\ce{2PhCHO + NaOH -> PhCH2OH + PhCOONa}",
+   "\\ce{PhCHO + HCHO + NaOH -> PhCH2OH + HCOONa}"
+  ],
+  "Aldehydes lacking alpha H disproportionate with concentrated base; in common crossed Cannizzaro formaldehyde preferentially oxidised."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Iodoform reaction full stoichiometry",
+  [
+   "\\ce{RCOCH3 + 3I2 + 4NaOH -> RCOONa + CHI3 v + 3NaI + 3H2O}"
+  ],
+  "Methyl ketones and compounds oxidisable to them (CH3CH(OH)R); ethanol and acetaldehyde positive. Methanol and most other primary alcohols negative."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Tollens versus Fehling diagnostic exceptions",
+  [],
+  "Tollens silver mirror: aldehydes, formic acid, reducing sugars, some alpha-hydroxy ketones. Fehling generally aliphatic aldehydes/reducing sugars; aromatic aldehydes usually negative. Terminal alkyne silver acetylide precipitate is not silver mirror."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Acidic and basic carbonyl deoxygenation",
+  [
+   "\\ce{R2CO ->[Zn(Hg)/HCl] R2CH2}",
+   "\\ce{R2CO ->[NH2NH2/KOH,\\Delta] R2CH2}"
+  ],
+  "Clemmensen acidic, Wolff–Kishner strongly basic. Choose compatible with other groups; both replace C=O by CH2, not alcohol."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Carboxylic acid preparation by nitrile hydrolysis",
+  [
+   "\\ce{RCN ->[H3O+,\\Delta] RCOOH}",
+   "\\ce{RX ->[KCN] RCN ->[H3O+] RCOOH}"
+  ],
+  "Adds one carbon to alkyl halide skeleton; acid hydrolysis passes amide; basic hydrolysis produces carboxylate before acidification."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Carboxylic acid reaction with bicarbonate",
+  [
+   "\\ce{RCOOH + NaHCO3 -> RCOONa + CO2 ^ + H2O}"
+  ],
+  "Effervescence diagnostic for sufficiently acidic group. Ordinary alcohols and phenols negative; very strongly acidic substituted phenols can be exceptions."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Acid chloride and ester conversions",
+  [
+   "\\ce{RCOOH + SOCl2 -> RCOCl + SO2 + HCl}",
+   "\\ce{RCOCl + 2NH3 -> RCONH2 + NH4Cl}"
+  ],
+  "Acid chloride activated acyl derivative; alcohol gives ester. Saponification consumes hydroxide stoichiometrically to form carboxylate."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "HVZ alpha halogenation",
+  [
+   "\\ce{RCH2COOH ->[Br2/red P][H2O] RCHBrCOOH}"
+  ],
+  "Requires alpha H; acyl bromide enol reacts then hydrolysis. Alpha-halo acid can be converted to alpha-amino or hydroxy acid."
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Beta-keto acid decarboxylation",
+  [
+   "\\ce{RCOCH2COOH ->[\\Delta] RCOCH3 + CO2}"
+  ],
+  "Six-membered cyclic transition state gives enol then keto. Malonic acid derivatives also readily decarboxylate; ordinary carboxylic acid not necessarily."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Ammonia alkylation and overalkylation",
+  [
+   "\\ce{RX + NH3 -> RNH2 -> R2NH -> R3N -> R4N+}"
+  ],
+  "Excess ammonia favours primary but mixture possible. Primary amine is itself nucleophilic. Gabriel avoids overalkylation for suitable primary halides."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Reduction of nitrile, nitro and amide",
+  [
+   "\\ce{RCN ->[LiAlH4] RCH2NH2}",
+   "\\ce{RNO2 ->[Sn/HCl][NaOH] RNH2}",
+   "\\ce{RCONH2 ->[LiAlH4] RCH2NH2}"
+  ],
+  "Nitrile carbon retained; amide carbonyl carbon retained as CH2. Hofmann bromamide instead removes carbonyl carbon."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Hofmann carbon-count comparison",
+  [
+   "\\ce{RCONH2 + Br2 + 4NaOH -> RNH2 + 2NaBr + Na2CO3 + 2H2O}"
+  ],
+  "Only primary amide in classical reaction. Isocyanate intermediate hydrolyses and loses CO2; migrating group usually retains configuration at migration centre."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Aniline basicity and ring substituents",
+  [],
+  "Aniline weaker than ammonia because lone pair delocalises. Electron donors generally increase, electron withdrawers decrease basicity; ortho substituents may reduce solvation and twist ring/N bond."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Hinsberg structural classification",
+  [
+   "\\ce{RNH2 + PhSO2Cl -> PhSO2NHR}",
+   "\\ce{R2NH + PhSO2Cl -> PhSO2NR2}"
+  ],
+  "Primary sulfonamide has acidic N–H and dissolves in alkali then precipitates on acidification; secondary insoluble in alkali; tertiary no sulfonamide but dissolves in dilute acid."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Nitrous acid products by amine class",
+  [
+   "\\ce{RNH2 + HNO2 -> ROH + N2 + H2O}",
+   "\\ce{R2NH + HNO2 -> R2N-N=O + H2O}"
+  ],
+  "Primary aliphatic gives unstable diazonium and often alcohol/rearranged mixture; methylamine gives methanol. Primary aryl at 0–5°C gives diazonium. Secondary nitrosamine; tertiary aliphatic protonated salt."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Diazotization and temperature",
+  [
+   "\\ce{ArNH2 + NaNO2 + 2HCl -> ArN2+Cl- + NaCl + 2H2O}"
+  ],
+  "Generate nitrous acid in situ at 0–5°C; aryl diazonium stable only under suitable cold conditions. Aliphatic diazonium generally unstable."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Diazonium substitutions reagent map",
+  [
+   "\\ce{ArN2+ ->[CuCl/HCl] ArCl}",
+   "\\ce{ArN2+ ->[CuCN] ArCN}",
+   "\\ce{ArN2+ ->[H3PO2] ArH}"
+  ],
+  "CuBr/HBr gives ArBr, KI gives ArI, HBF4 then heat gives ArF, warm water gives ArOH. Nitrogen loss drives transformations."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Azo coupling position and pH",
+  [
+   "\\ce{ArN2+ + PhOH ->[mild\\ base] p-HOC6H4-N=N-Ar}"
+  ],
+  "Phenoxide activated under mildly alkaline conditions; aniline couples under suitable mildly acidic conditions avoiding complete protonation. Usually para if free, otherwise ortho."
+ ],
+ [
+  "Amines & diazonium salts",
+  "Aniline protection and bromination selectivity",
+  [
+   "\\ce{PhNH2 ->[Ac2O] PhNHCOCH3 ->[Br2] p-BrC6H4NHCOCH3 ->[hydrolysis] p-BrC6H4NH2}"
+  ],
+  "Unprotected aniline with bromine water yields 2,4,6-tribromoaniline. Acetylation moderates ring activation then hydrolysis restores NH2."
+ ],
+ [
+  "Biomolecules",
+  "Monosaccharide classification and carbon number",
+  [],
+  "Aldose vs ketose by open-chain carbonyl, triose/tetrose/pentose/hexose by carbon count. Glucose aldohexose, fructose ketohexose, ribose aldopentose."
+ ],
+ [
+  "Biomolecules",
+  "Glucose Fischer OH sequence",
+  [],
+  "D-glucose C2–C5 OH sequence right-left-right-right. D-mannose C2 epimer (left-left-right-right); D-galactose C4 epimer (right-left-left-right)."
+ ],
+ [
+  "Biomolecules",
+  "D/L designation in sugars",
+  [],
+  "In Fischer projection with carbonyl near top, look at highest-numbered stereocentre: OH right = D, left = L. Not a prediction of optical rotation."
+ ],
+ [
+  "Biomolecules",
+  "Glucose Haworth projection from Fischer",
+  [],
+  "For conventional D-pyranose orientation, Fischer right maps down, left up; C5 CH2OH up. Alpha anomer OH down, beta up. Anomeric carbon is C1 for glucose."
+ ],
+ [
+  "Biomolecules",
+  "Fructose furanose and anomeric carbon",
+  [],
+  "Fructose ring commonly shown as C2–O–C5 five-membered hemiketal in sucrose. C2 is anomeric, not C1. Free fructose exists in several ring forms."
+ ],
+ [
+  "Biomolecules",
+  "Mutarotation and hemiacetal requirement",
+  [
+   "\\alpha\\text{-D-glucose}\\rightleftharpoons\\text{open chain}\\rightleftharpoons\\beta\\text{-D-glucose}"
+  ],
+  "Free anomeric OH allows ring opening. Alpha and beta interconvert through open chain, changing optical rotation toward equilibrium. Acetal glycosides do not readily mutarotate."
+ ],
+ [
+  "Biomolecules",
+  "Glucose structural evidence and reactions",
+  [
+   "\\ce{glucose ->[Br2/H2O] gluconic\\ acid}",
+   "\\ce{glucose ->[HNO3] glucaric\\ acid}"
+  ],
+  "Mild bromine oxidises aldehyde; nitric acid both terminal groups; HI/red P gives n-hexane, supporting unbranched chain. Pentaacetate and cyclic form explain lack of some typical aldehyde tests."
+ ],
+ [
+  "Biomolecules",
+  "Fructose reducing behaviour",
+  [],
+  "Fructose reduces Tollens/Fehling in alkaline medium through enediol isomerisation to aldoses. A ketose is not automatically nonreducing."
+ ],
+ [
+  "Biomolecules",
+  "Sucrose, maltose and lactose linkages",
+  [],
+  "Sucrose alpha-D-glucose(1→2)beta-D-fructose both anomeric centres engaged, nonreducing. Maltose alpha(1→4) glucose-glucose and lactose beta(1→4) galactose-glucose have free anomeric centre, reducing."
+ ],
+ [
+  "Biomolecules",
+  "Invert sugar and hydrolysis",
+  [
+   "\\ce{C12H22O11 + H2O -> C6H12O6 + C6H12O6}"
+  ],
+  "Sucrose gives equimolar glucose and fructose; strongly levorotatory fructose dominates mixture, inversion of optical rotation. Do not infer signs from D/L."
+ ],
+ [
+  "Biomolecules",
+  "Starch, cellulose and glycogen structures",
+  [],
+  "Amylose linear alpha(1→4), amylopectin alpha(1→4) with alpha(1→6) branches, glycogen more highly branched. Cellulose beta(1→4) straight chains and H-bonding; humans lack cellulase."
+ ],
+ [
+  "Biomolecules",
+  "Amino acid side chains and acid-base forms",
+  [
+   "\\ce{H3N+CHRCOOH <=> H3N+CHRCOO- <=> H2NCHRCOO-}"
+  ],
+  "Low pH cation, intermediate zwitterion, high pH anion. Glycine achiral; proline secondary amino group; cysteine thiol."
+ ],
+ [
+  "Biomolecules",
+  "Isoelectric point of acidic and basic amino acids",
+  [
+   "pI=\\tfrac12(pK_{a,i}+pK_{a,j})"
+  ],
+  "Average the two dissociation steps bracketing neutral zwitterion; acidic side chains use lower two pKa, basic side chains higher two in usual cases. Not always average of carboxyl and amino."
+ ],
+ [
+  "Biomolecules",
+  "Peptide sequence counting and water loss",
+  [
+   "N_{\\rm bonds}=n-1,\\quad M_{\\rm peptide}=\\sum M_i-18(n-1)"
+  ],
+  "Linear peptide n residues; cyclic n peptide bonds and n waters. Ordered sequences with repeated residues use n!/(multiplicity factorials) if every permutation allowed."
+ ],
+ [
+  "Biomolecules",
+  "Protein structure and denaturation",
+  [],
+  "Primary sequence peptide bonds; secondary alpha helix/beta sheet backbone H bonds; tertiary 3D fold, disulfide and other interactions; quaternary multiple subunits. Ordinary denaturation disrupts higher structure not peptide sequence."
+ ],
+ [
+  "Biomolecules",
+  "Vitamins and deficiency map",
+  [],
+  "Fat-soluble A,D,E,K; water-soluble B and C. A night blindness, B1 beriberi, B12 pernicious/megaloblastic anaemia, C scurvy, D rickets, K impaired clotting. E antioxidant; deficiency can cause neuromuscular problems."
+ ],
+ [
+  "Biomolecules",
+  "Nucleoside versus nucleotide",
+  [],
+  "Base + sugar = nucleoside; plus phosphate = nucleotide. Purines A,G two rings; pyrimidines C,T,U one. DNA 2-deoxyribose and T, RNA ribose and U."
+ ],
+ [
+  "Biomolecules",
+  "DNA base composition and H-bond calculation",
+  [
+   "A=T,\\quad G=C",
+   "N_{H}=2N_{AT}+3N_{GC}"
+  ],
+  "Double-stranded DNA only; if N base pairs, N_AT+N_GC=N. Antiparallel strands complementary. Single-stranded RNA need not obey Chargaff ratios."
+ ],
+ [
+  "Biomolecules",
+  "DNA phosphodiester and strand direction",
+  [],
+  "3′ OH of one sugar connects via phosphate to 5′ carbon of next. Complementary DNA strands antiparallel; read sequences in specified 5′→3′ direction."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Solvent extraction multiple portions",
+  [
+   "f_{\\rm remaining}=(V_a/(V_a+KV_o))^n"
+  ],
+  "K=Corganic/Caqueous, each fresh organic portion volume Vo, aqueous volume Va constant. For fixed total extractant, multiple smaller extractions generally more effective."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Chromatographic retention factor",
+  [
+   "R_f=d_{\\rm spot}/d_{\\rm solvent\\ front}"
+  ],
+  "Measure both from same pencil baseline; solvent front above spot. Rf is dimensionless and condition-dependent. Strong adsorption often lowers Rf in normal phase."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Fractional distillation and azeotrope limitation",
+  [],
+  "Fractionating column repeated vaporisation-condensation for close boiling liquids; simple for large difference; vacuum for high-boiling thermally sensitive; azeotrope not separated completely by ordinary fractional distillation."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Steam distillation of immiscible liquids",
+  [
+   "P=P_A^\\circ+P_B^\\circ,\\quad m_A/m_B=P_A^\\circ M_A/(P_B^\\circ M_B)"
+  ],
+  "Immiscible steam-volatile organic compound; mixture boils below either pure component boiling point under suitable conditions. Vapour mole ratio equals partial pressure ratio."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Crystallisation solvent choice",
+  [],
+  "High solubility hot, low cold; impurities insoluble or stay dissolved; filter insoluble hot, cool crystallise, wash with cold solvent. Activated charcoal removes some coloured impurities."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Combustion elemental mass fractions",
+  [
+   "\\%C=\\frac{12m_{CO_2}}{44m_s}100",
+   "\\%H=\\frac{2m_{H_2O}}{18m_s}100"
+  ],
+  "Complete combustion and quantitative collection. Oxygen by difference only if all other elements known."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Dumas nitrogen gas correction",
+  [
+   "\\%N=\\frac{28V_{\\rm STP}}{22400m_s}100",
+   "V_{\\rm STP}=V(P-p_{\\rm vap})273.15/(760T)"
+  ],
+  "Volume in mL, pressure mmHg, sample g, traditional 1 atm STP. Correct water vapour only if collected wet."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Kjeldahl nitrogen titration",
+  [
+   "\\%N=1.4NV_{\\rm mL}/m_s"
+  ],
+  "N is normality of net acid neutralised by NH3, sample g. Classical method does not directly estimate nitro, azo, or ring nitrogen in many cases."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Carius halogen and sulphur analysis",
+  [
+   "\\%X=\\frac{M_Xm_{AgX}}{M_{AgX}m_s}100",
+   "\\%S=\\frac{32m_{BaSO_4}}{233m_s}100"
+  ],
+  "Complete conversion to weighed precipitate. F is not determined by this AgX precipitation because AgF soluble."
+ ],
+ [
+  "Purification & elemental analysis",
+  "Phosphorus gravimetric analysis",
+  [
+   "\\%P=\\frac{62m_{Mg_2P_2O_7}}{222m_s}100"
+  ],
+  "If phosphorus measured as magnesium pyrophosphate. For other weighed compounds calculate phosphorus mass fraction from its stoichiometry."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Lassaigne fusion and nitrogen–sulphur interference",
+  [
+   "\\ce{Na + C + N -> NaCN}",
+   "\\ce{2Na + S -> Na2S}",
+   "\\ce{Na + C + N + S -> NaSCN}"
+  ],
+  "Fusion converts covalent elements to ions. Both N and S may form thiocyanate giving blood-red Fe³⁺ complex; excess sodium can convert SCN− to CN− and S²−."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Prussian blue test and sulphide colours",
+  [],
+  "Nitrogen: sodium extract with FeSO4, boil then acidify/oxidise gives Prussian blue. Sulphide: sodium nitroprusside violet; lead acetate black PbS. No colour alone without proper reagents."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Halogen test pretreatment and ammonia solubility",
+  [],
+  "Boil sodium extract with dilute HNO3 before AgNO3 to remove CN−/S²− interference. AgCl white soluble dilute NH3; AgBr pale yellow soluble concentrated NH3; AgI yellow insoluble NH3."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Alcohol ceric ammonium nitrate and Lucas tests",
+  [],
+  "CAN gives red complex with many alcohols, not universal identification. Lucas ZnCl2/HCl turbidity: tertiary immediate, secondary minutes, ordinary primary slow at room temp; allylic/benzylic exceptions."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Phenol ferric chloride and bromine water",
+  [],
+  "Many phenols give coloured Fe³⁺ complex; enols can also respond. Phenol gives white 2,4,6-tribromophenol with bromine water. Distinguish from alkene bromine decolourisation."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Carbonyl 2,4-DNP and aldehyde discrimination",
+  [],
+  "2,4-DNPH gives yellow/orange precipitate for many aldehydes and ketones, not ordinary acids/esters. Follow with Tollens or Schiff and iodoform where relevant."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Carbohydrate Molisch, Benedict and iodine",
+  [],
+  "Molisch violet interface for carbohydrates; Benedict brick-red precipitate for reducing sugars; iodine blue-black with starch (amylose complex). Sucrose negative before hydrolysis."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Protein biuret and ninhydrin tests",
+  [],
+  "Biuret violet with compounds containing enough peptide bonds (typically at least two); ninhydrin purple with most alpha amino acids, proline yellow. Xanthoproteic yellow/orange for aromatic amino acid residues."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Functional group test decision sequence",
+  [],
+  "First acidic bicarbonate test, then carbonyl DNPH, then aldehyde test and iodoform. Phenol FeCl3 and bromine; primary amine carbylamine; unsaturation bromine/KMnO4 can have false positives. Use complementary tests."
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Organic preparation principles",
+  [],
+  "Acetanilide by aniline acetylation; p-nitroacetanilide by controlled nitration; aniline yellow azo dye by diazotization and coupling; iodoform by haloform. Distinguish reagent role and purification."
  ]
 ];
 
 const organicDiagrams = {
  "Alkanes, alkenes & alkynes": [
-  [
-   "Hydrogenation stereochemistry (CAR / TAC rule)",
-   "Cis/Trans × Syn/Anti Stereochemistry Matrix",
-   "hc_stereo",
-   "Cis + Syn → Erythro; Cis + Anti → Threo; Trans + Syn → Threo; Trans + Anti → Erythro.",
-   "What stereoisomer forms when a trans-alkene undergoes anti-addition (e.g., Br₂/CCl₄)?",
-   "<rect x=\"14\" y=\"14\" width=\"312\" height=\"136\" rx=\"9\" class=\"fill-soft\"/><line x1=\"14\" y1=\"46\" x2=\"326\" y2=\"46\"/><line x1=\"118\" y1=\"14\" x2=\"118\" y2=\"150\"/><line x1=\"222\" y1=\"14\" x2=\"222\" y2=\"150\"/><line x1=\"14\" y1=\"98\" x2=\"326\" y2=\"98\" class=\"dash\"/><text x=\"66\" y=\"34\" text-anchor=\"middle\" style=\"font-size:11px\">Alkene</text><text x=\"170\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10px\">Syn (H₂/OsO₄)</text><text x=\"274\" y=\"34\" text-anchor=\"middle\" style=\"font-size:9.5px\">Anti (Br₂/mCPBA)</text><text x=\"66\" y=\"76\" text-anchor=\"middle\" style=\"font-size:11px\">Cis (+)</text><rect x=\"128\" y=\"56\" width=\"84\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"170\" y=\"75\" text-anchor=\"middle\" style=\"font-size:10.5px\">Erythro (+)</text><rect x=\"232\" y=\"56\" width=\"84\" height=\"30\" rx=\"6\" class=\"fill-warn\"/><text x=\"274\" y=\"75\" text-anchor=\"middle\" style=\"font-size:10.5px\">Threo (−)</text><text x=\"66\" y=\"128\" text-anchor=\"middle\" style=\"font-size:11px\">Trans (−)</text><rect x=\"128\" y=\"108\" width=\"84\" height=\"30\" rx=\"6\" class=\"fill-warn\"/><text x=\"170\" y=\"127\" text-anchor=\"middle\" style=\"font-size:10.5px\">Threo (−)</text><rect x=\"232\" y=\"108\" width=\"84\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"274\" y=\"127\" text-anchor=\"middle\" style=\"font-size:10.5px\">Erythro (+)</text>"
-  ],
   [
    "E2 anti-periplanar, Zaitsev vs Hofmann & E1cB",
    "E2 Base & Leaving Group Decision Tree",
@@ -528,6 +1621,70 @@ const organicDiagrams = {
    "Na/liq. NH₃ gives parallel 1,4-cyclohexadiene: EDG stays ON the double bond (stabilises); EWG stays AWAY from the double bond (destabilises).",
    "In Birch reduction of benzoic acid vs anisole, where does the substituent sit relative to the two C=C bonds?",
    "<rect x=\"12\" y=\"16\" width=\"150\" height=\"134\" rx=\"8\" class=\"fill-soft\"/><text x=\"87\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10.5px\">EDG (−OMe, −Me)</text><polygon points=\"87,52 110,65 110,95 87,108 64,95 64,65\" class=\"fill-soft\"/><line x1=\"68\" y1=\"68\" x2=\"68\" y2=\"92\" class=\"accent\"/><line x1=\"106\" y1=\"68\" x2=\"106\" y2=\"92\" class=\"accent\"/><line x1=\"110\" y1=\"65\" x2=\"128\" y2=\"57\"/><text x=\"142\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9.5px\">EDG</text><text x=\"87\" y=\"132\" text-anchor=\"middle\" style=\"font-size:9.5px\">ON double bond</text><rect x=\"178\" y=\"16\" width=\"150\" height=\"134\" rx=\"8\" class=\"fill-warn\"/><text x=\"253\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10.5px\">EWG (−COOH, −CN)</text><polygon points=\"253,52 276,65 276,95 253,108 230,95 230,65\" class=\"fill-soft\"/><line x1=\"234\" y1=\"68\" x2=\"234\" y2=\"92\" class=\"accent\"/><line x1=\"272\" y1=\"68\" x2=\"272\" y2=\"92\" class=\"accent\"/><line x1=\"253\" y1=\"52\" x2=\"253\" y2=\"39\"/><text x=\"294\" y=\"52\" text-anchor=\"middle\" style=\"font-size:9px\">EWG (sp³)</text><text x=\"253\" y=\"132\" text-anchor=\"middle\" style=\"font-size:9.5px\">AWAY from C=C</text>"
+  ],
+  [
+   "Radical chain initiation propagation termination",
+   "Radical chain loop",
+   "hc_radical",
+   "Propagation consumes and regenerates Cl radical.",
+   "Which steps regenerate the chain carrier?",
+   "<text x=\"170\" y=\"22\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">Cl₂ → 2Cl• (light)</text><rect x=\"20\" y=\"50\" width=\"128\" height=\"44\" rx=\"6\" class=\"fill-soft\"/><text x=\"84\" y=\"67\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">Cl• + RH</text><text x=\"84\" y=\"84\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">R• + HCl</text><rect x=\"192\" y=\"50\" width=\"128\" height=\"44\" rx=\"6\" class=\"fill-soft\"/><text x=\"256\" y=\"67\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">R• + Cl₂</text><text x=\"256\" y=\"84\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">RCl + Cl•</text><path d=\"M148 72L192 72\" class=\"accent\"/><path d=\"M185.8569220667674 75.35597877022943L192 72L185.8569220667674 68.64402122977057\" class=\"accent\"/><path d=\"M256 95Q170 153 84 95\" class=\"accent\"/><text x=\"170\" y=\"146\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">chain repeats</text>"
+  ],
+  [
+   "Hydroboration oxidation and stereochemistry",
+   "Hydroboration product mapping",
+   "hc_hbo_new",
+   "OH goes to terminal carbon of propene; addition syn.",
+   "Which carbon carries OH?",
+   "<text x=\"76\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃CH=CH₂</text><path d=\"M130 72L210 72\" class=\"accent\"/><path d=\"M203.8569220667674 75.35597877022943L210 72L203.8569220667674 68.64402122977057\" class=\"accent\"/><text x=\"170\" y=\"55\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">BH₃; H₂O₂/OH⁻</text><text x=\"265\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃CH₂CH₂OH</text><text x=\"170\" y=\"125\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">anti-Markovnikov · no rearrangement</text>"
+  ],
+  [
+   "HBr radical anti-Markovnikov mechanism",
+   "Peroxide effect",
+   "hc_peroxide",
+   "Br radical adds to produce more stable carbon radical.",
+   "Why does Br attach to terminal carbon?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃CH=CH₂</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Br•</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃ĊHCH₂Br</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">carbon radical</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">HBr</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃CH₂CH₂Br</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">HBr</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">regenerates</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Br•</text>"
+  ],
+  [
+   "Ozonolysis inverse reconstruction",
+   "Rejoin carbonyl fragments",
+   "hc_ozone",
+   "Two acetaldehyde molecules indicate but-2-ene.",
+   "Reconstruct alkene from two CH₃CHO.",
+   "<text x=\"76\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃CH=CHCH₃</text><path d=\"M130 72L210 72\" class=\"accent\"/><path d=\"M203.8569220667674 75.35597877022943L210 72L203.8569220667674 68.64402122977057\" class=\"accent\"/><text x=\"170\" y=\"55\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">O₃; Zn/H₂O</text><text x=\"265\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">2 CH₃CHO</text><text x=\"170\" y=\"125\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">reverse: replace C=O with C=C</text>"
+  ],
+  [
+   "Oxidative cleavage of alkene by hot permanganate",
+   "Carbon with 0, 1 or 2 attached H",
+   "hc_oxidative",
+   "0 H → ketone; 1 H → acid; terminal CH₂ → CO₂.",
+   "Predict products from CH₂=C(CH₃)₂.",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R₂C=</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">hot KMnO₄</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R₂C=O</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCH=</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">hot KMnO₄</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCOOH</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₂=</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">vigorous</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CO₂</text>"
+  ],
+  [
+   "Alkyne hydration regioselectivity",
+   "Terminal alkyne: ketone versus aldehyde",
+   "hc_alkyne",
+   "Hg²⁺ route methyl ketone; bulky borane aldehyde.",
+   "Which gives propanal from propyne?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃C≡CH</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Hg²⁺ / H₂O</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃COCH₃</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃C≡CH</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">1.R₂BH 2.[O]</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃CH₂CHO</text>"
+  ],
+  [
+   "Diels–Alder cycloaddition · extension",
+   "Diels–Alder bond construction",
+   "hc_da",
+   "Two new σ bonds form at diene ends, one π remains.",
+   "Why must the diene be s-cis?",
+   "<path d=\"M40 30L82 55V100L40 125M45 25L87 50M87 105L45 130\" class=\"\"/><path d=\"M117 51L117 104\" class=\"\"/><path d=\"M123 51L123 104\" class=\"\"/><path d=\"M148 78L205 78\" class=\"accent\"/><path d=\"M198.8569220667674 81.35597877022943L205 78L198.8569220667674 74.64402122977057\" class=\"accent\"/><polygon points=\"315,78 292.5,116.97114317029974 247.5,116.97114317029974 225,78 247.49999999999997,39.028856829700274 292.5,39.02885682970026\"/><path d=\"M246 42L294 42\" class=\"\"/><text x=\"80\" y=\"150\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">s-cis diene + alkene</text><text x=\"270\" y=\"150\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">cyclohexene</text>"
+  ],
+  [
+   "Epoxidation and anti diol formation",
+   "Epoxide opening",
+   "hc_epoxide",
+   "Epoxide formation retains alkene relative geometry; opening is backside.",
+   "Which step produces anti diol?",
+   "<text x=\"53\" y=\"75\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">C=C</text><path d=\"M75 70L124 70\" class=\"accent\"/><path d=\"M117.8569220667674 73.35597877022943L124 70L117.8569220667674 66.64402122977057\" class=\"accent\"/><text x=\"98\" y=\"48\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">mCPBA</text><path d=\"M139 88L170 46L201 88Z\" class=\"\"/><text x=\"170\" y=\"42\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">O</text><path d=\"M207 70L255 70\" class=\"accent\"/><path d=\"M248.8569220667674 73.35597877022943L255 70L248.8569220667674 66.64402122977057\" class=\"accent\"/><text x=\"230\" y=\"48\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H₃O⁺</text><path d=\"M266 83L310 83\" class=\"\"/><path d=\"M270 83L258 38L271 39Z\" class=\"accent\"/><path d=\"M306 83L318 125\" class=\"dash\"/><text x=\"260\" y=\"31\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"320\" y=\"141\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text>"
   ]
  ],
  "Haloalkanes & haloarenes": [
@@ -540,14 +1697,6 @@ const organicDiagrams = {
    "<rect x=\"12\" y=\"16\" width=\"150\" height=\"134\" rx=\"8\" class=\"fill-soft\"/><text x=\"87\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10.5px\">Polar Protic (PPS)</text><circle cx=\"87\" cy=\"76\" r=\"14\" class=\"fill-warn\"/><text x=\"87\" y=\"80\" text-anchor=\"middle\" style=\"font-size:11px\">F⁻</text><circle cx=\"87\" cy=\"76\" r=\"28\" class=\"dash\"/><text x=\"87\" y=\"46\" text-anchor=\"middle\" style=\"font-size:8.5px\">H-bond cage</text><text x=\"87\" y=\"122\" text-anchor=\"middle\" style=\"font-size:10px\">I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; F⁻</text><text x=\"87\" y=\"138\" text-anchor=\"middle\" style=\"font-size:8.5px\">H₂O, ROH, RCOOH</text><rect x=\"178\" y=\"16\" width=\"150\" height=\"134\" rx=\"8\" class=\"fill-warn\"/><text x=\"253\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10.5px\">Polar Aprotic (PAS)</text><circle cx=\"253\" cy=\"76\" r=\"14\" class=\"fill-soft\"/><text x=\"253\" y=\"80\" text-anchor=\"middle\" style=\"font-size:11px\">F⁻</text><text x=\"253\" y=\"52\" text-anchor=\"middle\" style=\"font-size:9px\">Naked anion!</text><text x=\"253\" y=\"122\" text-anchor=\"middle\" style=\"font-size:10px\">F⁻ &gt; Cl⁻ &gt; Br⁻ &gt; I⁻</text><text x=\"253\" y=\"138\" text-anchor=\"middle\" style=\"font-size:8.5px\">DMF, DMSO, HMPA</text>"
   ],
   [
-   "Sₙ2 transition state & α-EWG acceleration",
-   "Sₙ2 Pentacoordinate TS (Walden Inversion)",
-   "hh_sn2_ts",
-   "Backside Nu⁻ attack forms a 10-electron sp² pentacoordinate TS; α-EWG stabilises this electron-rich TS and accelerates Sₙ2.",
-   "How does an α-carbonyl or phenyl group affect the Sₙ2 transition state?",
-   "<text x=\"32\" y=\"84\" text-anchor=\"middle\" style=\"font-size:11px\">Nu⁻</text><line x1=\"48\" y1=\"80\" x2=\"96\" y2=\"80\" class=\"accent\"/><polygon points=\"96.0,80.0 89.4,83.5 89.4,76.5\" class=\"head\"/><rect x=\"100\" y=\"32\" width=\"136\" height=\"96\" rx=\"9\" class=\"fill-soft\"/><line x1=\"120\" y1=\"80\" x2=\"160\" y2=\"80\" class=\"accent-dash\"/><line x1=\"176\" y1=\"80\" x2=\"216\" y2=\"80\" class=\"accent-dash\"/><line x1=\"168\" y1=\"48\" x2=\"168\" y2=\"112\"/><text x=\"168\" y=\"84\" text-anchor=\"middle\" style=\"font-size:12px\">C</text><text x=\"114\" y=\"74\" text-anchor=\"middle\" style=\"font-size:9.5px\">Nuδ⁻</text><text x=\"222\" y=\"74\" text-anchor=\"middle\" style=\"font-size:9.5px\">Xδ⁻</text><text x=\"168\" y=\"44\" text-anchor=\"middle\" style=\"font-size:9.5px\">sp² TS</text><text x=\"168\" y=\"122\" text-anchor=\"middle\" style=\"font-size:8.5px\">10 e⁻ (EWG helps)</text><line x1=\"240\" y1=\"80\" x2=\"276\" y2=\"80\" class=\"accent\"/><polygon points=\"276.0,80.0 269.4,83.5 269.4,76.5\" class=\"head\"/><text x=\"306\" y=\"76\" text-anchor=\"middle\" style=\"font-size:10px\">Walden</text><text x=\"306\" y=\"90\" text-anchor=\"middle\" style=\"font-size:9.5px\">Inversion</text>"
-  ],
-  [
    "Darzen's process (Sₙi retention vs pyridine Sₙ2 inversion)",
    "Darzen's SOCl₂: Retention (Sₙi) vs Inversion (Pyridine)",
    "hh_darzen",
@@ -556,47 +1705,55 @@ const organicDiagrams = {
    "<rect x=\"10\" y=\"60\" width=\"76\" height=\"42\" rx=\"7\" class=\"fill-soft\"/><text x=\"48\" y=\"78\" text-anchor=\"middle\" style=\"font-size:11px\">R–OH</text><text x=\"48\" y=\"93\" text-anchor=\"middle\" style=\"font-size:9.5px\">+ SOCl₂</text><line x1=\"86\" y1=\"72\" x2=\"132\" y2=\"40\" class=\"accent\"/><polygon points=\"132.0,40.0 128.6,46.7 124.6,40.9\" class=\"head\"/><line x1=\"86\" y1=\"88\" x2=\"132\" y2=\"122\" class=\"accent\"/><polygon points=\"132.0,122.0 124.6,120.9 128.8,115.2\" class=\"head\"/><rect x=\"134\" y=\"16\" width=\"194\" height=\"52\" rx=\"8\" class=\"fill-soft\"/><text x=\"231\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10px\">No base → 4-MCTS (Sₙi)</text><text x=\"231\" y=\"50\" text-anchor=\"middle\" style=\"font-size:9.5px\">100% RETENTION + SO₂↑</text><rect x=\"134\" y=\"96\" width=\"194\" height=\"52\" rx=\"8\" class=\"fill-warn\"/><text x=\"231\" y=\"114\" text-anchor=\"middle\" style=\"font-size:10px\">+ Pyridine → Free Cl⁻ (Sₙ2)</text><text x=\"231\" y=\"130\" text-anchor=\"middle\" style=\"font-size:9.5px\">100% INVERSION</text>"
   ],
   [
-   "Neighbouring Group Participation (Sₙ-NGP)",
-   "Sₙ-NGP Double Inversion = 100% Retention",
-   "hh_ngp",
-   "Anti internal nucleophile kicks out LG (1st inversion → cyclic intermediate), then external Nu opens ring (2nd inversion → net retention).",
-   "Why does an anti β-thioether or carboxylate group give 100% retention and faster hydrolysis?",
-   "<rect x=\"12\" y=\"48\" width=\"78\" height=\"62\" rx=\"8\" class=\"fill-soft\"/><text x=\"51\" y=\"70\" text-anchor=\"middle\" style=\"font-size:9.5px\">Nu(int) anti</text><text x=\"51\" y=\"86\" text-anchor=\"middle\" style=\"font-size:9.5px\">to LG</text><text x=\"51\" y=\"100\" text-anchor=\"middle\" style=\"font-size:8.5px\">(Step 1)</text><line x1=\"90\" y1=\"79\" x2=\"126\" y2=\"79\" class=\"accent\"/><polygon points=\"126.0,79.0 119.4,82.5 119.4,75.5\" class=\"head\"/><text x=\"108\" y=\"70\" text-anchor=\"middle\" style=\"font-size:8.5px\">Inv 1</text><rect x=\"128\" y=\"42\" width=\"86\" height=\"74\" rx=\"8\" class=\"fill-warn\"/><text x=\"171\" y=\"66\" text-anchor=\"middle\" style=\"font-size:10.5px\">Cyclic</text><text x=\"171\" y=\"82\" text-anchor=\"middle\" style=\"font-size:10px\">3-ring</text><text x=\"171\" y=\"98\" text-anchor=\"middle\" style=\"font-size:9px\">Intermed.</text><line x1=\"214\" y1=\"79\" x2=\"250\" y2=\"79\" class=\"accent\"/><polygon points=\"250.0,79.0 243.4,82.5 243.4,75.5\" class=\"head\"/><text x=\"232\" y=\"70\" text-anchor=\"middle\" style=\"font-size:8.5px\">Inv 2</text><rect x=\"252\" y=\"48\" width=\"78\" height=\"62\" rx=\"8\" class=\"fill-soft\"/><text x=\"291\" y=\"72\" text-anchor=\"middle\" style=\"font-size:11px\">100%</text><text x=\"291\" y=\"88\" text-anchor=\"middle\" style=\"font-size:10px\">Retention</text><text x=\"291\" y=\"102\" text-anchor=\"middle\" style=\"font-size:8.5px\">(Fast!)</text>"
+   "SN2 backside substitution decision",
+   "SN2 inversion geometry",
+   "hh_sn2_new",
+   "Incoming nucleophile attacks opposite leaving group.",
+   "Why is neopentyl slow?",
+   "<text x=\"33\" y=\"75\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">Nu⁻</text><path d=\"M52 71L94 71\" class=\"accent\"/><path d=\"M87.8569220667674 74.35597877022943L94 71L87.8569220667674 67.64402122977057\" class=\"accent\"/><text x=\"112\" y=\"76\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">C</text><path d=\"M122 71L149 71\" class=\"\"/><text x=\"161\" y=\"75\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">X</text><path d=\"M110 64L89 27L101 28Z\" class=\"\"/><path d=\"M110 81L91 120\" class=\"dash\"/><path d=\"M110 76L143 108\" class=\"\"/><path d=\"M177 75L211 75\" class=\"accent\"/><path d=\"M204.8569220667674 78.35597877022943L211 75L204.8569220667674 71.64402122977057\" class=\"accent\"/><text x=\"260\" y=\"76\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">C</text><path d=\"M247 71L221 71\" class=\"\"/><text x=\"213\" y=\"65\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Nu</text><path d=\"M264 65L291 27L282 26Z\" class=\"\"/><path d=\"M264 81L291 120\" class=\"dash\"/><path d=\"M264 76L231 109\" class=\"\"/><text x=\"170\" y=\"146\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">backside → inversion</text>"
   ],
   [
-   "Sₙ2-Ar (Meisenheimer complex) & halogen reactivity order",
-   "Sₙ2-Ar Meisenheimer Complex & Ar-F Fastest",
-   "hh_sn2ar",
-   "Negative charge delocalises onto o/p-EWG (−NO₂); Step 1 (Nu attack) is RDS so Ar-F (−I strongest) reacts fastest.",
-   "Why is Ar-F faster than Ar-I in Sₙ2-Ar despite C–F being the strongest bond?",
-   "<polygon points=\"52.0,56.0 69.3,66.0 69.3,86.0 52.0,96.0 34.7,86.0 34.7,66.0\" class=\"fill-soft\"/><circle cx=\"52\" cy=\"76\" r=\"11.2\"/><line x1=\"52\" y1=\"56\" x2=\"52\" y2=\"38\"/><text x=\"52\" y=\"32\" text-anchor=\"middle\" style=\"font-size:9.5px\">F (best −I)</text><text x=\"52\" y=\"114\" text-anchor=\"middle\" style=\"font-size:9.5px\">o/p-NO₂</text><line x1=\"82\" y1=\"76\" x2=\"122\" y2=\"76\" class=\"accent\"/><polygon points=\"122.0,76.0 115.4,79.5 115.4,72.5\" class=\"head\"/><text x=\"102\" y=\"66\" text-anchor=\"middle\" style=\"font-size:9px\">Nu⁻ RDS</text><rect x=\"126\" y=\"36\" width=\"98\" height=\"82\" rx=\"8\" class=\"fill-warn\"/><polygon points=\"175.0,59.0 189.7,67.5 189.7,84.5 175.0,93.0 160.3,84.5 160.3,67.5\" class=\"fill-soft\"/><circle cx=\"175\" cy=\"76\" r=\"9.5\"/><text x=\"175\" y=\"51\" text-anchor=\"middle\" style=\"font-size:9px\">Nu / F</text><text x=\"175\" y=\"108\" text-anchor=\"middle\" style=\"font-size:8.5px\">Meisenheimer (−)</text><line x1=\"224\" y1=\"76\" x2=\"258\" y2=\"76\" class=\"accent\"/><polygon points=\"258.0,76.0 251.4,79.5 251.4,72.5\" class=\"head\"/><text x=\"241\" y=\"66\" text-anchor=\"middle\" style=\"font-size:9px\">−F⁻</text><rect x=\"260\" y=\"44\" width=\"70\" height=\"64\" rx=\"8\" class=\"fill-soft\"/><text x=\"295\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10.5px\">Ar–Nu</text><text x=\"295\" y=\"88\" text-anchor=\"middle\" style=\"font-size:9px\">F&gt;Cl&gt;Br&gt;I</text>"
+   "SN1 kinetic and stereochemical limits",
+   "SN1 planar intermediate",
+   "hh_sn1_new",
+   "Planar carbocation accessible from both faces; ion pairs may bias attack.",
+   "Does SN1 always give equal enantiomers?",
+   "<text x=\"50\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">R₃C–X</text><path d=\"M90 72L128 72\" class=\"accent\"/><path d=\"M121.8569220667674 75.35597877022943L128 72L121.8569220667674 68.64402122977057\" class=\"accent\"/><text x=\"169\" y=\"76\" text-anchor=\"middle\" style=\"font-size:15px\" fill=\"currentColor\" stroke=\"none\">C⁺</text><path d=\"M164 65L147 34\" class=\"\"/><path d=\"M163 83L136 112\" class=\"\"/><path d=\"M180 72L210 72\" class=\"\"/><path d=\"M169 17L169 55\" class=\"accent\"/><path d=\"M165.64402122977057 48.85692206676739L169 55L172.35597877022943 48.85692206676739\" class=\"accent\"/><path d=\"M169 144L169 91\" class=\"accent\"/><path d=\"M172.35597877022943 97.1430779332326L169 91L165.64402122977057 97.1430779332326\" class=\"accent\"/><text x=\"238\" y=\"30\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Nu from either face</text><text x=\"170\" y=\"158\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">planar intermediate</text>"
+  ],
+  [
+   "E2 stereochemistry on a chair",
+   "Trans-diaxial E2",
+   "hh_e2_chair",
+   "Leaving group and adjacent beta H must be anti-periplanar.",
+   "If leaving group is equatorial, what must happen first?",
+   "<path d=\"M55 91L105 58L156 79L225 39L183 108L110 116Z\" class=\"\"/><path d=\"M225 39L225 10\" class=\"\"/><text x=\"225\" y=\"9\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">X</text><path d=\"M156 79L156 133\" class=\"\"/><text x=\"156\" y=\"146\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">Hβ</text><path d=\"M156 79L225 39\" class=\"accent\"/><text x=\"276\" y=\"92\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">anti axial</text>"
+  ],
+  [
+   "Substitution and elimination competition",
+   "Substrate/base decision map",
+   "hh_decision_new",
+   "Tertiary strong base E2, primary small nucleophile SN2.",
+   "What does a bulky base tend to favour?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">1° RX</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">small Nu⁻</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">SN2</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">3° RX</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">strong base</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">E2</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">3° RX</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">weak Nu / solvent</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">SN1/E1</text>"
+  ],
+  [
+   "Cyanide and nitrite ambident products",
+   "Ambident nucleophiles",
+   "hh_ambident",
+   "KCN C-bonded nitrile, AgCN N-bonded isocyanide.",
+   "Which reagent lengthens carbon skeleton by one?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RX</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">KCN</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R–C≡N</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RX</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">AgCN</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R–N≡C</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RX</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">AgNO₂</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R–NO₂</text>"
+  ],
+  [
+   "Aryl nucleophilic substitution by benzyne · extension",
+   "Benzyne intermediate",
+   "hh_benzyne",
+   "Eliminate adjacent H and X; attack can give two sites.",
+   "Why is an ortho H needed?",
+   "<polygon points=\"98,76 80.5,106.31088913245534 45.50000000000001,106.31088913245536 28,76 45.499999999999986,45.689110867544656 80.5,45.68911086754465\"/><circle cx=\"63\" cy=\"76\" r=\"18.55\" class=\"\"/><path d=\"M98 76L117 76\" class=\"\"/><text x=\"125\" y=\"80\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">X</text><path d=\"M80 46L91 30\" class=\"\"/><text x=\"94\" y=\"24\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M133 75L201 75\" class=\"accent\"/><path d=\"M194.8569220667674 78.35597877022943L201 75L194.8569220667674 71.64402122977057\" class=\"accent\"/><polygon points=\"303,76 283,110.64101615137754 243,110.64101615137756 223,76 242.99999999999997,41.358983848622465 283,41.35898384862246\"/><path d=\"M283 42L303 76M279 46L298 76\" class=\"accent\"/><text x=\"170\" y=\"58\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">strong base</text><text x=\"263\" y=\"143\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">aryne</text>"
   ]
  ],
  "Alcohols, phenols & ethers": [
-  [
-   "Reducing agents selectivity (LAH, SBH, DIBAL-H, B₂H₆)",
-   "Reducing Agents Selectivity Matrix",
-   "ape_red",
-   "LAH reduces almost all carbonyls/esters/acids; SBH reduces only aldehydes, ketones, RCOCl, imines; DIBAL-H prefers ester > acid; B₂H₆ prefers acid > ester.",
-   "How do 1 eq. DIBAL-H and 1 eq. B₂H₆-THF differ on a molecule with both −COOH and −COOR?",
-   "<rect x=\"10\" y=\"14\" width=\"320\" height=\"138\" rx=\"8\" class=\"fill-soft\"/><line x1=\"10\" y1=\"44\" x2=\"330\" y2=\"44\"/><line x1=\"10\" y1=\"78\" x2=\"330\" y2=\"78\" class=\"dash\"/><line x1=\"10\" y1=\"112\" x2=\"330\" y2=\"112\" class=\"dash\"/><line x1=\"94\" y1=\"14\" x2=\"94\" y2=\"152\"/><text x=\"52\" y=\"33\" text-anchor=\"middle\" style=\"font-size:10px\">Reagent</text><text x=\"212\" y=\"33\" text-anchor=\"middle\" style=\"font-size:10px\">Selective Target (1 eq.)</text><text x=\"52\" y=\"65\" text-anchor=\"middle\" style=\"font-size:10.5px\">LiAlH₄</text><text x=\"212\" y=\"65\" text-anchor=\"middle\" style=\"font-size:9.5px\">All C=O, RCOOH, RCOOR', RCN (not C=C)</text><text x=\"52\" y=\"99\" text-anchor=\"middle\" style=\"font-size:10.5px\">NaBH₄</text><text x=\"212\" y=\"99\" text-anchor=\"middle\" style=\"font-size:9.5px\">ONLY RCHO, R₂CO, RCOCl, Imine</text><text x=\"52\" y=\"134\" text-anchor=\"middle\" style=\"font-size:9.5px\">DIBAL / B₂H₆</text><text x=\"212\" y=\"128\" text-anchor=\"middle\" style=\"font-size:9px\">DIBAL-H: Ester &gt; Acid (→ RCHO)</text><text x=\"212\" y=\"143\" text-anchor=\"middle\" style=\"font-size:9px\">B₂H₆-THF: Acid &gt; Ester (→ RCH₂OH)</text>"
-  ],
-  [
-   "Grignard moles consumed & hard/soft conjugate addition",
-   "Hard (1,2) vs Soft (1,4) Addition on Enone",
-   "ape_hard_soft",
-   "RMgX is a hard nucleophile (1,2-attack on C=O); R₂CuLi or RMgX/CuX is a soft nucleophile (1,4-conjugate attack on C=C).",
-   "Which reagent gives 1,4-conjugate addition on cyclohex-2-en-1-one instead of 1,2-alcohol?",
-   "<rect x=\"10\" y=\"56\" width=\"86\" height=\"48\" rx=\"8\" class=\"fill-soft\"/><text x=\"53\" y=\"76\" text-anchor=\"middle\" style=\"font-size:11px\">C=C–C=O</text><text x=\"53\" y=\"93\" text-anchor=\"middle\" style=\"font-size:9px\">Soft / Hard</text><line x1=\"96\" y1=\"70\" x2=\"142\" y2=\"38\" class=\"accent\"/><polygon points=\"142.0,38.0 138.6,44.7 134.6,38.9\" class=\"head\"/><line x1=\"96\" y1=\"90\" x2=\"142\" y2=\"122\" class=\"accent\"/><polygon points=\"142.0,122.0 134.6,121.1 138.6,115.3\" class=\"head\"/><rect x=\"144\" y=\"16\" width=\"184\" height=\"52\" rx=\"8\" class=\"fill-soft\"/><text x=\"236\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10px\">RMgX (Hard Nu⁻)</text><text x=\"236\" y=\"51\" text-anchor=\"middle\" style=\"font-size:9.5px\">1,2-Addition at C=O (Alcohol)</text><rect x=\"144\" y=\"96\" width=\"184\" height=\"52\" rx=\"8\" class=\"fill-warn\"/><text x=\"236\" y=\"114\" text-anchor=\"middle\" style=\"font-size:10px\">R₂CuLi or RMgX / CuX (Soft)</text><text x=\"236\" y=\"131\" text-anchor=\"middle\" style=\"font-size:9.5px\">1,4-Conjugate at C=C (Ketone)</text>"
-  ],
-  [
-   "Ether cleavage cases (Sₙ1 vs Sₙ2, cold vs hot HI)",
-   "Ether Cleavage by HI (Sₙ1 vs Sₙ2 Map)",
-   "ape_ether_hi",
-   "Protonated ether cleaves by Sₙ1 if a 3°/allyl/benzyl cation can form (I⁻ to stable C⁺); otherwise by Sₙ2 (I⁻ to less crowded C).",
-   "What are the products of tert-butyl methyl ether + cold HI vs ethyl methyl ether + cold HI?",
-   "<rect x=\"10\" y=\"58\" width=\"74\" height=\"44\" rx=\"7\" class=\"fill-soft\"/><text x=\"47\" y=\"77\" text-anchor=\"middle\" style=\"font-size:10.5px\">R–O–R'</text><text x=\"47\" y=\"92\" text-anchor=\"middle\" style=\"font-size:9.5px\">+ Cold HI</text><line x1=\"84\" y1=\"70\" x2=\"128\" y2=\"38\" class=\"accent\"/><polygon points=\"128.0,38.0 124.7,44.8 120.6,39.0\" class=\"head\"/><line x1=\"84\" y1=\"90\" x2=\"128\" y2=\"122\" class=\"accent\"/><polygon points=\"128.0,122.0 120.6,121.0 124.7,115.2\" class=\"head\"/><rect x=\"130\" y=\"16\" width=\"198\" height=\"52\" rx=\"8\" class=\"fill-warn\"/><text x=\"229\" y=\"34\" text-anchor=\"middle\" style=\"font-size:9.5px\">3° / Benzyl / Allyl present → Sₙ1</text><text x=\"229\" y=\"51\" text-anchor=\"middle\" style=\"font-size:9.5px\">I⁻ goes to MORE stable C⁺</text><rect x=\"130\" y=\"96\" width=\"198\" height=\"52\" rx=\"8\" class=\"fill-soft\"/><text x=\"229\" y=\"114\" text-anchor=\"middle\" style=\"font-size:9.5px\">Only 1° / 2° alkyls → Sₙ2</text><text x=\"229\" y=\"131\" text-anchor=\"middle\" style=\"font-size:9.5px\">I⁻ attacks LESS crowded C</text>"
-  ],
   [
    "Cumene migratory aptitude, abnormal Reimer–Tiemann & Zn/K₂Cr₂O₇",
    "Cumene Hydroperoxide Rearrangement",
@@ -612,6 +1769,46 @@ const organicDiagrams = {
    "Phenol + CHCl₃/NaOH uses singlet :CCl₂ to give o-salicylaldehyde; Pyrrole undergoes ring expansion via triplet carbene to 3-chloropyridine.",
    "What is the electrophilic intermediate in Reimer–Tiemann and what happens with pyrrole?",
    "<rect x=\"12\" y=\"16\" width=\"152\" height=\"134\" rx=\"8\" class=\"fill-soft\"/><text x=\"88\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10.5px\">Normal (Phenol)</text><polygon points=\"88.0,56.0 103.6,65.0 103.6,83.0 88.0,92.0 72.4,83.0 72.4,65.0\" class=\"fill-soft\"/><circle cx=\"88\" cy=\"74\" r=\"10.1\"/><text x=\"88\" y=\"49\" text-anchor=\"middle\" style=\"font-size:9px\">OH</text><text x=\"124\" y=\"68\" text-anchor=\"middle\" style=\"font-size:9px\">CHO</text><text x=\"88\" y=\"114\" text-anchor=\"middle\" style=\"font-size:9.5px\">Singlet :CCl₂</text><text x=\"88\" y=\"132\" text-anchor=\"middle\" style=\"font-size:8.5px\">Salicylaldehyde (o-major)</text><rect x=\"176\" y=\"16\" width=\"152\" height=\"134\" rx=\"8\" class=\"fill-warn\"/><text x=\"252\" y=\"34\" text-anchor=\"middle\" style=\"font-size:10.5px\">Abnormal (Pyrrole)</text><polygon points=\"218,62 232,72 226,90 210,90 204,72\" class=\"fill-soft\"/><text x=\"218\" y=\"82\" text-anchor=\"middle\" style=\"font-size:9px\">N</text><line x1=\"236\" y1=\"78\" x2=\"260\" y2=\"78\" class=\"accent\"/><polygon points=\"260.0,78.0 253.4,81.5 253.4,74.5\" class=\"head\"/><polygon points=\"286.0,62.0 299.9,70.0 299.9,86.0 286.0,94.0 272.1,86.0 272.1,70.0\" class=\"fill-soft\"/><circle cx=\"286\" cy=\"78\" r=\"9.0\"/><text x=\"286\" y=\"103\" text-anchor=\"middle\" style=\"font-size:9px\">N</text><text x=\"312\" y=\"70\" text-anchor=\"middle\" style=\"font-size:9px\">Cl</text><text x=\"252\" y=\"128\" text-anchor=\"middle\" style=\"font-size:8.5px\">Ring Expansion (3-Cl-Py)</text>"
+  ],
+  [
+   "Alcohol oxidation with PCC, Jones and Cu",
+   "Primary vs secondary oxidation",
+   "ape_ox_new",
+   "Primary aldehyde then acid; secondary ketone.",
+   "Which oxidant can stop primary alcohol at aldehyde?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCH₂OH</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">PCC</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCHO</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCH₂OH</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Jones</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCOOH</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R₂CHOH</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">[O]</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R₂CO</text>"
+  ],
+  [
+   "Grignard carbonyl carbon accounting",
+   "Grignard alcohol classes",
+   "ape_grig_new",
+   "Formaldehyde gives primary; aldehyde secondary; ketone tertiary.",
+   "Which carbon becomes bonded to R?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">HCHO</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">RMgX</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCH₂OH</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R′CHO</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">RMgX</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R′CH(OH)R</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R′COR″</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">RMgX</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R′C(OH)(R)R″</text>"
+  ],
+  [
+   "Ether cleavage of anisole and unsymmetrical ethers",
+   "Anisole cleavage",
+   "ape_anisole",
+   "Break methyl–O not aryl–O.",
+   "What products form with HI?",
+   "<polygon points=\"80,74 65,99.98076211353316 35.00000000000001,99.98076211353316 20,74 34.999999999999986,48.01923788646685 65,48.01923788646684\"/><circle cx=\"50\" cy=\"74\" r=\"15.9\" class=\"\"/><path d=\"M80 74L100 74\" class=\"\"/><text x=\"125\" y=\"78\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">O–CH₃</text><path d=\"M150 72L218 72\" class=\"accent\"/><path d=\"M211.8569220667674 75.35597877022943L218 72L211.8569220667674 68.64402122977057\" class=\"accent\"/><text x=\"183\" y=\"53\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">HI</text><polygon points=\"282,74 267.5,99.11473670974871 238.5,99.11473670974873 224,74 238.5,48.88526329025129 267.5,48.88526329025128\"/><circle cx=\"253\" cy=\"74\" r=\"15.370000000000001\" class=\"\"/><path d=\"M282 74L298 74\" class=\"\"/><text x=\"314\" y=\"79\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"270\" y=\"133\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">+ CH₃I</text>"
+  ],
+  [
+   "Williamson ether retrosynthesis",
+   "Choose the alkyl halide correctly",
+   "ape_williamson",
+   "Phenoxide plus methyl iodide works; aryl halide plus methoxide ordinary SN2 fails.",
+   "Which side must carry leaving group?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhO⁻ + CH₃I</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">SN2</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhOCH₃</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhI + CH₃O⁻</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">ordinary SN2</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">not feasible</text>"
+  ],
+  [
+   "Reducing agents selectivity (LAH, SBH, DIBAL-H, B₂H₆)",
+   "Reduction selectivity",
+   "ape_red_safe",
+   "NaBH₄ mild; LAH broader; controlled DIBAL gives aldehyde.",
+   "Which can stop ester reduction at aldehyde?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">aldehyde/ketone</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">NaBH₄</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">alcohol</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">ester/acid</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">LiAlH₄</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">alcohol</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">ester</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">cold DIBAL-H</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">aldehyde</text>"
   ]
  ],
  "Carbonyl compounds & acids": [
@@ -648,20 +1845,68 @@ const organicDiagrams = {
    "<rect x=\"10\" y=\"44\" width=\"68\" height=\"66\" rx=\"7\" class=\"fill-soft\"/><text x=\"44\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\">Enolate</text><text x=\"44\" y=\"86\" text-anchor=\"middle\" style=\"font-size:8.5px\">(Bulkier α-H)</text><line x1=\"78\" y1=\"77\" x2=\"106\" y2=\"77\" class=\"accent\"/><polygon points=\"106.0,77.0 99.4,80.5 99.4,73.5\" class=\"head\"/><rect x=\"108\" y=\"38\" width=\"96\" height=\"78\" rx=\"8\" class=\"fill-warn\"/><text x=\"156\" y=\"60\" text-anchor=\"middle\" style=\"font-size:10px\">Nu Addition</text><text x=\"156\" y=\"76\" text-anchor=\"middle\" style=\"font-size:11px\">RDS!</text><text x=\"156\" y=\"94\" text-anchor=\"middle\" style=\"font-size:8.5px\">Less crowded C=O</text><line x1=\"204\" y1=\"77\" x2=\"232\" y2=\"77\" class=\"accent\"/><polygon points=\"232.0,77.0 225.4,80.5 225.4,73.5\" class=\"head\"/><text x=\"218\" y=\"68\" text-anchor=\"middle\" style=\"font-size:8.5px\">−H₂O</text><rect x=\"234\" y=\"44\" width=\"96\" height=\"66\" rx=\"7\" class=\"fill-soft\"/><text x=\"282\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\">Enal / Enone</text><text x=\"282\" y=\"86\" text-anchor=\"middle\" style=\"font-size:8.5px\">(E1cB elim.)</text>"
   ],
   [
-   "Tollen's, Fehling's, Benedict's, Schiff's & Popoff's rule",
-   "Carbonyl Diagnostic Tests Matrix",
-   "cc_tests",
-   "2,4-DNP detects all C=O; Tollen's detects RCHO & ArCHO; Fehling's/Benedict's detect aliphatic RCHO only (not ArCHO); NaHSO₃ detects RCHO + methyl ketones.",
-   "Which reagent cleanly distinguishes Benzaldehyde (PhCHO) from Acetaldehyde (CH₃CHO)?",
-   "<rect x=\"10\" y=\"14\" width=\"320\" height=\"138\" rx=\"8\" class=\"fill-soft\"/><line x1=\"10\" y1=\"42\" x2=\"330\" y2=\"42\"/><line x1=\"10\" y1=\"70\" x2=\"330\" y2=\"70\" class=\"dash\"/><line x1=\"10\" y1=\"98\" x2=\"330\" y2=\"98\" class=\"dash\"/><line x1=\"10\" y1=\"126\" x2=\"330\" y2=\"126\" class=\"dash\"/><line x1=\"98\" y1=\"14\" x2=\"98\" y2=\"152\"/><line x1=\"176\" y1=\"14\" x2=\"176\" y2=\"152\"/><line x1=\"254\" y1=\"14\" x2=\"254\" y2=\"152\"/><text x=\"54\" y=\"32\" text-anchor=\"middle\" style=\"font-size:10px\">Test</text><text x=\"137\" y=\"32\" text-anchor=\"middle\" style=\"font-size:10px\">R–CHO</text><text x=\"215\" y=\"32\" text-anchor=\"middle\" style=\"font-size:10px\">Ar–CHO</text><text x=\"292\" y=\"32\" text-anchor=\"middle\" style=\"font-size:9.5px\">R–CO–Me</text><text x=\"54\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9.5px\">2,4-DNP</text><text x=\"137\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ R.O.Y.</text><text x=\"215\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ R.O.Y.</text><text x=\"292\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ R.O.Y.</text><text x=\"54\" y=\"88\" text-anchor=\"middle\" style=\"font-size:9.5px\">Tollen's</text><text x=\"137\" y=\"88\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ Ag↓</text><text x=\"215\" y=\"88\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ Ag↓</text><text x=\"292\" y=\"88\" text-anchor=\"middle\" style=\"font-size:10px\">✗</text><text x=\"54\" y=\"116\" text-anchor=\"middle\" style=\"font-size:9.5px\">Fehling's</text><text x=\"137\" y=\"116\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ Cu₂O↓</text><text x=\"215\" y=\"116\" text-anchor=\"middle\" style=\"font-size:9.5px\">✗ (No!)</text><text x=\"292\" y=\"116\" text-anchor=\"middle\" style=\"font-size:10px\">✗</text><text x=\"54\" y=\"143\" text-anchor=\"middle\" style=\"font-size:9.5px\">NaHSO₃</text><text x=\"137\" y=\"143\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ White</text><text x=\"215\" y=\"143\" text-anchor=\"middle\" style=\"font-size:9.5px\">✓ White</text><text x=\"292\" y=\"143\" text-anchor=\"middle\" style=\"font-size:9px\">✓ Aliph.</text>"
-  ],
-  [
    "Aldol RDS, Perkin condensation, Haloform & Cross-Cannizzaro",
    "Cross-Cannizzaro Hydride Transfer (RDS)",
    "cc_cannizzaro",
    "OH⁻ attacks the less crowded aldehyde (HCHO), which transfers H⁻ (RDS) to the more crowded aldehyde (PhCHO) → HCOO⁻ + PhCH₂OH.",
    "In HCHO + PhCHO with conc. NaOH, which aldehyde is oxidised and which is reduced?",
    "<rect x=\"10\" y=\"42\" width=\"88\" height=\"72\" rx=\"8\" class=\"fill-warn\"/><text x=\"54\" y=\"66\" text-anchor=\"middle\" style=\"font-size:9.5px\">Less Crowded</text><text x=\"54\" y=\"82\" text-anchor=\"middle\" style=\"font-size:10.5px\">(HCHO)</text><text x=\"54\" y=\"98\" text-anchor=\"middle\" style=\"font-size:9px\">Gets OXIDISED</text><line x1=\"98\" y1=\"78\" x2=\"142\" y2=\"78\" class=\"accent\"/><polygon points=\"142.0,78.0 135.4,81.5 135.4,74.5\" class=\"head\"/><text x=\"120\" y=\"68\" text-anchor=\"middle\" style=\"font-size:9px\">H⁻ (RDS)</text><rect x=\"144\" y=\"42\" width=\"92\" height=\"72\" rx=\"8\" class=\"fill-soft\"/><text x=\"190\" y=\"66\" text-anchor=\"middle\" style=\"font-size:9.5px\">More Crowded</text><text x=\"190\" y=\"82\" text-anchor=\"middle\" style=\"font-size:10.5px\">(PhCHO)</text><text x=\"190\" y=\"98\" text-anchor=\"middle\" style=\"font-size:9px\">Gets REDUCED</text><line x1=\"236\" y1=\"78\" x2=\"258\" y2=\"78\" class=\"accent\"/><polygon points=\"258.0,78.0 251.4,81.5 251.4,74.5\" class=\"head\"/><rect x=\"260\" y=\"42\" width=\"72\" height=\"72\" rx=\"8\" class=\"fill-soft\"/><text x=\"296\" y=\"68\" text-anchor=\"middle\" style=\"font-size:10px\">HCOO⁻</text><text x=\"296\" y=\"84\" text-anchor=\"middle\" style=\"font-size:10px\">+</text><text x=\"296\" y=\"98\" text-anchor=\"middle\" style=\"font-size:9px\">PhCH₂OH</text>"
+  ],
+  [
+   "Acyl substitution mechanism",
+   "Addition–elimination at acyl carbon",
+   "cc_acyl_new",
+   "Tetrahedral intermediate collapses; leaving group leaves.",
+   "Why do ketones usually undergo addition instead?",
+   "<text x=\"45\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">R–C–X</text><path d=\"M45 64L45 35\" class=\"\"/><path d=\"M49 64L49 35\" class=\"\"/><text x=\"47\" y=\"28\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">O</text><path d=\"M85 73L127 73\" class=\"accent\"/><path d=\"M120.8569220667674 76.35597877022943L127 73L120.8569220667674 69.64402122977057\" class=\"accent\"/><text x=\"105\" y=\"54\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Nu⁻</text><text x=\"170\" y=\"77\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">C</text><path d=\"M170 64L170 32\" class=\"\"/><text x=\"170\" y=\"25\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">O⁻</text><path d=\"M157 73L131 73\" class=\"\"/><text x=\"124\" y=\"65\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R</text><path d=\"M181 73L205 73\" class=\"\"/><text x=\"213\" y=\"77\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">X</text><path d=\"M170 82L170 115\" class=\"\"/><text x=\"170\" y=\"129\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Nu</text><path d=\"M215 91L256 91\" class=\"accent\"/><path d=\"M249.8569220667674 94.35597877022943L256 91L249.8569220667674 87.64402122977057\" class=\"accent\"/><text x=\"294\" y=\"75\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">R–C–Nu</text><path d=\"M290 64L290 35\" class=\"\"/><path d=\"M294 64L294 35\" class=\"\"/><text x=\"292\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"293\" y=\"130\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">+ X⁻</text>"
+  ],
+  [
+   "HCN addition and new stereocentre",
+   "Carbonyl attack creates tetrahedral centre",
+   "cc_cyanohydrin",
+   "Planar aldehyde attack may yield racemate.",
+   "Which atom of CN attacks?",
+   "<text x=\"73\" y=\"72\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">R–C–H</text><path d=\"M72 58L72 29\" class=\"\"/><path d=\"M77 58L77 29\" class=\"\"/><text x=\"75\" y=\"20\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">O</text><path d=\"M125 70L203 70\" class=\"accent\"/><path d=\"M196.8569220667674 73.35597877022943L203 70L196.8569220667674 66.64402122977057\" class=\"accent\"/><text x=\"164\" y=\"51\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CN⁻; H⁺</text><text x=\"262\" y=\"72\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">C</text><path d=\"M262 60L262 29\" class=\"\"/><text x=\"262\" y=\"20\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M249 69L220 69\" class=\"\"/><text x=\"209\" y=\"73\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">R</text><path d=\"M273 69L300 69\" class=\"\"/><text x=\"313\" y=\"73\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M262 82L262 114\" class=\"\"/><text x=\"262\" y=\"130\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CN</text>"
+  ],
+  [
+   "Aldol donor and acceptor mapping",
+   "Aldol carbon mapping",
+   "cc_aldol_new",
+   "Donor alpha carbon forms bond with acceptor carbonyl carbon.",
+   "Which carbon remains aldehyde in product?",
+   "<text x=\"81\" y=\"45\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">CH₃–CHO</text><text x=\"252\" y=\"45\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">CH₃–CHO</text><path d=\"M49 53Q100 114 278 53\" class=\"accent\"/><text x=\"165\" y=\"95\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">new C–C bond</text><path d=\"M170 99L170 124\" class=\"accent\"/><path d=\"M166.64402122977057 117.8569220667674L170 124L173.35597877022943 117.8569220667674\" class=\"accent\"/><text x=\"170\" y=\"147\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃–CH(OH)–CH₂–CHO</text>"
+  ],
+  [
+   "Cannizzaro and formaldehyde cross reaction",
+   "Crossed Cannizzaro products",
+   "cc_cann_new",
+   "Formaldehyde oxidised; benzaldehyde reduced.",
+   "Which becomes carboxylate?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">HCHO</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH⁻</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">HCOO⁻</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCHO</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">hydride transfer</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCH₂OH</text>"
+  ],
+  [
+   "Iodoform reaction full stoichiometry",
+   "Iodoform structural screen",
+   "cc_iodo",
+   "CH₃CO– or CH₃CH(OH)– motif often positive.",
+   "Why is ethanol positive?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃COR</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">I₂/OH⁻</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CHI₃ + RCOO⁻</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃CH(OH)R</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">oxidation</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃COR</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃CH₂OH</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">oxidation</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃CHO</text>"
+  ],
+  [
+   "Tollens versus Fehling diagnostic exceptions",
+   "Carbonyl test matrix",
+   "cc_tests_safe",
+   "Tollens aldehyde/other reducers, Fehling usually aliphatic aldehyde, DNPH many carbonyls.",
+   "Which test is usually negative for benzaldehyde?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCHO</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Tollens</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Ag mirror</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCHO</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Fehling</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">usually negative</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">ketone</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">2,4-DNPH</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">coloured ppt</text>"
+  ],
+  [
+   "Beta-keto acid decarboxylation",
+   "β-Keto acid carbon loss",
+   "cc_beta",
+   "COOH carbon leaves as CO₂; enol tautomerises.",
+   "Which carbon is lost?",
+   "<text x=\"76\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃COCH₂COOH</text><path d=\"M130 72L210 72\" class=\"accent\"/><path d=\"M203.8569220667674 75.35597877022943L210 72L203.8569220667674 68.64402122977057\" class=\"accent\"/><text x=\"170\" y=\"55\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">heat</text><text x=\"265\" y=\"77\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃COCH₃</text><text x=\"170\" y=\"125\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">+ CO₂; enol intermediate</text>"
   ]
  ],
  "Amines & diazonium salts": [
@@ -696,6 +1941,38 @@ const organicDiagrams = {
    "Phenol couples in alkaline medium (orange-yellow); β-naphthol in alkaline medium (red); aniline in weakly acidic pH 4–5 (yellow C-coupling).",
    "Why does phenol coupling require slightly alkaline medium while aniline coupling needs weakly acidic pH 4–5?",
    "<rect x=\"10\" y=\"18\" width=\"98\" height=\"128\" rx=\"8\" class=\"fill-warn\"/><text x=\"59\" y=\"40\" text-anchor=\"middle\" style=\"font-size:10.5px\">Phenol</text><text x=\"59\" y=\"64\" text-anchor=\"middle\" style=\"font-size:9.5px\">Weakly Alk.</text><text x=\"59\" y=\"80\" text-anchor=\"middle\" style=\"font-size:9px\">(pH 9–10)</text><text x=\"59\" y=\"108\" text-anchor=\"middle\" style=\"font-size:9.5px\">Orange-Yellow</text><text x=\"59\" y=\"126\" text-anchor=\"middle\" style=\"font-size:8.5px\">ArO⁻ active</text><rect x=\"120\" y=\"18\" width=\"98\" height=\"128\" rx=\"8\" class=\"fill-soft\"/><text x=\"169\" y=\"40\" text-anchor=\"middle\" style=\"font-size:10.5px\">β-Naphthol</text><text x=\"169\" y=\"64\" text-anchor=\"middle\" style=\"font-size:9.5px\">Alkaline</text><text x=\"169\" y=\"80\" text-anchor=\"middle\" style=\"font-size:9px\">C-coupling</text><text x=\"169\" y=\"108\" text-anchor=\"middle\" style=\"font-size:10px\">Red Dye</text><text x=\"169\" y=\"126\" text-anchor=\"middle\" style=\"font-size:8.5px\">POC test</text><rect x=\"230\" y=\"18\" width=\"98\" height=\"128\" rx=\"8\" class=\"fill-soft\"/><text x=\"279\" y=\"40\" text-anchor=\"middle\" style=\"font-size:10.5px\">Aniline</text><text x=\"279\" y=\"64\" text-anchor=\"middle\" style=\"font-size:9.5px\">Weakly Acidic</text><text x=\"279\" y=\"80\" text-anchor=\"middle\" style=\"font-size:9px\">(pH 4–5)</text><text x=\"279\" y=\"108\" text-anchor=\"middle\" style=\"font-size:10px\">Yellow Dye</text><text x=\"279\" y=\"126\" text-anchor=\"middle\" style=\"font-size:8.5px\">Neutral→N-coup</text>"
+  ],
+  [
+   "Hofmann carbon-count comparison",
+   "Amide: reduce or rearrange",
+   "am_carbon",
+   "LAH retains carbon; Hofmann loses carbonyl carbon.",
+   "Which gives one carbon fewer?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCONH₂</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">LiAlH₄</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCH₂NH₂</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RCONH₂</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Br₂/NaOH</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RNH₂</text>"
+  ],
+  [
+   "Hinsberg structural classification",
+   "Hinsberg three-way decision",
+   "am_hinsberg_new",
+   "Primary soluble in alkali, secondary insoluble, tertiary no sulfonamide.",
+   "Which precipitates after acidifying alkaline solution?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">1° amine</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">PhSO₂Cl/OH⁻</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">soluble salt</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">2° amine</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">PhSO₂Cl/OH⁻</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">insoluble</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">3° amine</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">PhSO₂Cl</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">no product</text>"
+  ],
+  [
+   "Nitrous acid products by amine class",
+   "Nitrous acid products",
+   "am_nitrous",
+   "Primary aliphatic evolves N₂; primary aromatic cold forms diazonium.",
+   "What does methylamine yield?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">RNH₂ (alkyl)</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">HNO₂</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">ROH + N₂</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">ArNH₂</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">0–5°C</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">ArN₂⁺</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">R₂NH</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">HNO₂</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">nitrosamine</text>"
+  ],
+  [
+   "Aniline protection and bromination selectivity",
+   "Protection–substitution–deprotection",
+   "am_protect",
+   "Acetylation moderates amino activation.",
+   "How to avoid tribromination?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhNH₂</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Ac₂O</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhNHAc</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhNHAc</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Br₂</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">p-BrPhNHAc</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">p-BrPhNHAc</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">hydrolysis</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">p-BrPhNH₂</text>"
   ]
  ],
  "Aromatic hydrocarbons": [
@@ -730,6 +2007,302 @@ const organicDiagrams = {
    "FC alkylation suffers carbocation rearrangement & polyalkylation; FC acylation via R–C≡O⁺ has NO rearrangement and stops at mono-acylation.",
    "Why is Friedel–Crafts acylation + Clemmensen preferred over direct FC alkylation for making n-propylbenzene?",
    "<rect x=\"12\" y=\"16\" width=\"152\" height=\"134\" rx=\"8\" class=\"fill-warn\"/><text x=\"88\" y=\"36\" text-anchor=\"middle\" style=\"font-size:10.5px\">FC Alkylation</text><text x=\"88\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9.5px\">R–Cl / AlCl₃ → R⁺</text><text x=\"88\" y=\"82\" text-anchor=\"middle\" style=\"font-size:9.5px\">Rearrangement!</text><text x=\"88\" y=\"102\" text-anchor=\"middle\" style=\"font-size:9.5px\">Polyalkylation</text><text x=\"88\" y=\"126\" text-anchor=\"middle\" style=\"font-size:8.5px\">Fails on −NO₂, −NH₂</text><rect x=\"176\" y=\"16\" width=\"152\" height=\"134\" rx=\"8\" class=\"fill-soft\"/><text x=\"252\" y=\"36\" text-anchor=\"middle\" style=\"font-size:10.5px\">FC Acylation</text><text x=\"252\" y=\"60\" text-anchor=\"middle\" style=\"font-size:9px\">RCOCl / AlCl₃ → R–C≡O⁺</text><text x=\"252\" y=\"82\" text-anchor=\"middle\" style=\"font-size:9.5px\">NO Rearrangement</text><text x=\"252\" y=\"102\" text-anchor=\"middle\" style=\"font-size:9.5px\">Mono-acylation only</text><text x=\"252\" y=\"126\" text-anchor=\"middle\" style=\"font-size:8.5px\">2 PhCl + Chloral → DDT</text>"
+  ],
+  [
+   "EAS sigma complex resonance",
+   "EAS reaction path",
+   "ar_eas_new",
+   "Addition destroys aromaticity, deprotonation restores it.",
+   "Which intermediate is nonaromatic?",
+   "<polygon points=\"75,75 60,100.98076211353316 30.000000000000007,100.98076211353316 15,75 29.999999999999986,49.01923788646685 60,49.01923788646684\"/><circle cx=\"45\" cy=\"75\" r=\"15.9\" class=\"\"/><path d=\"M80 75L123 75\" class=\"accent\"/><path d=\"M116.8569220667674 78.35597877022943L123 75L116.8569220667674 71.64402122977057\" class=\"accent\"/><polygon points=\"201,75 185,102.71281292110203 153,102.71281292110204 137,75 153,47.28718707889797 185,47.287187078897965\"/><text x=\"169\" y=\"79\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">+</text><path d=\"M201 75L215 58\" class=\"\"/><text x=\"222\" y=\"52\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">E</text><path d=\"M221 90L255 90\" class=\"accent\"/><path d=\"M248.8569220667674 93.35597877022943L255 90L248.8569220667674 86.64402122977057\" class=\"accent\"/><polygon points=\"323,75 308,100.98076211353316 278,100.98076211353316 263,75 278,49.01923788646685 308,49.01923788646684\"/><circle cx=\"293\" cy=\"75\" r=\"15.9\" class=\"\"/><path d=\"M323 75L334 59\" class=\"\"/><text x=\"332\" y=\"50\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"100\" y=\"58\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">E⁺</text><text x=\"239\" y=\"110\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">−H⁺</text>"
+  ],
+  [
+   "Multiple substituents and competing directors",
+   "Ortho/para and meta sites",
+   "ar_dir_new",
+   "Positions relative to substituent: 2,6 ortho; 3,5 meta; 4 para.",
+   "Which numbered positions are meta?",
+   "<polygon points=\"218,86 194,127.56921938165306 146,127.56921938165306 122,86 145.99999999999997,44.43078061834696 194,44.430780618346944\"/><circle cx=\"170\" cy=\"86\" r=\"25.44\" class=\"\"/><path d=\"M218 86L249 86\" class=\"\"/><text x=\"274\" y=\"90\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">X (1)</text><text x=\"194\" y=\"47\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"146\" y=\"47\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"122\" y=\"89\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"146\" y=\"131\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"194\" y=\"131\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">6</text>"
+  ],
+  [
+   "Benzylic side-chain oxidation condition",
+   "Benzylic hydrogen check",
+   "ar_benz_h",
+   "Ethylbenzene oxidises to benzoic acid; tert-butylbenzene lacks benzylic H.",
+   "Which alkylbenzene resists?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Ph–CH₂CH₃</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">KMnO₄</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Ph–COOH</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Ph–C(CH₃)₃</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">KMnO₄</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">no usual reaction</text>"
+  ],
+  [
+   "Toluene ring versus side-chain halogenation",
+   "Ring or side chain?",
+   "ar_light",
+   "Light promotes radical side-chain substitution; FeCl₃ ring EAS.",
+   "Which reagent gives benzyl chloride?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCH₃</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Cl₂/FeCl₃</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">o/p-ClC₆H₄CH₃</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCH₃</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Cl₂/hν</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhCH₂Cl</text>"
+  ]
+ ],
+ "Organic foundations & nomenclature": [
+  [
+   "Index of hydrogen deficiency with nitrogen and halogens",
+   "DBE: count rings and π bonds",
+   "goc_dbe",
+   "Benzene has 1 ring + 3 double bonds = DBE 4.",
+   "What is the DBE of benzene?",
+   "<polygon points=\"115,67 95.5,100.77499074759311 56.50000000000001,100.77499074759311 37,67 56.499999999999986,33.225009252406906 95.5,33.22500925240689\"/><circle cx=\"76\" cy=\"67\" r=\"20.67\" class=\"\"/><text x=\"76\" y=\"130\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">benzene: 4</text><path d=\"M194 65L258 65\" class=\"\"/><path d=\"M194 59L258 59\" class=\"\"/><path d=\"M194 71L258 71\" class=\"\"/><text x=\"226\" y=\"48\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">C≡C</text><text x=\"226\" y=\"130\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">triple bond: 2</text>"
+  ],
+  [
+   "Formal charge and valid resonance structures",
+   "Carboxylate resonance",
+   "goc_resonance",
+   "Two equivalent contributors; negative charge delocalised.",
+   "Which bonds are equivalent in acetate?",
+   "<text x=\"82\" y=\"76\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">R–C</text><path d=\"M97 67L126 39\" class=\"\"/><path d=\"M101 70L130 42\" class=\"\"/><text x=\"141\" y=\"35\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">O</text><path d=\"M99 82L128 109\" class=\"\"/><text x=\"143\" y=\"119\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">O⁻</text><text x=\"170\" y=\"77\" text-anchor=\"middle\" style=\"font-size:18px\" fill=\"currentColor\" stroke=\"none\">↔</text><text x=\"240\" y=\"76\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"currentColor\" stroke=\"none\">C–R</text><path d=\"M225 67L196 40\" class=\"\"/><text x=\"184\" y=\"35\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">O⁻</text><path d=\"M225 82L196 108\" class=\"\"/><path d=\"M229 79L200 105\" class=\"\"/><text x=\"184\" y=\"119\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">O</text>"
+  ],
+  [
+   "Conjugation paths and cross-conjugation",
+   "Continuous versus interrupted π overlap",
+   "goc_conj",
+   "A saturated sp³ carbon interrupts ordinary p conjugation.",
+   "Which chain is conjugated?",
+   "<text x=\"83\" y=\"38\" text-anchor=\"middle\" style=\"font-size:15px\" fill=\"currentColor\" stroke=\"none\">C=C–C=C</text><ellipse cx=\"30\" cy=\"69\" rx=\"8\" ry=\"19\"/><ellipse cx=\"30\" cy=\"110\" rx=\"8\" ry=\"19\"/><ellipse cx=\"64\" cy=\"69\" rx=\"8\" ry=\"19\"/><ellipse cx=\"64\" cy=\"110\" rx=\"8\" ry=\"19\"/><ellipse cx=\"98\" cy=\"69\" rx=\"8\" ry=\"19\"/><ellipse cx=\"98\" cy=\"110\" rx=\"8\" ry=\"19\"/><ellipse cx=\"132\" cy=\"69\" rx=\"8\" ry=\"19\"/><ellipse cx=\"132\" cy=\"110\" rx=\"8\" ry=\"19\"/><text x=\"257\" y=\"38\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">C=C–CH₂–C=C</text><ellipse cx=\"208\" cy=\"69\" rx=\"7\" ry=\"19\"/><ellipse cx=\"208\" cy=\"110\" rx=\"7\" ry=\"19\"/><ellipse cx=\"230\" cy=\"69\" rx=\"7\" ry=\"19\"/><ellipse cx=\"230\" cy=\"110\" rx=\"7\" ry=\"19\"/><ellipse cx=\"284\" cy=\"69\" rx=\"7\" ry=\"19\"/><ellipse cx=\"284\" cy=\"110\" rx=\"7\" ry=\"19\"/><ellipse cx=\"306\" cy=\"69\" rx=\"7\" ry=\"19\"/><ellipse cx=\"306\" cy=\"110\" rx=\"7\" ry=\"19\"/><text x=\"257\" y=\"93\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">gap</text><text x=\"83\" y=\"146\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">continuous</text><text x=\"257\" y=\"146\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">interrupted</text>"
+  ],
+  [
+   "Carbocation shape and rearrangement",
+   "Hydride migration",
+   "goc_shift",
+   "Hydride moves with its electron pair; charge moves to donor carbon.",
+   "Which carbon becomes positive after shift?",
+   "<text x=\"77\" y=\"55\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">(CH₃)₂CH–CH₂⁺</text><path d=\"M75 64Q110 115 142 82\" class=\"accent\"/><text x=\"91\" y=\"114\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H⁻ shift</text><path d=\"M150 60L205 60\" class=\"accent\"/><path d=\"M198.8569220667674 63.35597877022942L205 60L198.8569220667674 56.64402122977058\" class=\"accent\"/><text x=\"267\" y=\"65\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">(CH₃)₂C⁺–CH₃</text><text x=\"267\" y=\"110\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">tertiary cation</text>"
+  ],
+  [
+   "Acid strength by conjugate base and equilibrium",
+   "Acidity comparison workflow",
+   "goc_acid",
+   "Remove H, compare conjugate bases, then acidity.",
+   "Why is phenol more acidic than ethanol?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhOH</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">−H⁺</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">PhO⁻</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">EtOH</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">−H⁺</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">EtO⁻</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">resonance</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">stabilises</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">phenoxide</text>"
+  ],
+  [
+   "Aromatic electron counting by orbital participation",
+   "Pyridine versus pyrrole lone pair",
+   "goc_pyr",
+   "Pyridine lone pair in plane; pyrrole lone pair in π system.",
+   "Which nitrogen lone pair contributes to aromatic sextet?",
+   "<polygon points=\"122,75 102,109.64101615137754 62.00000000000001,109.64101615137756 42,75 61.999999999999986,40.358983848622465 102,40.35898384862246\"/><circle cx=\"82\" cy=\"75\" r=\"21.200000000000003\" class=\"\"/><text x=\"42\" y=\"79\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">N</text><text x=\"29\" y=\"66\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">••</text><polygon points=\"242,30 285,60 269,111 215,111 199,60\"/><circle cx=\"242\" cy=\"75\" r=\"21\" class=\"\"/><text x=\"242\" y=\"31\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">NH</text><text x=\"242\" y=\"51\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">••</text><text x=\"82\" y=\"142\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">pyridine</text><text x=\"242\" y=\"142\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">pyrrole</text>"
+  ],
+  [
+   "Antiaromatic versus nonaromatic",
+   "Aromaticity of five- and seven-membered ions",
+   "goc_arions",
+   "Cyclopentadienyl anion and tropylium cation each have 6 π electrons.",
+   "Count π electrons in each ion.",
+   "<polygon points=\"80,25 126,58 108,112 52,112 34,58\"/><circle cx=\"80\" cy=\"71\" r=\"24\" class=\"\"/><text x=\"80\" y=\"75\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">−</text><polygon points=\"255,29 288.61875374612526,45.189938520074456 296.9219002238184,81.56840016012151 273.657000782055,110.74166131980402 236.34299921794502,110.74166131980402 213.07809977618157,81.56840016012153 221.3812462538747,45.18993852007446\"/><circle cx=\"255\" cy=\"72\" r=\"24\" class=\"\"/><text x=\"255\" y=\"76\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"80\" y=\"142\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">6π</text><text x=\"255\" y=\"142\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">6π</text>"
+  ],
+  [
+   "Keto-enol tautomerism and enol stabilisation",
+   "Keto–enol transformation",
+   "goc_tauto",
+   "The alpha proton changes position; atoms move, unlike resonance.",
+   "Is this resonance or tautomerism?",
+   "<text x=\"78\" y=\"75\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₃–C–CH₃</text><path d=\"M78 63L78 35\" class=\"\"/><path d=\"M83 63L83 35\" class=\"\"/><text x=\"81\" y=\"25\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"170\" y=\"76\" text-anchor=\"middle\" style=\"font-size:20px\" fill=\"currentColor\" stroke=\"none\">⇌</text><text x=\"267\" y=\"75\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">CH₂=C–CH₃</text><path d=\"M267 63L267 35\" class=\"\"/><text x=\"267\" y=\"25\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"78\" y=\"127\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">keto</text><text x=\"267\" y=\"127\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">enol</text>"
+  ],
+  [
+   "Fischer projection sign rules",
+   "Fischer projection and 180° rotation",
+   "goc_fischer",
+   "Rotate 180° in plane; same configuration.",
+   "Does 90° rotation preserve configuration?",
+   "<text x=\"78\" y=\"53\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CHO</text><text x=\"78\" y=\"107\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><path d=\"M78 60L78 95\" class=\"\"/><path d=\"M55 77L101 77\" class=\"\"/><text x=\"43\" y=\"81\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"113\" y=\"81\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M130 75L210 75\" class=\"accent\"/><path d=\"M203.8569220667674 78.35597877022943L210 75L203.8569220667674 71.64402122977057\" class=\"accent\"/><text x=\"170\" y=\"58\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">180°</text><text x=\"265\" y=\"53\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><text x=\"265\" y=\"107\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CHO</text><path d=\"M265 60L265 95\" class=\"\"/><path d=\"M242 77L288 77\" class=\"\"/><text x=\"230\" y=\"81\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"300\" y=\"81\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"170\" y=\"142\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">same configuration</text>"
+  ],
+  [
+   "Meso compounds and symmetry",
+   "Meso 2,3-dichlorobutane",
+   "goc_meso",
+   "For this Fischer with equal ends, same-side chlorines give meso.",
+   "Which projection is achiral?",
+   "<text x=\"85\" y=\"35\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><text x=\"85\" y=\"135\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M85 42L85 123\" class=\"\"/><path d=\"M62 59L108 59\" class=\"\"/><text x=\"50\" y=\"63\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"120\" y=\"63\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Cl</text><path d=\"M62 105L108 105\" class=\"\"/><text x=\"50\" y=\"109\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"120\" y=\"109\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Cl</text><text x=\"255\" y=\"35\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><text x=\"255\" y=\"135\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M255 42L255 123\" class=\"\"/><path d=\"M232 59L278 59\" class=\"\"/><text x=\"220\" y=\"63\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"290\" y=\"63\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Cl</text><path d=\"M232 105L278 105\" class=\"\"/><text x=\"220\" y=\"109\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Cl</text><text x=\"290\" y=\"109\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"85\" y=\"156\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">meso</text><text x=\"255\" y=\"156\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">chiral</text>"
+  ],
+  [
+   "E/Z and cis/trans eligibility",
+   "E and Z alkene geometry",
+   "goc_ez",
+   "Compare high-priority groups on each carbon; same side is Z.",
+   "Which configuration has both high priorities together?",
+   "<path d=\"M65 80L105 80\" class=\"\"/><path d=\"M65 85L105 85\" class=\"\"/><path d=\"M65 80L39 47\" class=\"\"/><path d=\"M65 85L39 120\" class=\"\"/><path d=\"M105 80L131 47\" class=\"\"/><path d=\"M105 85L131 120\" class=\"\"/><text x=\"32\" y=\"43\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">high</text><text x=\"32\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">low</text><text x=\"138\" y=\"43\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">high</text><text x=\"138\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">low</text><text x=\"85\" y=\"153\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">Z</text><path d=\"M235 80L275 80\" class=\"\"/><path d=\"M235 85L275 85\" class=\"\"/><path d=\"M235 80L209 47\" class=\"\"/><path d=\"M235 85L209 120\" class=\"\"/><path d=\"M275 80L301 47\" class=\"\"/><path d=\"M275 85L301 120\" class=\"\"/><text x=\"202\" y=\"43\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">high</text><text x=\"202\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">low</text><text x=\"308\" y=\"43\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">low</text><text x=\"308\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">high</text><text x=\"255\" y=\"153\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">E</text>"
+  ],
+  [
+   "Allenes and axial chirality · extension",
+   "Allene terminal substituent planes",
+   "goc_allene",
+   "End planes perpendicular for allene; distinct groups at each end can give axial chirality.",
+   "Can a molecule be chiral without a tetrahedral stereocentre?",
+   "<text x=\"170\" y=\"77\" text-anchor=\"middle\" style=\"font-size:17px\" fill=\"currentColor\" stroke=\"none\">C=C=C</text><path d=\"M133 64L102 30\" class=\"\"/><path d=\"M133 83L102 118\" class=\"\"/><text x=\"85\" y=\"28\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"85\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">B</text><path d=\"M206 72L263 49L263 58Z\" class=\"accent\"/><path d=\"M206 80L260 114\" class=\"dash\"/><text x=\"278\" y=\"50\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">X</text><text x=\"278\" y=\"120\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">Y</text>"
+  ],
+  [
+   "Newman projection and ethane torsional energy",
+   "Ethane eclipsed versus staggered",
+   "goc_ethane",
+   "Eclipsed has higher torsional strain; staggered lower.",
+   "Which has minimum torsional energy?",
+   "<circle cx=\"83\" cy=\"78\" r=\"19\" class=\"\"/><path d=\"M83 78L83 39\" class=\"\"/><text x=\"83\" y=\"29\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M83 59L83 39\" class=\"\"/><text x=\"83\" y=\"29\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M83 78L116.77499074759311 97.5\" class=\"\"/><text x=\"128.89934640057527\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M99.45448267190434 87.5L116.77499074759311 97.5\" class=\"\"/><text x=\"128.89934640057527\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M83 78L49.22500925240689 97.5\" class=\"\"/><text x=\"37.100653599424746\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M66.54551732809566 87.5L49.22500925240689 97.5\" class=\"\"/><text x=\"37.100653599424746\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><circle cx=\"83\" cy=\"78\" r=\"2\" class=\"fill-soft\"/><circle cx=\"257\" cy=\"78\" r=\"19\" class=\"\"/><path d=\"M257 78L257 39\" class=\"\"/><text x=\"257\" y=\"29\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M273.4544826719043 68.5L290.7749907475931 58.5\" class=\"\"/><text x=\"302.89934640057527\" y=\"55.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 78L290.7749907475931 97.5\" class=\"\"/><text x=\"302.89934640057527\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 97L257 117\" class=\"\"/><text x=\"257\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 78L223.2250092524069 97.5\" class=\"\"/><text x=\"211.10065359942473\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M240.54551732809566 68.5L223.2250092524069 58.5\" class=\"\"/><text x=\"211.10065359942476\" y=\"55.49999999999999\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><circle cx=\"257\" cy=\"78\" r=\"2\" class=\"fill-soft\"/><text x=\"83\" y=\"151\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">eclipsed</text><text x=\"257\" y=\"151\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">staggered</text>"
+  ],
+  [
+   "Butane anti, gauche and eclipsed conformations",
+   "Butane anti and gauche Newman views",
+   "goc_butane",
+   "Anti methyl groups separated by 180°, gauche by 60°.",
+   "Which is the global minimum?",
+   "<circle cx=\"83\" cy=\"78\" r=\"19\" class=\"\"/><path d=\"M83 78L83 39\" class=\"\"/><text x=\"83\" y=\"29\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M83 97L83 117\" class=\"\"/><text x=\"83\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M83 78L116.77499074759311 97.5\" class=\"\"/><text x=\"128.89934640057527\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M66.54551732809567 68.5L49.22500925240689 58.5\" class=\"\"/><text x=\"37.10065359942475\" y=\"55.49999999999999\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M83 78L49.22500925240689 97.5\" class=\"\"/><text x=\"37.100653599424746\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M99.45448267190433 68.49999999999999L116.7749907475931 58.499999999999986\" class=\"\"/><text x=\"128.89934640057524\" y=\"55.49999999999997\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><circle cx=\"83\" cy=\"78\" r=\"2\" class=\"fill-soft\"/><circle cx=\"257\" cy=\"78\" r=\"19\" class=\"\"/><path d=\"M257 78L257 39\" class=\"\"/><text x=\"257\" y=\"29\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M273.4544826719043 68.5L290.7749907475931 58.5\" class=\"\"/><text x=\"302.89934640057527\" y=\"55.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M257 78L290.7749907475931 97.5\" class=\"\"/><text x=\"302.89934640057527\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 97L257 117\" class=\"\"/><text x=\"257\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 78L223.2250092524069 97.5\" class=\"\"/><text x=\"211.10065359942473\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M240.54551732809566 68.5L223.2250092524069 58.5\" class=\"\"/><text x=\"211.10065359942476\" y=\"55.49999999999999\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><circle cx=\"257\" cy=\"78\" r=\"2\" class=\"fill-soft\"/><text x=\"83\" y=\"151\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">anti</text><text x=\"257\" y=\"151\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">gauche</text>"
+  ],
+  [
+   "Butane anti, gauche and eclipsed conformations",
+   "Butane torsional energy profile",
+   "goc_butane_curve",
+   "0° fully eclipsed maximum; 180° anti minimum.",
+   "Where are the two gauche minima?",
+   "<path d=\"M28 15V132H322\" class=\"gridline\"/><path d=\"M28 22Q52 22 77 106T126 49T175 125T224 49T273 106T322 22\" class=\"accent\"/><text x=\"28\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">0°</text><text x=\"77\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">60°</text><text x=\"126\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">120°</text><text x=\"175\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">180°</text><text x=\"224\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">240°</text><text x=\"273\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">300°</text><text x=\"322\" y=\"149\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">360°</text><text x=\"20\" y=\"12\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">E</text>"
+  ],
+  [
+   "Cyclohexane chair flip and stability",
+   "Chair flip of methylcyclohexane",
+   "goc_chair",
+   "Axial and equatorial interchange; up stays up.",
+   "Which conformer is favoured for methyl?",
+   "<path d=\"M16 88L57 62L93 79L140 44L100 103L57 110Z\" class=\"\"/><path d=\"M140 44L140 12\" class=\"\"/><text x=\"140\" y=\"10\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><path d=\"M150 80L187 80\" class=\"accent\"/><path d=\"M180.8569220667674 83.35597877022943L187 80L180.8569220667674 76.64402122977057\" class=\"accent\"/><path d=\"M196 44L237 79L274 62L324 88L275 110L237 103Z\" class=\"\"/><path d=\"M324 88L333 55\" class=\"\"/><text x=\"315\" y=\"48\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">CH₃</text><text x=\"80\" y=\"145\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">axial</text><text x=\"255\" y=\"145\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">equatorial</text>"
+  ],
+  [
+   "Reaction coordinate diagram and rate law",
+   "One-step and two-step energy curves",
+   "goc_energy",
+   "Peak is TS; valley between peaks is intermediate.",
+   "Which pathway has an intermediate?",
+   "<path d=\"M18 16V135H326\" class=\"gridline\"/><path d=\"M25 117Q65 117 82 38Q110 0 134 94Q150 122 171 80Q210 20 235 94Q263 122 320 109\" class=\"accent\"/><text x=\"83\" y=\"24\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">TS₁</text><text x=\"210\" y=\"38\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">TS₂</text><text x=\"148\" y=\"116\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">I</text><text x=\"170\" y=\"154\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">reaction coordinate</text>"
+  ]
+ ],
+ "Biomolecules": [
+  [
+   "Glucose Fischer OH sequence",
+   "Glucose, mannose and galactose Fischer",
+   "bio_epimers",
+   "Mannose C2 epimer; galactose C4 epimer.",
+   "Which stereocentre changes in galactose?",
+   "<text x=\"60\" y=\"17\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CHO</text><text x=\"60\" y=\"146\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><path d=\"M60 24L60 134\" class=\"\"/><path d=\"M37 41L83 41\" class=\"\"/><text x=\"25\" y=\"45\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"95\" y=\"45\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M37 66L83 66\" class=\"\"/><text x=\"25\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"95\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M37 91L83 91\" class=\"\"/><text x=\"25\" y=\"95\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"95\" y=\"95\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M37 116L83 116\" class=\"\"/><text x=\"25\" y=\"120\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"95\" y=\"120\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"60\" y=\"161\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Glc</text><text x=\"170\" y=\"17\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CHO</text><text x=\"170\" y=\"146\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><path d=\"M170 24L170 134\" class=\"\"/><path d=\"M147 41L193 41\" class=\"\"/><text x=\"135\" y=\"45\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"205\" y=\"45\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M147 66L193 66\" class=\"\"/><text x=\"135\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"205\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M147 91L193 91\" class=\"\"/><text x=\"135\" y=\"95\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"205\" y=\"95\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M147 116L193 116\" class=\"\"/><text x=\"135\" y=\"120\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"205\" y=\"120\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"170\" y=\"161\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Man</text><text x=\"280\" y=\"17\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CHO</text><text x=\"280\" y=\"146\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><path d=\"M280 24L280 134\" class=\"\"/><path d=\"M257 41L303 41\" class=\"\"/><text x=\"245\" y=\"45\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"315\" y=\"45\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M257 66L303 66\" class=\"\"/><text x=\"245\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"315\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 91L303 91\" class=\"\"/><text x=\"245\" y=\"95\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"315\" y=\"95\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><path d=\"M257 116L303 116\" class=\"\"/><text x=\"245\" y=\"120\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H</text><text x=\"315\" y=\"120\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"280\" y=\"161\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Gal</text>"
+  ],
+  [
+   "Glucose Haworth projection from Fischer",
+   "Alpha and beta D-glucopyranose",
+   "bio_haworth",
+   "For D-glucose alpha anomeric OH down, beta up.",
+   "Which carbon is anomeric?",
+   "<polygon points=\"42,85 65,112 111,112 134,85 108,53 64,53\"/><text x=\"108\" y=\"49\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">O</text><path d=\"M64 53L64 25\" class=\"\"/><text x=\"64\" y=\"19\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><path d=\"M134 85L134 123\" class=\"\"/><text x=\"134\" y=\"134\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M111 112L111 142\" class=\"\"/><text x=\"111\" y=\"152\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M65 112L65 84\" class=\"\"/><text x=\"65\" y=\"79\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M42 85L42 121\" class=\"\"/><text x=\"42\" y=\"132\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><polygon points=\"212,85 235,112 281,112 304,85 278,53 234,53\"/><text x=\"278\" y=\"49\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">O</text><path d=\"M234 53L234 25\" class=\"\"/><text x=\"234\" y=\"19\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">CH₂OH</text><path d=\"M304 85L304 48\" class=\"\"/><text x=\"304\" y=\"42\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M281 112L281 142\" class=\"\"/><text x=\"281\" y=\"152\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M235 112L235 84\" class=\"\"/><text x=\"235\" y=\"79\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><path d=\"M212 85L212 121\" class=\"\"/><text x=\"212\" y=\"132\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">OH</text><text x=\"85\" y=\"162\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">α-D</text><text x=\"255\" y=\"162\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">β-D</text>"
+  ],
+  [
+   "Mutarotation and hemiacetal requirement",
+   "Mutarotation pathway",
+   "bio_mutarotation",
+   "Free anomeric OH permits opening and reclosure.",
+   "Why does sucrose not mutarotate?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">α-glucose</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">ring opening</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">open aldehyde</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">open aldehyde</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">ring closure</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">β-glucose</text>"
+  ],
+  [
+   "Sucrose, maltose and lactose linkages",
+   "Glycosidic linkage comparison",
+   "bio_links",
+   "Sucrose both anomeric centres bonded; maltose/lactose one free.",
+   "Which sugar is nonreducing?",
+   "<polygon points=\"65,26 55,43.32050807568877 35,43.32050807568878 25,26.000000000000004 34.99999999999999,8.679491924311233 55,8.679491924311229\"/><text x=\"45\" y=\"30\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Glc</text><path d=\"M65 26L137 26\" class=\"\"/><text x=\"101\" y=\"18\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">α1↔β2</text><polygon points=\"178,26 168,43.32050807568877 148,43.32050807568878 138,26.000000000000004 148,8.679491924311233 168,8.679491924311229\"/><text x=\"158\" y=\"30\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Fru</text><text x=\"260\" y=\"30\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">nonreducing</text><polygon points=\"65,76 55,93.32050807568876 35,93.32050807568878 25,76 34.99999999999999,58.679491924311236 55,58.67949192431123\"/><text x=\"45\" y=\"80\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Glc</text><path d=\"M65 76L137 76\" class=\"\"/><text x=\"101\" y=\"68\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">α1→4</text><polygon points=\"178,76 168,93.32050807568876 148,93.32050807568878 138,76 148,58.679491924311236 168,58.67949192431123\"/><text x=\"158\" y=\"80\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Glc</text><text x=\"260\" y=\"80\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">reducing</text><polygon points=\"65,126 55,143.32050807568876 35,143.32050807568876 25,126 34.99999999999999,108.67949192431124 55,108.67949192431124\"/><text x=\"45\" y=\"130\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Gal</text><path d=\"M65 126L137 126\" class=\"\"/><text x=\"101\" y=\"118\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">β1→4</text><polygon points=\"178,126 168,143.32050807568876 148,143.32050807568876 138,126 148,108.67949192431124 168,108.67949192431124\"/><text x=\"158\" y=\"130\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Glc</text><text x=\"260\" y=\"130\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">reducing</text>"
+  ],
+  [
+   "Starch, cellulose and glycogen structures",
+   "Polysaccharide branching",
+   "bio_poly",
+   "Alpha 1→6 creates branch; cellulose beta 1→4 unbranched.",
+   "Which is most highly branched?",
+   "<circle cx=\"25\" cy=\"24\" r=\"10\" class=\"\"/><path d=\"M35 24L50 24\" class=\"\"/><circle cx=\"60\" cy=\"24\" r=\"10\" class=\"\"/><path d=\"M70 24L85 24\" class=\"\"/><circle cx=\"95\" cy=\"24\" r=\"10\" class=\"\"/><path d=\"M105 24L120 24\" class=\"\"/><circle cx=\"130\" cy=\"24\" r=\"10\" class=\"\"/><path d=\"M140 24L155 24\" class=\"\"/><circle cx=\"165\" cy=\"24\" r=\"10\" class=\"\"/><text x=\"252\" y=\"28\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">linear</text><circle cx=\"25\" cy=\"75\" r=\"10\" class=\"\"/><path d=\"M35 75L50 75\" class=\"\"/><circle cx=\"60\" cy=\"75\" r=\"10\" class=\"\"/><path d=\"M70 75L85 75\" class=\"\"/><circle cx=\"95\" cy=\"75\" r=\"10\" class=\"\"/><path d=\"M105 75L120 75\" class=\"\"/><circle cx=\"130\" cy=\"75\" r=\"10\" class=\"\"/><path d=\"M140 75L155 75\" class=\"\"/><circle cx=\"165\" cy=\"75\" r=\"10\" class=\"\"/><path d=\"M95 85L95 101\" class=\"\"/><circle cx=\"95\" cy=\"107\" r=\"7\" class=\"\"/><text x=\"252\" y=\"79\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">branched</text><circle cx=\"25\" cy=\"126\" r=\"10\" class=\"\"/><path d=\"M35 126L50 126\" class=\"\"/><circle cx=\"60\" cy=\"126\" r=\"10\" class=\"\"/><path d=\"M70 126L85 126\" class=\"\"/><circle cx=\"95\" cy=\"126\" r=\"10\" class=\"\"/><path d=\"M105 126L120 126\" class=\"\"/><circle cx=\"130\" cy=\"126\" r=\"10\" class=\"\"/><path d=\"M140 126L155 126\" class=\"\"/><circle cx=\"165\" cy=\"126\" r=\"10\" class=\"\"/><path d=\"M60 136L60 152\" class=\"\"/><circle cx=\"60\" cy=\"158\" r=\"7\" class=\"\"/><path d=\"M130 136L130 152\" class=\"\"/><circle cx=\"130\" cy=\"158\" r=\"7\" class=\"\"/><text x=\"252\" y=\"130\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">more branched</text>"
+  ],
+  [
+   "Amino acid side chains and acid-base forms",
+   "Amino acid charge versus pH",
+   "bio_ph",
+   "Cation at low pH, zwitterion intermediate, anion high pH.",
+   "Which form predominates near pI?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H₃N⁺CHRCOOH</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">−H⁺</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H₃N⁺CHRCOO⁻</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">zwitterion</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">−H⁺</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">H₂NCHRCOO⁻</text>"
+  ],
+  [
+   "Peptide sequence counting and water loss",
+   "Peptide bond formation",
+   "bio_peptide",
+   "Carboxyl group and amino group join, water lost.",
+   "How many peptide bonds in linear tripeptide?",
+   "<text x=\"75\" y=\"50\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">H₂N–CHR–COOH</text><text x=\"260\" y=\"50\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">H₂N–CHR′–COOH</text><path d=\"M170 65L170 105\" class=\"accent\"/><path d=\"M166.64402122977057 98.8569220667674L170 105L173.35597877022943 98.8569220667674\" class=\"accent\"/><text x=\"198\" y=\"87\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">−H₂O</text><text x=\"170\" y=\"130\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">H₂N–CHR–CO–NH–CHR′–COOH</text><path d=\"M142 139H207\" class=\"accent\"/>"
+  ],
+  [
+   "DNA base composition and H-bond calculation",
+   "DNA pairing",
+   "bio_dna",
+   "A–T two H bonds; G–C three.",
+   "How many H bonds in 3 AT and 2 GC pairs?",
+   "<rect x=\"40\" y=\"15\" width=\"48\" height=\"28\" rx=\"6\" class=\"fill-soft\"/><text x=\"64\" y=\"34\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">A</text><rect x=\"252\" y=\"15\" width=\"48\" height=\"28\" rx=\"6\" class=\"fill-soft\"/><text x=\"276\" y=\"34\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">T</text><path d=\"M90 26.5H250\" class=\"dash\"/><path d=\"M90 33.5H250\" class=\"dash\"/><rect x=\"40\" y=\"65\" width=\"48\" height=\"28\" rx=\"6\" class=\"fill-soft\"/><text x=\"64\" y=\"84\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">G</text><rect x=\"252\" y=\"65\" width=\"48\" height=\"28\" rx=\"6\" class=\"fill-soft\"/><text x=\"276\" y=\"84\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">C</text><path d=\"M90 73H250\" class=\"dash\"/><path d=\"M90 80H250\" class=\"dash\"/><path d=\"M90 87H250\" class=\"dash\"/><rect x=\"40\" y=\"115\" width=\"48\" height=\"28\" rx=\"6\" class=\"fill-soft\"/><text x=\"64\" y=\"134\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">T</text><rect x=\"252\" y=\"115\" width=\"48\" height=\"28\" rx=\"6\" class=\"fill-soft\"/><text x=\"276\" y=\"134\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">A</text><path d=\"M90 126.5H250\" class=\"dash\"/><path d=\"M90 133.5H250\" class=\"dash\"/>"
+  ],
+  [
+   "Nucleoside versus nucleotide",
+   "Nucleotide components",
+   "bio_nucleotide",
+   "Base + sugar = nucleoside; add phosphate = nucleotide.",
+   "Which part differs between DNA and RNA sugars?",
+   "<circle cx=\"60\" cy=\"78\" r=\"23\" class=\"\"/><text x=\"60\" y=\"82\" text-anchor=\"middle\" style=\"font-size:13px\" fill=\"currentColor\" stroke=\"none\">P</text><path d=\"M83 78L119 78\" class=\"\"/><polygon points=\"120,78 144,43 183,56 184,96 144,111\"/><text x=\"150\" y=\"81\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">sugar</text><path d=\"M183 56L216 36\" class=\"\"/><rect x=\"216\" y=\"20\" width=\"105\" height=\"40\" rx=\"6\" class=\"fill-soft\"/><text x=\"268\" y=\"44\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">base</text><path d=\"M117 132H320\" class=\"accent\"/><text x=\"218\" y=\"149\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">nucleoside</text>"
+  ]
+ ],
+ "Purification & elemental analysis": [
+  [
+   "Chromatographic retention factor",
+   "TLC plate Rf measurement",
+   "poc_tlc",
+   "Rf = spot distance / solvent-front distance.",
+   "Which spot has larger Rf?",
+   "<rect x=\"90\" y=\"12\" width=\"160\" height=\"140\" rx=\"6\" class=\"\"/><path d=\"M95 127H245M95 30H245\" class=\"dash\"/><circle cx=\"135\" cy=\"82\" r=\"7\" class=\"fill-soft\"/><circle cx=\"205\" cy=\"52\" r=\"7\" class=\"fill-soft\"/><text x=\"170\" y=\"23\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">front</text><text x=\"170\" y=\"145\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">baseline</text><path d=\"M76 127L76 30\" class=\"accent\"/><path d=\"M79.35597877022943 36.14307793323261L76 30L72.64402122977057 36.14307793323261\" class=\"accent\"/><text x=\"56\" y=\"78\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">dₛ</text><path d=\"M262 127L262 52\" class=\"accent\"/><path d=\"M265.3559787702294 58.14307793323261L262 52L258.6440212297706 58.14307793323261\" class=\"accent\"/><text x=\"281\" y=\"91\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">d</text>"
+  ],
+  [
+   "Solvent extraction multiple portions",
+   "Separating funnel",
+   "poc_extract",
+   "Organic layer may be top or bottom depending on density.",
+   "Why are repeated small portions effective?",
+   "<path d=\"M120 16H220L208 80L176 112V133H164V112L132 80Z\" class=\"\"/><path d=\"M132 65H208\" class=\"accent\"/><text x=\"170\" y=\"48\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">layer 1</text><text x=\"170\" y=\"83\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"currentColor\" stroke=\"none\">layer 2</text><path d=\"M154 121L186 121\" class=\"\"/><text x=\"214\" y=\"125\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">stopcock</text>"
+  ],
+  [
+   "Fractional distillation and azeotrope limitation",
+   "Fractionating column",
+   "poc_distil",
+   "Repeated condensation/vaporisation enriches volatile component.",
+   "Which method for close boiling points?",
+   "<circle cx=\"80\" cy=\"112\" r=\"31\" class=\"\"/><path d=\"M67 83V30H93V83M67 40L93 50L67 60L93 70\" class=\"\"/><path d=\"M80 30V15H176L235 80\" class=\"\"/><path d=\"M172 24L230 86M182 14L241 76\" class=\"\"/><circle cx=\"265\" cy=\"112\" r=\"28\" class=\"\"/><path d=\"M235 80L265 85\" class=\"\"/><text x=\"80\" y=\"156\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">boiling flask</text><text x=\"140\" y=\"55\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">column</text><text x=\"235\" y=\"24\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">condenser</text>"
+  ]
+ ],
+ "Practical chemistry & salt analysis": [
+  [
+   "Halogen test pretreatment and ammonia solubility",
+   "Silver halide test",
+   "poc_ag",
+   "AgCl white, AgBr cream/pale yellow, AgI yellow; ammonia distinguishes.",
+   "Which remains insoluble in concentrated ammonia?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Cl⁻ + Ag⁺</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">dil. NH₃</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">AgCl dissolves</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Br⁻ + Ag⁺</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">conc. NH₃</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">AgBr dissolves</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">I⁻ + Ag⁺</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">conc. NH₃</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">AgI insoluble</text>"
+  ],
+  [
+   "Functional group test decision sequence",
+   "Functional-group decision tree",
+   "poc_tree",
+   "Use confirmatory tests, not one observation alone.",
+   "Which follow-up distinguishes aldehyde and ketone?",
+   "<rect x=\"112\" y=\"9\" width=\"116\" height=\"25\" rx=\"6\" class=\"fill-soft\"/><text x=\"170\" y=\"25\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">unknown</text><path d=\"M170 35L82 59\" class=\"accent\"/><path d=\"M87.04360291311052 54.145922368269844L82 59L88.80963576894284 60.62137617298833\" class=\"accent\"/><path d=\"M170 35L255 59\" class=\"accent\"/><path d=\"M248.17614581391962 60.56045315441162L255 59L249.99997979576347 54.10104113538126\" class=\"accent\"/><rect x=\"12\" y=\"60\" width=\"140\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"82\" y=\"79\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">NaHCO₃: CO₂?</text><rect x=\"185\" y=\"60\" width=\"140\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"255\" y=\"79\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">2,4-DNP: ppt?</text><path d=\"M82 91L82 117\" class=\"accent\"/><path d=\"M78.64402122977057 110.8569220667674L82 117L85.35597877022943 110.8569220667674\" class=\"accent\"/><path d=\"M255 91L255 117\" class=\"accent\"/><path d=\"M251.64402122977057 110.8569220667674L255 117L258.3559787702294 110.8569220667674\" class=\"accent\"/><text x=\"82\" y=\"135\" text-anchor=\"middle\" style=\"font-size:11px\" fill=\"currentColor\" stroke=\"none\">acid candidate</text><text x=\"255\" y=\"135\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">Tollens / iodoform</text>"
+  ],
+  [
+   "Protein biuret and ninhydrin tests",
+   "Protein and amino acid tests",
+   "poc_protein",
+   "Biuret violet for multiple peptide bonds; ninhydrin most amino acids purple.",
+   "Why is proline unusual?",
+   "<rect x=\"6\" y=\"10\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">protein</text><path d=\"M120 24L216 24\" class=\"accent\"/><path d=\"M209.8569220667674 27.35597877022942L216 24L209.8569220667674 20.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"17\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">Biuret</text><rect x=\"224\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"28\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">violet</text><rect x=\"6\" y=\"52\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">α-amino acid</text><path d=\"M120 66L216 66\" class=\"accent\"/><path d=\"M209.8569220667674 69.35597877022943L216 66L209.8569220667674 62.64402122977058\" class=\"accent\"/><text x=\"168\" y=\"59\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">ninhydrin</text><rect x=\"224\" y=\"52\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"70\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">purple</text><rect x=\"6\" y=\"94\" width=\"107\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"59\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">proline</text><path d=\"M120 108L216 108\" class=\"accent\"/><path d=\"M209.8569220667674 111.35597877022943L216 108L209.8569220667674 104.64402122977057\" class=\"accent\"/><text x=\"168\" y=\"101\" text-anchor=\"middle\" style=\"font-size:9px\" fill=\"currentColor\" stroke=\"none\">ninhydrin</text><rect x=\"224\" y=\"94\" width=\"110\" height=\"30\" rx=\"6\" class=\"fill-soft\"/><text x=\"279\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px\" fill=\"currentColor\" stroke=\"none\">yellow</text>"
   ]
  ]
 };
