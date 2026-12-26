@@ -25,10 +25,12 @@ const revisionTab = (() => {
   };
   const byChapter=new Map();
   const physicsChapters=new Set(revisionBook.filter(([s])=>s==='Physics').map(c=>c[2]));
-  for(const bank of [revisionMethods,revisionAdditions,physicsMethods]) {
+  const extraOrganicMethods=typeof organicMethods!=='undefined'?organicMethods:[];
+  const organicChapters=new Set(typeof organicNotes!=='undefined'?organicNotes.map(x=>x[0]):[]);
+  for(const bank of [revisionMethods,revisionAdditions,physicsMethods,extraOrganicMethods]) {
     for(const [name,kind,label,prompt,cue,example,trap,alternate] of bank) {
       if(!byChapter.has(name)) byChapter.set(name,[]);
-      const fresh=physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions;
+      const fresh=bank===extraOrganicMethods || (physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions);
       byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh});
     }
   }
@@ -120,10 +122,10 @@ const revisionTab = (() => {
   function refresh(preferFirst=false,typing=false) {
     el('two').hidden=mode!=='Methods';
     const recent=el('physics-new');
-    if(subject!=='Physics'||mode==='Exceptions') recent.checked=false;
+    if(subject==='Mathematics') recent.checked=false;
     const terms=plain(el('search').value).split(' ').filter(Boolean);
     results=chapters.map(c=>({...c,rows:c.rows.filter(r=>
-      (!recent.checked || c.subject!=='Physics' || r.fresh) &&
+      (!recent.checked || c.subject!==subject || (r.fresh && (subject!=='Chemistry'||organicChapters.has(c.name)))) &&
       (!onlySaved || saved.has(r.id)) && inView(r) &&
       terms.every(w=>r.text.includes(w)))})).filter(c=>c.rows.length);
     if (!recent.checked && preferFirst && results.length && !results.some(c=>c.subject===subject)) subject=results[0].subject;
@@ -138,9 +140,11 @@ const revisionTab = (() => {
       }
     }
     matches=results.filter(c=>c.subject===subject);
-    el('physics-option').hidden=subject!=='Physics'||mode==='Exceptions';
+    el('physics-option').hidden=subject==='Mathematics';
+    const recentLabel=el('physics-option');
+    if(recentLabel.lastChild?.nodeType===3) recentLabel.lastChild.nodeValue=subject==='Chemistry'?' Organic updates only':' New in Physics';
     el('pair-label').textContent=subject==='Physics'?'Two solutions only':'Show only questions with two solutions';
-    group('subjects',subjects,subject,s=>{subject=s;refresh();});
+    group('subjects',subjects,subject,s=>{if(subject!==s)el('physics-new').checked=false;subject=s;weakVisuals=false;refresh();});
     group('views',views,mode,v=>{mode=v;refresh(true);});
     saveLabel();
     el('recall').setAttribute('aria-pressed',recall);
@@ -419,6 +423,17 @@ const revisionTab = (() => {
   el('open-report').onclick=()=>openReport(subject);
   window.addEventListener('DOMContentLoaded',()=>{
     const url=new URL(location.href);
+    const orgFocus=url.searchParams.get('organic')?.toLowerCase();
+    if(['visuals','formulae','methods','exceptions','all'].includes(orgFocus)) {
+      subject='Chemistry';
+      mode=orgFocus==='formulae'?'Formulae':orgFocus==='methods'?'Methods':orgFocus==='exceptions'?'Exceptions':'All';
+      el('physics-new').checked=true;
+      current=chapters.find(c=>c.name==='Organic foundations & nomenclature')||current;
+      switchStudyTab('revision');
+      url.searchParams.delete('organic');
+      history.replaceState(history.state,'',url);
+      return;
+    }
     const focus=url.searchParams.get('physics')?.toLowerCase();
     if(focus==='formulae'||focus==='methods'||focus==='visuals') {
       subject='Physics';
@@ -847,7 +862,7 @@ const revisionTab = (() => {
     let list=organicDiagrams[name]||[];
     if(!list.length) return '';
     if(target) list=list.filter(([entry])=>entry===target);
-    if(weakVisuals && !target) list=list.filter(([,,k])=>['Forgot','Partial'].includes((preferences?.visualRatings||{})[name+'/'+k]));
+    if(weakVisuals && !target) list=list.filter(([,,k])=>['Forgot','Partial'].includes(visualRatings[name+'/'+k]));
     if(!list.length) return weakVisuals && !target?'<p class="rv-meta">No weak diagrams marked in this chapter yet.</p>':'';
     const card=([_,title,k,cue,q,inner])=>{
       const id=name+'/'+k;
