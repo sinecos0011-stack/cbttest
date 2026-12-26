@@ -1,4 +1,4 @@
-// Organic Chemistry revision bank: original cards, checked corrections and visual atlas.
+// Organic Chemistry chapter revision bank and visual atlas.
 const organicNotes = [
  [
   "Alkanes, alkenes & alkynes",
@@ -656,9 +656,11 @@ const organicNotes = [
   "Organic foundations & nomenclature",
   "Optical purity and specific rotation",
   [
-   "\\alpha_{\\rm obs}=[\\alpha]lc,\\quad ee=\\frac{"
+   "\\alpha_{\\rm obs}=[\\alpha]lc",
+   "ee=\\frac{|n_R-n_S|}{n_R+n_S}\\times100\\%",
+   "ee=|\\alpha_{\\rm mix}/\\alpha_{\\rm pure}|\\times100\\%"
   ],
-  "n_R-n_S"
+  "Same temperature, wavelength and solvent; l in dm, concentration convention consistent. Rotation ratio valid for only two enantiomers. Major fraction=(1+ee_fraction)/2."
  ],
  [
   "Organic foundations & nomenclature",
@@ -2306,3 +2308,616 @@ const organicDiagrams = {
   ]
  ]
 };
+
+const organicMethods = [
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "DBE before drawing structures",
+  "Find DBE of C₆H₅NO₂.",
+  "O ignore karo, nitrogen ek H equivalent add karta hai.",
+  "(2×6+2+1−5)/2 = 5. A benzene ring accounts for 4; nitro group accounts for the remaining formal unsaturation.",
+  "DBE is a formula-level constraint, not a unique structure.",
+  "Count missing hydrogen relative to saturated acyclic reference."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "Enumerate alcohol positional isomers",
+  "How many constitutional alcohol isomers have formula C₄H₁₀O?",
+  "Pehle carbon skeleton: straight butane or branched isobutane. Phir distinct OH positions.",
+  "Butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, 2-methylpropan-2-ol: 4.",
+  "Ethers excluded by the word alcohol; butan-2-ol enantiomers count only in stereoisomer question.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "Stereoisomer counting with symmetric ends",
+  "Count stereoisomers of 2,3-dichlorobutane.",
+  "2² likho, then RS and SR symmetry equivalent check karo.",
+  "RR and SS are enantiomers; RS=SR is meso. Total 3, optically active individual stereoisomers 2.",
+  "Racemic mixture is not an additional stereoisomer.",
+  "Draw both Fischer centres and compare a 180° rotation."
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "CIP ranking of similar groups",
+  "Rank –CH₂OH, –CHO, –COOH, –CH₃ by CIP when attached through carbon.",
+  "First layer all C. Next layer lists in descending atomic number, double bond duplicates.",
+  "COOH [O,O,O] > CHO [O,O,H] > CH₂OH [O,H,H] > CH₃ [H,H,H].",
+  "Do not rank by size, electronegativity of entire group, or mass of group.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "Assign R/S from Fischer",
+  "A Fischer centre has priorities 1 up, 2 right, 3 down, 4 left. Assign configuration.",
+  "1→2→3 clockwise hai; 4 horizontal means toward viewer, reverse.",
+  "S.",
+  "Rotate only 180° in Fischer without changing configuration.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "Acid base equilibrium without memorising direction",
+  "For HA pKa 5 and HB pKa 16, find K for HA + B⁻ → A⁻ + HB.",
+  "Products weaker acid, pKa larger; take product acid pKa minus reactant acid pKa.",
+  "K≈10¹¹, forward favoured.",
+  "Values must refer to same solvent and conditions.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "Optical purity to composition",
+  "Pure enantiomer rotates +40°, sample +12° at same conditions. Find composition.",
+  "ee = 12/40 = 0.30. Major + fraction=(1+0.30)/2.",
+  "65% dextrorotatory, 35% levorotatory.",
+  "Assumes only two enantiomers; optical sign does not tell R/S.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Method",
+  "Diequatorial chair quick test",
+  "Can cis-1,2-dimethylcyclohexane have both methyl groups equatorial?",
+  "1,2 diequatorial is trans; cis has one up/down-equivalent axial/equatorial pair.",
+  "No. Chair flip exchanges which methyl is axial.",
+  "Never confuse cis/trans with axial/equatorial.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Exception",
+  "Aromaticity needs geometry",
+  "Why is cyclooctatetraene not antiaromatic in its ground-state conformation?",
+  "4n pi electrons alone are insufficient. Ring avoids planarity.",
+  "It adopts a nonplanar tub, so nonaromatic.",
+  "Check planarity and continuous conjugation first.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Exception",
+  "Resonance versus tautomerism",
+  "Are acetaldehyde and vinyl alcohol resonance structures?",
+  "H atom moves and sigma connectivity changes.",
+  "No, they are keto–enol tautomers.",
+  "Resonance structures have identical atom connectivity.",
+  ""
+ ],
+ [
+  "Organic foundations & nomenclature",
+  "Exception",
+  "Configuration and measured rotation",
+  "Does every R stereoisomer rotate plane-polarised light clockwise?",
+  "CIP and optical rotation are independent quantities.",
+  "No. R/S does not predict +/−.",
+  "Meso compound can have stereocentres but zero optical activity.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Method",
+  "Radical chlorination product ratio",
+  "For propane, assume per-H rates primary:secondary = 1:3.8. Find percentage of 2-chloropropane.",
+  "Count 6 primary and 2 secondary hydrogens, multiply by rate per H.",
+  "2×3.8/(6+2×3.8)=55.9%.",
+  "Only approximate given rates and monochlorination.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Method",
+  "Ozonolysis carbon reconstruction",
+  "An alkene gives methanal and propanone on reductive ozonolysis. Identify it.",
+  "Carbonyl carbons join karo, O remove karo.",
+  "CH₂=C(CH₃)₂, 2-methylpropene.",
+  "Reductive workup retains methanal; oxidative workup may not.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Method",
+  "Choose terminal alcohol route",
+  "Convert propene to propan-1-ol without changing carbon count.",
+  "Need terminal OH: hydroboration oxidation.",
+  "1. BH₃/THF; 2. H₂O₂/OH⁻.",
+  "Acid hydration instead favours propan-2-ol.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Method",
+  "Alkyne stereoselective reduction",
+  "Convert but-2-yne separately to cis- and trans-but-2-ene.",
+  "Lindlar syn; dissolving metal anti.",
+  "H₂/Lindlar → cis; Na/liquid NH₃ → trans.",
+  "Ordinary excess H₂/Ni gives alkane.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Method",
+  "Build carbon chain using acetylide",
+  "Prepare pent-2-yne from propyne.",
+  "Deprotonate terminal alkyne and use primary ethyl halide.",
+  "NaNH₂ then C₂H₅Br gives CH₃C≡CCH₂CH₃.",
+  "Secondary halides risk E2; tertiary unsuitable.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Exception",
+  "Peroxide effect is not general HX rule",
+  "Does HCl add anti-Markovnikov with ordinary peroxide conditions?",
+  "Chain propagation energetics differ among hydrogen halides.",
+  "No; standard peroxide effect applies to HBr.",
+  "Do not extend to HI or HCl.",
+  ""
+ ],
+ [
+  "Alkanes, alkenes & alkynes",
+  "Exception",
+  "Stereochemistry of 2-butene bromination",
+  "Compare cis- and trans-but-2-ene with Br₂ in inert solvent.",
+  "Bromonium followed by backside attack gives anti addition.",
+  "Cis gives racemic RR/SS; trans gives meso RS.",
+  "This specific example is more reliable than generic erythro/threo labels.",
+  ""
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Method",
+  "Choose route to unbranched propylbenzene",
+  "Why not directly react benzene with 1-chloropropane/AlCl₃?",
+  "Direct FC alkylation can rearrange. Install acyl group then reduce.",
+  "CH₃CH₂COCl/AlCl₃ gives propiophenone; Clemmensen or Wolff–Kishner gives n-propylbenzene.",
+  "Substituents must tolerate reduction; aromatic ring must support FC.",
+  ""
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Method",
+  "Predict major dinitro substitution site",
+  "Predict the preferred second nitration site of nitrobenzene.",
+  "NO₂ withdraws by resonance, meta sigma complex avoids especially destabilised contributor.",
+  "m-dinitrobenzene major.",
+  "Strong deactivation requires harsher conditions; regioselectivity not absolute.",
+  ""
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Exception",
+  "Halogens on benzene",
+  "Why is chlorobenzene deactivating but ortho/para directing?",
+  "−I reduces overall ring reactivity; +M stabilises o/p sigma complex.",
+  "Both effects coexist.",
+  "Do not equate activation with directing position.",
+  ""
+ ],
+ [
+  "Aromatic hydrocarbons",
+  "Exception",
+  "Benzylic hydrogen check",
+  "Which oxidises to benzoic acid: ethylbenzene or tert-butylbenzene?",
+  "Check carbon directly attached to ring.",
+  "Ethylbenzene yes; tert-butylbenzene lacks benzylic H.",
+  "Ordinary vigorous KMnO₄ side-chain oxidation.",
+  ""
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Method",
+  "SN2 versus E2 on a primary substrate",
+  "Predict product of 1-bromopropane with NaCN and with bulky strong base.",
+  "Small nucleophile attacks carbon; bulky base abstracts beta H.",
+  "NaCN → butanenitrile; bulky base → propene favoured.",
+  "Conditions matter; alkyl halide carbon count and nitrile carbon both track.",
+  ""
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Method",
+  "SN2 inversion without guessing R/S",
+  "If a chiral alkyl bromide undergoes clean SN2, must R become S?",
+  "Geometry inverts; priorities may also change on replacing Br.",
+  "Not necessarily. Reassign CIP after reaction.",
+  "Walden inversion is spatial, not always letter inversion.",
+  ""
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Method",
+  "Select nucleophile to extend carbon chain",
+  "Convert ethyl bromide to propionic acid.",
+  "Cyanide adds one carbon; hydrolysis converts nitrile carbon to acid.",
+  "KCN then acidic hydrolysis → CH₃CH₂COOH.",
+  "AgCN favours isocyanide in standard cases.",
+  ""
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Exception",
+  "Neopentyl halide is not a fast primary substrate",
+  "Compare ethyl bromide and neopentyl bromide in SN2.",
+  "Beta branching blocks backside trajectory.",
+  "Ethyl bromide faster.",
+  "Degree alone insufficient; consider entire local geometry.",
+  ""
+ ],
+ [
+  "Haloalkanes & haloarenes",
+  "Exception",
+  "Aryl fluoride in activated SNAr",
+  "Why can p-nitrofluorobenzene react faster than p-nitrochlorobenzene?",
+  "Addition to electron-poor ring can determine rate; F strong −I.",
+  "Activated addition–elimination SNAr often ArF faster.",
+  "Ordinary alkyl SN2 leaving-group order differs.",
+  ""
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Method",
+  "Choose alcohol oxidation reagent",
+  "Convert butan-1-ol to butanal instead of butanoic acid.",
+  "Avoid strongly aqueous oxidant; controlled mild oxidation.",
+  "PCC or other suitable anhydrous aldehyde-selective oxidant.",
+  "PCC not an absolute guarantee for every substrate.",
+  ""
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Method",
+  "Grignard retrosynthesis for tertiary alcohol",
+  "Give a route to 2-methylpropan-2-ol using Grignard.",
+  "Break one C–C bond at OH carbon to reveal ketone plus R.",
+  "Acetone + CH₃MgBr, then H₃O⁺.",
+  "Dry conditions until workup; free acidic H quenches reagent.",
+  ""
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Method",
+  "Williamson design for anisole",
+  "Which pair works: phenoxide + CH₃I or methoxide + PhI?",
+  "SN2 at methyl possible; aryl sp² carbon unsuitable.",
+  "PhONa + CH₃I → PhOCH₃.",
+  "Activated SNAr is a different mechanism.",
+  ""
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Method",
+  "Phenol versus acid using base tests",
+  "Distinguish phenol from benzoic acid with NaHCO₃.",
+  "Benzoic acid stronger than carbonic acid; evolves CO₂.",
+  "Benzoic acid bubbles, phenol normally no effervescence.",
+  "Very acidic substituted phenols can be exceptions.",
+  ""
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Exception",
+  "Ether cleavage cannot replace phenolic oxygen",
+  "What does anisole give with excess HI?",
+  "Protonate ether; I⁻ attacks methyl.",
+  "Phenol + CH₃I; phenol remains.",
+  "Do not write iodobenzene + methanol for ordinary HI cleavage.",
+  ""
+ ],
+ [
+  "Alcohols, phenols & ethers",
+  "Exception",
+  "Tertiary alcohol and oxidation",
+  "Why does tert-butanol resist normal oxidation to a carbonyl?",
+  "OH-bearing carbon has no H to remove.",
+  "Simple oxidation to corresponding ketone impossible without C–C cleavage.",
+  "Strong conditions may degrade; hot Cu favours dehydration.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Method",
+  "Identify aldol donor and acceptor",
+  "Acetaldehyde self-aldol: identify new bond and product.",
+  "Donor alpha carbon attacks another aldehyde carbonyl carbon.",
+  "CH₃CH(OH)CH₂CHO; dehydration gives crotonaldehyde.",
+  "Beta-hydroxy aldehyde before dehydration.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Method",
+  "Use formaldehyde for crossed Cannizzaro",
+  "Convert benzaldehyde to benzyl alcohol with concentrated NaOH and HCHO.",
+  "HCHO preferentially oxidised and transfers hydride.",
+  "PhCH₂OH + HCOONa.",
+  "Aldehyde without alpha H; ordinary aldol competes for enolizable partners.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Method",
+  "Detect all iodoform-positive motifs",
+  "Which of ethanol, propan-1-ol, propan-2-ol and acetone give iodoform?",
+  "CH₃CO– or oxidisable CH₃CH(OH)– motif.",
+  "Ethanol, propan-2-ol, acetone positive; propan-1-ol negative.",
+  "Ethanol exception is through acetaldehyde.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Method",
+  "Select carbonyl protection in multistep synthesis",
+  "How to protect an aldehyde from a basic nucleophile then restore it?",
+  "Acetal formation in acid; acetal stable to many bases.",
+  "Diol/H⁺ then later aqueous H⁺ hydrolysis.",
+  "Acetal not stable to prolonged acidic conditions.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Method",
+  "Identify unknown from carbonyl tests",
+  "A compound gives DNPH and Tollens positive but Fehling negative. Give a likely class.",
+  "DNPH suggests carbonyl; Tollens suggests aldehyde; aromatic aldehyde often Fehling negative.",
+  "Benzaldehyde is a plausible example, not uniquely determined.",
+  "Other reducing compounds may cause exceptions.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Exception",
+  "Alpha H decides Cannizzaro versus aldol",
+  "Does acetaldehyde give classical Cannizzaro under ordinary textbook conditions?",
+  "Has alpha H; enolate formation allows aldol.",
+  "Aldol favoured; benzaldehyde/formaldehyde classical Cannizzaro.",
+  "Do not use carbonyl presence alone.",
+  ""
+ ],
+ [
+  "Carbonyl compounds & acids",
+  "Exception",
+  "Aldehyde selective reduction is condition dependent",
+  "Can uncontrolled excess DIBAL always stop ester at aldehyde?",
+  "Temperature, equivalents, workup matter.",
+  "No; further reduction possible.",
+  "Controlled cold conditions are essential.",
+  ""
+ ],
+ [
+  "Amines & diazonium salts",
+  "Method",
+  "One-carbon difference in amide conversions",
+  "Compare products from propanamide with LAH and Br₂/NaOH.",
+  "LAH retains carbonyl C; Hofmann loses carbonyl C.",
+  "Propan-1-amine versus ethanamine.",
+  "Both start from primary amide but carbon accounting differs.",
+  ""
+ ],
+ [
+  "Amines & diazonium salts",
+  "Method",
+  "Synthesize p-bromoaniline selectively",
+  "How to avoid 2,4,6-tribromination of aniline?",
+  "Protect NH₂ by acetylation, brominate then hydrolyse.",
+  "Acetanilide → p-bromoacetanilide major → p-bromoaniline.",
+  "Direct bromine water strongly activates ring.",
+  ""
+ ],
+ [
+  "Amines & diazonium salts",
+  "Method",
+  "Diazonium synthetic hub",
+  "Convert aniline to benzonitrile and fluorobenzene separately.",
+  "First diazotize at 0–5°C; choose nucleophile or counterion.",
+  "CuCN → PhCN; HBF₄ then heat → PhF.",
+  "Do not confuse Sandmeyer halogenations with Balz–Schiemann.",
+  ""
+ ],
+ [
+  "Amines & diazonium salts",
+  "Method",
+  "Hinsberg test interpretation",
+  "An amine gives sulfonamide insoluble in alkali. Which class is likely?",
+  "No acidic N–H in sulfonamide indicates secondary amine.",
+  "Secondary amine.",
+  "Tertiary amine does not form sulfonamide in standard test; dissolves in acid.",
+  ""
+ ],
+ [
+  "Amines & diazonium salts",
+  "Exception",
+  "Methylamine with nitrous acid",
+  "What is the principal oxygen-containing product of CH₃NH₂ + HNO₂?",
+  "Unstable aliphatic diazonium gives substitution by water.",
+  "Methanol, not dimethyl ether.",
+  "Higher alkyl amines may give rearranged/elimination mixtures.",
+  ""
+ ],
+ [
+  "Amines & diazonium salts",
+  "Exception",
+  "Gabriel does not make aniline",
+  "Can chlorobenzene replace alkyl bromide in classical Gabriel synthesis?",
+  "Key step is ordinary SN2.",
+  "No; sp² aryl C does not undergo ordinary SN2.",
+  "Use reduction of nitrobenzene or another suitable aryl amination.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Method",
+  "Count reducing disaccharides",
+  "Among sucrose, maltose and lactose, which are reducing?",
+  "Check free anomeric OH, not total OH count.",
+  "Maltose and lactose reducing; sucrose nonreducing.",
+  "Sucrose hydrolysate is reducing.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Method",
+  "Predict glucose epimers",
+  "D-glucose OH sequence RLRR. Which sequence is D-mannose?",
+  "Mannose differs only at C2.",
+  "LLRR.",
+  "D-galactose RLLR differs at C4.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Method",
+  "Peptide mass and number of bonds",
+  "Three amino acids have masses 75, 89 and 119. Find linear tripeptide mass.",
+  "Two peptide bonds means two H₂O lost.",
+  "75+89+119−36=247 g/mol.",
+  "Cyclic peptide would lose three waters.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Method",
+  "DNA H-bond and base composition",
+  "A double-stranded DNA has 100 base pairs, 40 GC pairs. Count hydrogen bonds.",
+  "AT has 2, GC 3.",
+  "60×2+40×3=240.",
+  "Count base pairs not total bases.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Method",
+  "Amino acid isoelectric point",
+  "An acidic amino acid has pKa 2.1, 4.2, 9.6. Estimate pI.",
+  "Neutral zwitterion bracketed by lower two.",
+  "(2.1+4.2)/2=3.15.",
+  "Basic amino acid usually uses upper two.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Exception",
+  "Fructose is reducing",
+  "Why does a ketose give Fehling positive?",
+  "Alkaline enediol tautomerisation forms reducing aldoses.",
+  "Fructose reduces Fehling.",
+  "A carbonyl type alone does not decide sugar reducing ability.",
+  ""
+ ],
+ [
+  "Biomolecules",
+  "Exception",
+  "D/L and rotation are unrelated",
+  "Does D-fructose rotate light to right?",
+  "D is relative configuration, not sign.",
+  "No; D-fructose is levorotatory under conventional conditions.",
+  "D-glucose is dextrorotatory but not because D means +.",
+  ""
+ ],
+ [
+  "Purification & elemental analysis",
+  "Method",
+  "Combustion analysis to empirical formula",
+  "0.44 g CO₂ and 0.18 g H₂O are formed. Find C:H mole ratio.",
+  "C moles 0.44/44=0.01; H moles 2×0.18/18=0.02.",
+  "C:H = 1:2.",
+  "Need sample mass and other elements for complete empirical formula.",
+  ""
+ ],
+ [
+  "Purification & elemental analysis",
+  "Method",
+  "TLC Rf calculation",
+  "Spot travels 3 cm; solvent front 7.5 cm. Find Rf.",
+  "Divide from same baseline.",
+  "Rf=0.40.",
+  "Rf is condition dependent and must lie between 0 and 1 for usual TLC.",
+  ""
+ ],
+ [
+  "Purification & elemental analysis",
+  "Method",
+  "Select purification method",
+  "Separate two thermally stable miscible liquids with close boiling points.",
+  "Repeated vapour–liquid equilibria are needed.",
+  "Fractional distillation.",
+  "Azeotrope can limit purity.",
+  ""
+ ],
+ [
+  "Purification & elemental analysis",
+  "Exception",
+  "Kjeldahl nitrogen scope",
+  "Why is classical Kjeldahl unsuitable for nitrobenzene without modification?",
+  "Nitro nitrogen not quantitatively converted to ammonium in ordinary digestion.",
+  "Use a suitable modified method or Dumas.",
+  "Do not assume all organic nitrogen estimated by classical method.",
+  ""
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Method",
+  "Distinguish phenol, alcohol and acid",
+  "Suggest a sequence of tests for benzoic acid, phenol and ethanol.",
+  "NaHCO₃ identifies acid; FeCl₃ and bromine water confirm phenol; remaining alcohol.",
+  "Benzoic acid CO₂; phenol coloured complex/white ppt; ethanol no these responses.",
+  "Complementary tests are better than single result.",
+  ""
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Method",
+  "Remove interfering ions before silver halide test",
+  "Why boil sodium fusion extract with nitric acid before AgNO₃?",
+  "CN⁻ and S²⁻ could precipitate silver salts.",
+  "Acid pretreatment removes interference; then add AgNO₃.",
+  "Use HNO₃ not HCl, which introduces chloride.",
+  ""
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Exception",
+  "Ninhydrin colour of proline",
+  "Why is proline different in ninhydrin test?",
+  "It is a secondary amino acid with cyclic amino group.",
+  "Often yellow instead of Ruhemann purple.",
+  "Colour varies with conditions; ninhydrin not protein-specific.",
+  ""
+ ],
+ [
+  "Practical chemistry & salt analysis",
+  "Exception",
+  "Bromine decolourisation not exclusive alkene test",
+  "Can phenol decolourise bromine water without an isolated alkene?",
+  "Activated aromatic substitution consumes bromine.",
+  "Yes; often gives white tribromophenol ppt.",
+  "Use observation plus other functional-group tests.",
+  ""
+ ]
+];
