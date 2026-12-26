@@ -16,7 +16,7 @@ Formula Recall uses keyFormula from study packs and completed mocks. Add custom 
 Photos are saved on this browser in IndexedDB. Use Photo Log > Export photos to keep a separate backup before clearing site data or switching devices. Restore photos imports that backup without overwriting existing photos. Photos are excluded from Cloud Sync and the regular library backup.
 
 Revision tab (2.9.0)
-revision-data.js is an independently authored chapter bank for JEE Main Paper 1, separate from study packs, mock questions and Formula Recall. Keep revision.js, revision-data.js, revision-methods.js, revision-additions.js, revision-physics.js and revision.css alongside index.html. Stars and your last chapter are local to this browser. The scope reference is https://jeemain.nta.nic.in/document/syllabus-2027/
+revision-data.js is an independently authored chapter bank for JEE Main Paper 1, separate from study packs, mock questions and Formula Recall. Keep revision.js, revision-data.js, revision-methods.js, revision-additions.js, revision-physics.js, revision-organic.js, revision-physical.js and revision.css alongside index.html. Stars and your last chapter are local to this browser. The scope reference is https://jeemain.nta.nic.in/document/syllabus-2027/
 
 Use Methods for worked shortcuts (tick the two-solution filter to compare approaches) and Exceptions for conditions and counterexamples. Switch on Recall to see a prompt before revealing the reasoning. Search and Saved work with all five views. The example bank in revision-methods.js ships offline and does not read question data.
 
@@ -27,3 +27,5 @@ Use New in Physics to isolate the new formula and method cards. Direct links use
 
 Visual Physics Atlas (2.9.0)
 All 29 Physics chapters include an expanded Visual Physics Atlas with 311 interactive SVG diagrams, tailored self-test recall prompts, and inline diagram rendering on matching formula and concept cards.
+
+Physical Chemistry revision (Units 1–8 and relevant practical work): choose Chemistry → Physical + practical. Use Hide marked extensions for a more exam-focused pass, New updates only for additions, and Learn/Recall/Reverse Recall/Rapid Revision for the linked SVG atlas. Cards prefixed Extension cover enrichment beyond explicitly listed JEE Main 2027 topics. The generated bank is original, independent of imported tests, and available offline.

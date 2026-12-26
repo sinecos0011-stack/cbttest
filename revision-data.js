@@ -3242,7 +3242,7 @@ const revisionBook = [
      "\\ce{O2}:K\\sigma_{2p}^2\\pi_{2p}^4(\\pi^*_{2p})^2",
      "\\ce{F2}:K\\sigma_{2p}^2\\pi_{2p}^4(\\pi^*_{2p})^4"
     ],
-    "Yahan K sirf common 2s filling hai. Pi pair ka total occupation likha hai. Do degenerate orbitals par Hund rule lagao."
+    "Yahan K sirf common 2s filling hai. Pi pair ka total occupation likha hai. Do degenerate orbitals par Hund rule lagao. The 1s core is omitted and does not change elementary bond order."
    ]
   ]
  ],
@@ -3516,7 +3516,7 @@ const revisionBook = [
     [
      "p_i=K_Hx_i"
     ],
-    "Dilute dissolved gas ke liye partial pressure lo. Same pressure par higher $K_H$ means lower solubility. Heating se most gases ki solubility ghatati hai."
+    "Dilute dissolved gas ke liye partial pressure lo. Same pressure par higher $K_H$ means lower solubility. Heating se many nonreacting gases ki water solubility ghatati hai, but temperature dependence is system-specific."
    ],
    [
     "Mass action and reaction quotient",
@@ -3710,7 +3710,7 @@ const revisionBook = [
     [
      "\\sum_i a_i\\,ON_i=q_{\\rm species}"
     ],
-    "Free element zero, F usually −1, O peroxide mein −1 aur superoxide mein average −½. H metal hydrides mein −1 hai. Increase se oxidation hota hai."
+    "Free element zero; F compounds mein −1, O peroxide mein −1 aur superoxide mein average −½. Fluorine compounds of oxygen mein O positive bhi ho sakta hai. H metal hydrides mein −1 hai. Increase se oxidation hota hai."
    ],
    [
     "Half-reaction balance",
@@ -3740,14 +3740,14 @@ const revisionBook = [
      "R=\\rho l/A,\\quad G=1/R",
      "\\kappa=G(l/A),\\quad l/A=\\kappa_{\\rm std}R_{\\rm std}"
     ],
-    "Metal mein electrons aur solution mein ions carry karte hain. Temperature badhne par typical metallic resistance aur ionic mobility badhte hain."
+    "Metals mein electrons aur electrolyte mein ions current carry karte hain. Temperature rise par ordinary metal resistance usually badhta hai; electrolyte conductivity usually badhti hai, but viscosity, speciation and solvent matter."
    ],
    [
     "Molar conductivity",
     [
      "\\Lambda_m=\\frac{1000\\kappa}{C}"
     ],
-    "$\\kappa$ in S/cm aur C in mol/L se S cm²/mol milta hai. Dilution par conductivity ghatati, molar conductivity badhti hai."
+    "$\\kappa$ in S/cm aur C in mol/L se S cm²/mol milta hai. Ordinary dilute electrolyte mein further dilution se conductivity generally ghatati hai aur molar conductivity limiting value ki taraf badhti hai. Temperature fixed rakho."
    ],
    [
     "Kohlrausch law",
@@ -5433,7 +5433,7 @@ const revisionBook = [
      "\\ce{[Fe(H2O)5(NO)]^2+}",
      "\\ce{AgCl + 2NH3 <=> [Ag(NH3)2]+ + Cl-}"
     ],
-    "Nitrate brown ring se pehle nitrite interference check karo. Nitrite acidified iodide-starch ko blue kar sakta hai. AgBr concentrated ammonia mein soluble, AgI insoluble."
+    "Nitrate brown ring se pehle nitrite interference check karo. Nitrite acidified iodide-starch ko blue kar sakta hai. AgCl dilute ammonia mein soluble; AgBr concentrated ammonia mein appreciably soluble (conditions matter); AgI usual test conditions mein effectively insoluble."
    ],
    [
     "Enthalpy experiments",

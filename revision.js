@@ -27,11 +27,16 @@ const revisionTab = (() => {
   const physicsChapters=new Set(revisionBook.filter(([s])=>s==='Physics').map(c=>c[2]));
   const extraOrganicMethods=typeof organicMethods!=='undefined'?organicMethods:[];
   const organicChapters=new Set(typeof organicNotes!=='undefined'?organicNotes.map(x=>x[0]):[]);
-  for(const bank of [revisionMethods,revisionAdditions,physicsMethods,extraOrganicMethods]) {
+  const physicalChapters=new Set(typeof physicalNotes!=='undefined'?physicalNotes.map(x=>x[0]):[]);
+  const extraPhysicalMethods=typeof physicalMethods!=='undefined'?physicalMethods:[];
+  const isExtension=(label,cue)=>/^Extension\s*[·:—–-]/i.test(label)||/^(?:\s*\(?Extension\b|\s*\(?JEE Advanced only\b)/i.test(cue||'');
+  let chemistryScope='all';
+  const inChemistryScope=c=>c.subject!=='Chemistry'||chemistryScope==='all'||(chemistryScope==='physical'?physicalChapters.has(c.name):chemistryScope==='organic'?organicChapters.has(c.name):!physicalChapters.has(c.name)&&!organicChapters.has(c.name));
+  for(const bank of [revisionMethods,revisionAdditions,physicsMethods,extraOrganicMethods,extraPhysicalMethods]) {
     for(const [name,kind,label,prompt,cue,example,trap,alternate] of bank) {
       if(!byChapter.has(name)) byChapter.set(name,[]);
-      const fresh=bank===extraOrganicMethods || (physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions);
-      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh});
+      const fresh=bank===extraOrganicMethods || bank===extraPhysicalMethods || (physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions);
+      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh,physical:bank===extraPhysicalMethods,organic:bank===extraOrganicMethods,extension:bank===extraPhysicalMethods&&isExtension(label,cue)});
     }
   }
   const chapters = revisionBook.map(([subject, unit, name, entries],index) => {
@@ -46,7 +51,12 @@ const revisionTab = (() => {
     }
     if(subject==='Chemistry' && typeof organicNotes!=='undefined') {
       for(const [chapter,label,eq,cue] of organicNotes) {
-        if(chapter===name) notes.push({label,eq,cue,fresh:true});
+        if(chapter===name) notes.push({label,eq,cue,fresh:true,organic:true});
+      }
+    }
+    if(subject==='Chemistry' && typeof physicalNotes!=='undefined') {
+      for(const [chapter,label,eq,cue] of physicalNotes) {
+        if(chapter===name) notes.push({label,eq,cue,fresh:true,physical:true,extension:isExtension(label,cue)});
       }
     }
     const cards=byChapter.get(name)||[];
@@ -123,9 +133,13 @@ const revisionTab = (() => {
     el('two').hidden=mode!=='Methods';
     const recent=el('physics-new');
     if(subject==='Mathematics') recent.checked=false;
+    const coreOnly=subject==='Chemistry' && ['all','physical'].includes(chemistryScope) && el('core-only').checked;
     const terms=plain(el('search').value).split(' ').filter(Boolean);
     results=chapters.map(c=>({...c,rows:c.rows.filter(r=>
-      (!recent.checked || c.subject!==subject || (r.fresh && (subject!=='Chemistry'||organicChapters.has(c.name)))) &&
+      inChemistryScope(c) &&
+      (!(c.subject==='Chemistry' && chemistryScope==='physical' && r.organic) && !(c.subject==='Chemistry' && chemistryScope==='organic' && r.physical)) &&
+      (!coreOnly||c.subject!=='Chemistry'||!r.extension) &&
+      (!recent.checked || c.subject!==subject || (r.fresh && (subject!=='Chemistry'||chemistryScope==='all'||(chemistryScope==='physical'?r.physical:chemistryScope==='organic'?r.organic:true)))) &&
       (!onlySaved || saved.has(r.id)) && inView(r) &&
       terms.every(w=>r.text.includes(w)))})).filter(c=>c.rows.length);
     if (!recent.checked && preferFirst && results.length && !results.some(c=>c.subject===subject)) subject=results[0].subject;
@@ -140,11 +154,14 @@ const revisionTab = (() => {
       }
     }
     matches=results.filter(c=>c.subject===subject);
+    el('chemistry-scope-wrap').hidden=subject!=='Chemistry';
+    el('chemistry-scope').value=chemistryScope;
+    el('core-wrap').hidden=subject!=='Chemistry'||!['all','physical'].includes(chemistryScope);
     el('physics-option').hidden=subject==='Mathematics';
     const recentLabel=el('physics-option');
-    if(recentLabel.lastChild?.nodeType===3) recentLabel.lastChild.nodeValue=subject==='Chemistry'?' Organic updates only':' New in Physics';
+    if(recentLabel.lastChild?.nodeType===3) recentLabel.lastChild.nodeValue=subject==='Chemistry'?' New updates only':' New in Physics';
     el('pair-label').textContent=subject==='Physics'?'Two solutions only':'Show only questions with two solutions';
-    group('subjects',subjects,subject,s=>{if(subject!==s)el('physics-new').checked=false;subject=s;weakVisuals=false;refresh();});
+    group('subjects',subjects,subject,s=>{if(subject!==s)el('physics-new').checked=false;subject=s;weakVisuals=false;visualMode='Learn';refresh();});
     group('views',views,mode,v=>{mode=v;refresh(true);});
     saveLabel();
     el('recall').setAttribute('aria-pressed',recall);
@@ -170,7 +187,7 @@ const revisionTab = (() => {
       picker.add(new Option('No matching chapters',''));
       const hint=onlySaved && !saved.size?'Star an entry to save it here.':results.length?'Try another subject.':'Try a shorter search or clear the filters.';
       el('content').innerHTML=`<div class="rv-sheet rv-empty"><strong>No matches in ${esc(subject)}</strong><p>${hint}</p><button class="rv-button" type="button">Clear filters</button></div>`;
-      el('content').querySelector('button').onclick=()=>{el('search').value='';el('paired').checked=false;recent.checked=false;onlySaved=false;mode='All';refresh();};
+      el('content').querySelector('button').onclick=()=>{el('search').value='';el('paired').checked=false;recent.checked=false;el('core-only').checked=false;chemistryScope='all';onlySaved=false;mode='All';refresh();};
     }
   }
   function updateStar(b,row) {
@@ -275,11 +292,15 @@ const revisionTab = (() => {
         if(n) summary.push(count(n,kind.toLowerCase()));
       }
     }
-    const hasOrgAtlas=ch.subject==='Chemistry' && typeof organicDiagrams!=='undefined' && Array.isArray(organicDiagrams[ch.name]) && organicDiagrams[ch.name].length>0;
-    const visual=(ch.subject==='Physics' || hasOrgAtlas) && ['All','Formulae','Concepts'].includes(mode);
+    const hasOrgAtlas=ch.subject==='Chemistry' && chemistryScope!=='physical' && typeof organicDiagrams!=='undefined' && Array.isArray(organicDiagrams[ch.name]) && organicDiagrams[ch.name].length>0;
+    const hasPhysicalAtlas=ch.subject==='Chemistry' && chemistryScope!=='organic' && typeof physicalDiagrams!=='undefined' && Array.isArray(physicalDiagrams[ch.name]) && physicalDiagrams[ch.name].length>0;
+    const visual=(ch.subject==='Physics' || hasOrgAtlas || hasPhysicalAtlas) && ['All','Formulae','Concepts'].includes(mode);
+    const allowed=new Set(ch.rows.filter(r=>!r.kind).map(r=>r.label));
     const vm=recall?'Recall':visualMode;
     const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+['Learn','Recall','Reverse Recall','Rapid Revision'].map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak diagrams</button></div>':'';
-    const getAtlas=(n,t,m)=>hasOrgAtlas?organicAtlas(n,t,m):physicsAtlas(n,t,m);
+    const getAtlas=(n,t,m)=>ch.subject==='Physics'?physicsAtlas(n,t,m):
+      (hasPhysicalAtlas?chemistryAtlas(n,t,m,physicalDiagrams,'Physical',allowed):'')+
+      (hasOrgAtlas?organicAtlas(n,t,m):'');
     const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
@@ -289,11 +310,13 @@ const revisionTab = (() => {
       article.className='rv-entry';
       article.dataset.number=row.number;
       article.innerHTML=`<div class="rv-line"><h3><small>${n2(row.number)}</small>${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
-      if(!row.kind && row.fresh) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
+      if(!row.kind && row.fresh && !row.physical) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
+      if(row.physical) article.dataset.physical='true';
+      if(row.extension) article.dataset.extension='true';
       if(row.kind) {
         article.dataset.kind=row.kind;
         const title=article.querySelector('h3');
-        title.innerHTML=`<small>${row.kind}</small>${row.fresh?'<span class="rv-new">New</span>':''}${recall?'':esc(row.label)}`;
+        title.innerHTML=`<small>${row.kind}</small>${row.fresh&&!row.physical?'<span class="rv-new">New</span>':''}${recall?'':esc(row.label)}`;
         note(article,'prompt','',row.prompt);
       }
       const star=article.querySelector('button');
@@ -341,6 +364,9 @@ const revisionTab = (() => {
     closeReport();
     current=ch;
     subject=ch.subject;
+    chemistryScope='all';
+    el('core-only').checked=false;
+    weakVisuals=false;visualMode='Learn';
     mode=row.kind+'s';
     onlySaved=false;
     el('physics-new').checked=false;
@@ -423,9 +449,20 @@ const revisionTab = (() => {
   el('open-report').onclick=()=>openReport(subject);
   window.addEventListener('DOMContentLoaded',()=>{
     const url=new URL(location.href);
+    const physicalFocus=url.searchParams.get('physical')?.toLowerCase();
+    if(['visuals','formulae','methods','exceptions','concepts','all'].includes(physicalFocus)) {
+      subject='Chemistry'; chemistryScope='physical';
+      mode=physicalFocus==='formulae'?'Formulae':physicalFocus==='methods'?'Methods':physicalFocus==='exceptions'?'Exceptions':physicalFocus==='concepts'?'Concepts':'All';
+      visualMode=physicalFocus==='visuals'?'Rapid Revision':'Learn';
+      current=chapters.find(c=>c.name==='Mole concept & stoichiometry')||current;
+      switchStudyTab('revision');
+      url.searchParams.delete('physical');
+      history.replaceState(history.state,'',url);
+      return;
+    }
     const orgFocus=url.searchParams.get('organic')?.toLowerCase();
     if(['visuals','formulae','methods','exceptions','all'].includes(orgFocus)) {
-      subject='Chemistry';
+      subject='Chemistry';chemistryScope='organic';
       mode=orgFocus==='formulae'?'Formulae':orgFocus==='methods'?'Methods':orgFocus==='exceptions'?'Exceptions':'All';
       el('physics-new').checked=true;
       current=chapters.find(c=>c.name==='Organic foundations & nomenclature')||current;
@@ -457,6 +494,8 @@ const revisionTab = (() => {
   el('search').oninput=()=>refresh(true,true);
   el('paired').onchange=()=>refresh(true);
   el('physics-new').onchange=()=>refresh();
+  el('chemistry-scope').onchange=e=>{chemistryScope=e.target.value;weakVisuals=false;visualMode='Learn';refresh(true);};
+  el('core-only').onchange=()=>refresh(true);
   el('saved').onclick=()=>{onlySaved=!onlySaved;refresh(true);};
   el('recall').onclick=()=>{recall=!recall;refresh();};
   return {open:()=>{refresh();window.scrollTo({top:0,behavior:'instant'});}};
@@ -859,7 +898,11 @@ const revisionTab = (() => {
 
   function organicAtlas(name, target=null, visualMode='Learn') {
     if(typeof organicDiagrams==='undefined') return '';
-    let list=organicDiagrams[name]||[];
+    return chemistryAtlas(name,target,visualMode,organicDiagrams,'Organic');
+  }
+  function chemistryAtlas(name,target,visualMode,bank,category,allowed=null) {
+    let list=bank[name]||[];
+    if(allowed) list=list.filter(([entry])=>allowed.has(entry));
     if(!list.length) return '';
     if(target) list=list.filter(([entry])=>entry===target);
     if(weakVisuals && !target) list=list.filter(([,,k])=>['Forgot','Partial'].includes(visualRatings[name+'/'+k]));
@@ -873,7 +916,7 @@ const revisionTab = (() => {
       return '<figure class="rv-diagram" style="margin:8px 0;min-width:0"><strong>'+esc(title)+'</strong>'+body+rating+'</figure>';
     };
     const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px">'+list.map(card).join('')+'</div>';
-    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual Organic Chemistry Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
+    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual '+category+' Chemistry Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
   }
 
   function diagram(name) {

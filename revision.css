@@ -220,3 +220,8 @@ body:has(#rv-report[open]) {overflow:hidden}
 .rv-diagram .accent-dash {stroke:var(--study-warn);stroke-width:1.7;stroke-dasharray:4 3;fill:none}
 .rv-visual-rating {display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .rv-atlas summary {cursor:pointer}
+
+/* Physical chemistry: keep the extra navigation compact and the diagrams legible. */
+#rv-chemistry-scope {min-width:0;max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--study-bg);color:var(--study-text);padding:5px 8px;font-size:12px}
+#rv-chemistry-scope-wrap {flex-wrap:wrap}
+@media(max-width:480px){#rv-chemistry-scope-wrap:not([hidden]) {width:100%;justify-content:space-between}}
