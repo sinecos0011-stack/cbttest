@@ -29,3 +29,7 @@ Visual Physics Atlas (2.9.0)
 All 29 Physics chapters include an expanded Visual Physics Atlas with 311 interactive SVG diagrams, tailored self-test recall prompts, and inline diagram rendering on matching formula and concept cards.
 
 Physical Chemistry revision (Units 1–8 and relevant practical work): choose Chemistry → Physical + practical. Use Hide marked extensions for a more exam-focused pass, New updates only for additions, and Learn/Recall/Reverse Recall/Rapid Revision for the linked SVG atlas. Cards prefixed Extension cover enrichment beyond explicitly listed JEE Main 2027 topics. The generated bank is original, independent of imported tests, and available offline.
+
+Mathematics revision (2.9.9)
+Choose Study Mode → Revision → Mathematics. New in Mathematics isolates the new chapter cards. Hide marked extensions removes topics that are not explicitly listed in the Main syllabus (including marked legacy topics). Expand the chapter's “Formula bhool gaye? Rebuild it” for a first-principles approach. Original SVGs are linked to formula/concept cards and available in the chapter atlas in Learn, Recall, Reverse Recall and Rapid Revision modes; rate diagrams Forgot, Partial or Remembered to revisit weak diagrams. The bank ships offline and does not depend on imported question packs.
+Deep links: ?mathematics=all, ?mathematics=formulae, ?mathematics=concepts, ?mathematics=methods, ?mathematics=exceptions, ?mathematics=visuals and ?report=mathematics.

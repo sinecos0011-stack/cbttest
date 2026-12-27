@@ -225,3 +225,10 @@ body:has(#rv-report[open]) {overflow:hidden}
 #rv-chemistry-scope {min-width:0;max-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--study-bg);color:var(--study-text);padding:5px 8px;font-size:12px}
 #rv-chemistry-scope-wrap {flex-wrap:wrap}
 @media(max-width:480px){#rv-chemistry-scope-wrap:not([hidden]) {width:100%;justify-content:space-between}}
+
+/* Mathematics: chapter-specific first-principles prompt, collapsed by default. */
+.rv-rebuild {margin:10px 20px;border:1px solid var(--line);border-radius:10px;background:var(--study-bg);padding:8px 12px}
+.rv-rebuild summary {cursor:pointer;font-size:13px;font-weight:700;color:var(--ink)}
+.rv-rebuild p {margin:8px 0 3px;font-size:13px;line-height:1.6;color:var(--study-text)}
+@media(max-width:480px){.rv-rebuild{margin:8px 12px;padding:8px 10px}}
+.rv-extension {display:inline-block;font-size:10px;font-weight:650;color:var(--study-warn);background:var(--study-warn-bg);border-radius:5px;padding:3px 5px;margin-inline-start:5px;white-space:nowrap}

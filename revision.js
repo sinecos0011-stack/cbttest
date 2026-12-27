@@ -29,14 +29,26 @@ const revisionTab = (() => {
   const organicChapters=new Set(typeof organicNotes!=='undefined'?organicNotes.map(x=>x[0]):[]);
   const physicalChapters=new Set(typeof physicalNotes!=='undefined'?physicalNotes.map(x=>x[0]):[]);
   const extraPhysicalMethods=typeof physicalMethods!=='undefined'?physicalMethods:[];
+  const extraMathematicsMethods=typeof mathematicsMethods!=='undefined'?mathematicsMethods:[];
+  // Preserve legacy saved-card IDs while flagging enrichment not explicitly listed in NTA 2027.
+  const legacyMathExtensions={
+    'Applications of derivatives':['Tangent and normal','Rolle and mean value','Stationary inflection test'],
+    'Coordinates & straight lines':['Incentre and excentre'],
+    'Circles':['Power and tangent length','Tangent at a point','Tangent with given slope','Chord with given midpoint','Pair of tangents','Radical axis and family','Two circles and common tangents','Orthogonal circles','Radical axis without a common chord','Intersect a family of contact chords'],
+    'Parabola':['Focal chord','Tangent forms','Normal and cubic','Intersection of tangents','Contact and midpoint chords','Reflection property','Normals can merge','The vertex tangent has no finite slope'],
+    'Ellipse':['Tangent forms','Slope and support','Normal','Chord midpoint','Director circle'],
+    'Hyperbola':['Conjugate hyperbola','Tangent forms','Normal','Midpoint chord','Director circle','Rectangular hyperbola','Product form tangent and normal','Use the asymptotes as intercept axes','Distance product to asymptotes'],
+    'Probability & random variables':['Covariance in a sum','Linear combinations','Binomial distribution','Parity without summing every case'],
+    'Trigonometric functions & identities':['Sine and cosine rules','Triangle area','Triangle half angles']
+  };
   const isExtension=(label,cue)=>/^Extension\s*[·:—–-]/i.test(label)||/^(?:\s*\(?Extension\b|\s*\(?JEE Advanced only\b)/i.test(cue||'');
   let chemistryScope='all';
   const inChemistryScope=c=>c.subject!=='Chemistry'||chemistryScope==='all'||(chemistryScope==='physical'?physicalChapters.has(c.name):chemistryScope==='organic'?organicChapters.has(c.name):!physicalChapters.has(c.name)&&!organicChapters.has(c.name));
-  for(const bank of [revisionMethods,revisionAdditions,physicsMethods,extraOrganicMethods,extraPhysicalMethods]) {
+  for(const bank of [revisionMethods,revisionAdditions,physicsMethods,extraOrganicMethods,extraPhysicalMethods,extraMathematicsMethods]) {
     for(const [name,kind,label,prompt,cue,example,trap,alternate] of bank) {
       if(!byChapter.has(name)) byChapter.set(name,[]);
-      const fresh=bank===extraOrganicMethods || bank===extraPhysicalMethods || (physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions);
-      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh,physical:bank===extraPhysicalMethods,organic:bank===extraOrganicMethods,extension:bank===extraPhysicalMethods&&isExtension(label,cue)});
+      const fresh=bank===extraOrganicMethods || bank===extraPhysicalMethods || bank===extraMathematicsMethods || (physicsChapters.has(name)?bank===physicsMethods:bank===revisionAdditions);
+      byChapter.get(name).push({kind,label,prompt,cue,example,trap,alternate,eq:[],fresh,physical:bank===extraPhysicalMethods,organic:bank===extraOrganicMethods,mathematics:bank===extraMathematicsMethods,extension:(bank===extraPhysicalMethods||bank===extraMathematicsMethods)&&isExtension(label,cue)});
     }
   }
   const chapters = revisionBook.map(([subject, unit, name, entries],index) => {
@@ -59,11 +71,16 @@ const revisionTab = (() => {
         if(chapter===name) notes.push({label,eq,cue,fresh:true,physical:true,extension:isExtension(label,cue)});
       }
     }
+    if(subject==='Mathematics' && typeof mathematicsNotes!=='undefined') {
+      for(const [chapter,label,eq,cue] of mathematicsNotes) {
+        if(chapter===name) notes.push({label,eq,cue,fresh:true,mathematics:true,extension:isExtension(label,cue)});
+      }
+    }
     const cards=byChapter.get(name)||[];
     const rows=[...notes,...cards].map((row,i)=>{
       const {label,eq,cue,kind,prompt,example,trap,alternate}=row;
       const tags=kind==='Method'?'methods tricks tips shortcut':kind?'exceptions traps':'';
-      return {...row,number:i+1,id:[subject,name,label].join('/'),
+      return {...row,extension:row.extension||(subject==='Mathematics'&&legacyMathExtensions[name]?.includes(label))||false,number:i+1,id:[subject,name,label].join('/'),
         text:plain([name,aliases[name]||'',subject,label,cue,...eq,tags,prompt,example,trap,alternate,alternate?'another way alternative':''].join(' '))};
     });
     return {subject,unit,name,index,rows};
@@ -132,14 +149,13 @@ const revisionTab = (() => {
   function refresh(preferFirst=false,typing=false) {
     el('two').hidden=mode!=='Methods';
     const recent=el('physics-new');
-    if(subject==='Mathematics') recent.checked=false;
-    const coreOnly=subject==='Chemistry' && ['all','physical'].includes(chemistryScope) && el('core-only').checked;
+    const coreOnly=(subject==='Mathematics'||(subject==='Chemistry' && ['all','physical'].includes(chemistryScope))) && el('core-only').checked;
     const terms=plain(el('search').value).split(' ').filter(Boolean);
     results=chapters.map(c=>({...c,rows:c.rows.filter(r=>
       inChemistryScope(c) &&
       (!(c.subject==='Chemistry' && chemistryScope==='physical' && r.organic) && !(c.subject==='Chemistry' && chemistryScope==='organic' && r.physical)) &&
-      (!coreOnly||c.subject!=='Chemistry'||!r.extension) &&
-      (!recent.checked || c.subject!==subject || (r.fresh && (subject!=='Chemistry'||chemistryScope==='all'||(chemistryScope==='physical'?r.physical:chemistryScope==='organic'?r.organic:true)))) &&
+      (!coreOnly||c.subject!==subject||!r.extension) &&
+      (!recent.checked || c.subject!==subject || (r.fresh && (subject==='Mathematics'?r.mathematics:subject!=='Chemistry'||chemistryScope==='all'||(chemistryScope==='physical'?r.physical:chemistryScope==='organic'?r.organic:true)))) &&
       (!onlySaved || saved.has(r.id)) && inView(r) &&
       terms.every(w=>r.text.includes(w)))})).filter(c=>c.rows.length);
     if (!recent.checked && preferFirst && results.length && !results.some(c=>c.subject===subject)) subject=results[0].subject;
@@ -156,12 +172,12 @@ const revisionTab = (() => {
     matches=results.filter(c=>c.subject===subject);
     el('chemistry-scope-wrap').hidden=subject!=='Chemistry';
     el('chemistry-scope').value=chemistryScope;
-    el('core-wrap').hidden=subject!=='Chemistry'||!['all','physical'].includes(chemistryScope);
-    el('physics-option').hidden=subject==='Mathematics';
+    el('core-wrap').hidden=subject!=='Mathematics'&&(subject!=='Chemistry'||!['all','physical'].includes(chemistryScope));
+    el('physics-option').hidden=false;
     const recentLabel=el('physics-option');
-    if(recentLabel.lastChild?.nodeType===3) recentLabel.lastChild.nodeValue=subject==='Chemistry'?' New updates only':' New in Physics';
+    if(recentLabel.lastChild?.nodeType===3) recentLabel.lastChild.nodeValue=subject==='Chemistry'?' New updates only':subject==='Mathematics'?' New in Mathematics':' New in Physics';
     el('pair-label').textContent=subject==='Physics'?'Two solutions only':'Show only questions with two solutions';
-    group('subjects',subjects,subject,s=>{if(subject!==s)el('physics-new').checked=false;subject=s;weakVisuals=false;visualMode='Learn';refresh();});
+    group('subjects',subjects,subject,s=>{if(subject!==s){el('physics-new').checked=false;el('core-only').checked=false;}subject=s;weakVisuals=false;visualMode='Learn';refresh();});
     group('views',views,mode,v=>{mode=v;refresh(true);});
     saveLabel();
     el('recall').setAttribute('aria-pressed',recall);
@@ -294,31 +310,39 @@ const revisionTab = (() => {
     }
     const hasOrgAtlas=ch.subject==='Chemistry' && chemistryScope!=='physical' && typeof organicDiagrams!=='undefined' && Array.isArray(organicDiagrams[ch.name]) && organicDiagrams[ch.name].length>0;
     const hasPhysicalAtlas=ch.subject==='Chemistry' && chemistryScope!=='organic' && typeof physicalDiagrams!=='undefined' && Array.isArray(physicalDiagrams[ch.name]) && physicalDiagrams[ch.name].length>0;
-    const visual=(ch.subject==='Physics' || hasOrgAtlas || hasPhysicalAtlas) && ['All','Formulae','Concepts'].includes(mode);
+    const chapterLabels=new Set(ch.rows.filter(r=>!r.kind).map(r=>r.label));
+    const hasMathAtlas=ch.subject==='Mathematics' && typeof mathematicsDiagrams!=='undefined' && Array.isArray(mathematicsDiagrams[ch.name]) && mathematicsDiagrams[ch.name].some(([entry])=>chapterLabels.has(entry));
+    const visual=(ch.subject==='Physics' || hasOrgAtlas || hasPhysicalAtlas || hasMathAtlas) && ['All','Formulae','Concepts'].includes(mode);
     const allowed=new Set(ch.rows.filter(r=>!r.kind).map(r=>r.label));
     const vm=recall?'Recall':visualMode;
     const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+['Learn','Recall','Reverse Recall','Rapid Revision'].map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak diagrams</button></div>':'';
     const getAtlas=(n,t,m)=>ch.subject==='Physics'?physicsAtlas(n,t,m):
       (hasPhysicalAtlas?chemistryAtlas(n,t,m,physicalDiagrams,'Physical',allowed):'')+
-      (hasOrgAtlas?organicAtlas(n,t,m):'');
+      (hasOrgAtlas?organicAtlas(n,t,m):'')+
+      (hasMathAtlas?chemistryAtlas(n,t,m,mathematicsDiagrams,'Mathematics',allowed):'');
     const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
+    if(ch.subject==='Mathematics' && mode==='All' && !recall && vm==='Learn' && !weakVisuals && !el('search').value && !onlySaved && typeof mathematicsRebuild!=='undefined' && mathematicsRebuild[ch.name]){
+      host.querySelector('.rv-chapter').insertAdjacentHTML('afterend','<details class="rv-rebuild"><summary>Formula bhool gaye? Rebuild it</summary><p>'+esc(mathematicsRebuild[ch.name])+'</p></details>');
+    }
     const entries=el('entries');
     for (const row of (visual && (vm==='Rapid Revision'||weakVisuals)?[]:ch.rows)) {
       const article=document.createElement('article');
       article.className='rv-entry';
       article.dataset.number=row.number;
       article.innerHTML=`<div class="rv-line"><h3><small>${n2(row.number)}</small>${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
-      if(!row.kind && row.fresh && !row.physical) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
+      if(!row.kind && row.fresh && !row.physical && !row.mathematics) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
       if(row.physical) article.dataset.physical='true';
+      if(row.mathematics) article.dataset.mathematics='true';
       if(row.extension) article.dataset.extension='true';
       if(row.kind) {
         article.dataset.kind=row.kind;
         const title=article.querySelector('h3');
-        title.innerHTML=`<small>${row.kind}</small>${row.fresh&&!row.physical?'<span class="rv-new">New</span>':''}${recall?'':esc(row.label)}`;
+        title.innerHTML=`<small>${row.kind}</small>${row.fresh&&!row.physical&&!row.mathematics?'<span class="rv-new">New</span>':''}${recall?'':esc(row.label)}`;
         note(article,'prompt','',row.prompt);
       }
+      if(row.extension && !/^Extension/i.test(row.label) && !(row.kind&&recall)) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-extension">Extension</span>');
       const star=article.querySelector('button');
       updateStar(star,row);
       star.onclick=()=>{
@@ -391,7 +415,7 @@ const revisionTab = (() => {
     let size=0,methods=0,exceptions=0;
     for(const ch of chapters) {
       if(ch.subject!==reportSubject) continue;
-      const rows=ch.rows.filter(r=>r.kind && (!fresh || r.fresh) && terms.every(t=>r.text.includes(t)));
+      const rows=ch.rows.filter(r=>r.kind && (!fresh || (ch.subject==='Mathematics'?r.mathematics:r.fresh)) && terms.every(t=>r.text.includes(t)));
       if(!rows.length) continue;
       const block=document.createElement('section');
       block.className='rv-report-chapter';
@@ -449,6 +473,17 @@ const revisionTab = (() => {
   el('open-report').onclick=()=>openReport(subject);
   window.addEventListener('DOMContentLoaded',()=>{
     const url=new URL(location.href);
+    const mathFocus=url.searchParams.get('mathematics')?.toLowerCase();
+    if(['visuals','formulae','methods','exceptions','concepts','all'].includes(mathFocus)) {
+      subject='Mathematics'; chemistryScope='all';
+      mode=mathFocus==='formulae'?'Formulae':mathFocus==='methods'?'Methods':mathFocus==='exceptions'?'Exceptions':mathFocus==='concepts'?'Concepts':'All';
+      visualMode=mathFocus==='visuals'?'Rapid Revision':'Learn';
+      current=current.subject==='Mathematics'?current:chapters.find(c=>c.subject==='Mathematics');
+      switchStudyTab('revision');
+      url.searchParams.delete('mathematics');
+      history.replaceState(history.state,'',url);
+      return;
+    }
     const physicalFocus=url.searchParams.get('physical')?.toLowerCase();
     if(['visuals','formulae','methods','exceptions','concepts','all'].includes(physicalFocus)) {
       subject='Chemistry'; chemistryScope='physical';
@@ -912,11 +947,11 @@ const revisionTab = (() => {
       const svg='<svg viewBox="0 0 340 165" width="340" height="165" role="img" aria-label="'+esc(title)+'" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" style="display:block;width:100%;max-width:495px;height:auto;margin:6px auto 2px">'+inner+'</svg>';
       const rating='<div class="rv-visual-rating" data-visual="'+esc(id)+'">'+['Forgot','Partial','Remembered'].map(v=>'<button type="button" class="rv-button" data-rating="'+v+'">'+v+'</button>').join('')+'</div>';
       const prompt='<p><strong>'+esc(q)+'</strong></p>';
-      const body=visualMode==='Reverse Recall'?'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
+      const body=visualMode==='Reverse Recall'?(category==='Mathematics'?prompt:'')+'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
       return '<figure class="rv-diagram" style="margin:8px 0;min-width:0"><strong>'+esc(title)+'</strong>'+body+rating+'</figure>';
     };
     const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px">'+list.map(card).join('')+'</div>';
-    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual '+category+' Chemistry Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
+    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual '+category+(category==='Mathematics'?' Atlas · ':' Chemistry Atlas · ')+list.length+' diagrams</summary>'+grid+'</details>';
   }
 
   function diagram(name) {
