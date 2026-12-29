@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta id="meta-theme-color" name="theme-color" content="#2D4D42" />
-  <meta name="description" content="NTA JEE (Main) CBT Engine v2.9.13 — Mock Test Runner, Dedicated Study Mode, Spaced Repetition Flashcards, Organic Chemistry (SMILES + mhchem) &amp; Master Analytics." />
+  <meta name="description" content="NTA JEE (Main) CBT Engine v2.9.14 — Mock Test Runner, Dedicated Study Mode, Spaced Repetition Flashcards, Organic Chemistry (SMILES + mhchem) &amp; Master Analytics." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NTA CBT Pro" />
   <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003366'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='72' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='10'/%3E%3Ctext x='256' y='258' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='162' font-weight='800' fill='%23ffffff'%3ENTA%3C/text%3E%3Crect x='116' y='306' width='280' height='64' rx='32' fill='%23fbbf24'/%3E%3Ctext x='256' y='351' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='800' fill='%230f172a'%3ECBT PRO%3C/text%3E%3C/svg%3E" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003366'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='96' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='72' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='10'/%3E%3Ctext x='256' y='258' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='162' font-weight='800' fill='%23ffffff'%3ENTA%3C/text%3E%3Crect x='116' y='306' width='280' height='64' rx='32' fill='%23fbbf24'/%3E%3Ctext x='256' y='351' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='38' font-weight='800' fill='%230f172a'%3ECBT PRO%3C/text%3E%3C/svg%3E" />
-  <title>NTA JEE (Main) CBT Engine v2.9.13</title>
+  <title>NTA JEE (Main) CBT Engine v2.9.14</title>
 
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +45,13 @@
     .w-6.h-6 { width: 1.5rem; height: 1.5rem; }
     .w-12.h-12 { width: 3rem; height: 3rem; }
     svg { max-width: 100%; }
+    #sr-key-editor {width:min(480px,96vw)}
+    #sr-key-fields {gap:8px}
+    #sr-key-fields label {display:flex;align-items:center;justify-content:space-between}
+    #sr-key-fields select {width:100px;font-weight:700}
+    #sr-key-fields select[aria-invalid=true] {border-color:var(--study-wrong);outline:1px solid var(--study-wrong)}
+    #sr-help-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;padding-top:12px}
+    #sr-help-list kbd {display:inline-block;min-width:24px;text-align:center;background:var(--study-surface);border:1px solid var(--study-border);padding:2px 5px;border-radius:5px;font-weight:700}
     #sr-key-toggle[aria-pressed="true"] {color:var(--study-accent);border-color:currentColor}
     #sr-options-area .sr-key-picked {outline:2px solid var(--study-accent);outline-offset:2px;background:var(--study-accent-soft)!important}
 
@@ -1416,7 +1423,7 @@ html:not(.dark) #view-launcher{background:linear-gradient(155deg,#e6f2f5,#f7f9fc
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">NTA CBT</h1>
-              <span class="px-1.5 py-0.5 rounded-full bg-white/15 text-blue-100 text-[9px] font-bold">v2.9.13</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-white/15 text-blue-100 text-[9px] font-bold">v2.9.14</span>
             </div>
           </div>
         </div>
@@ -1561,7 +1568,7 @@ html:not(.dark) #view-launcher{background:linear-gradient(155deg,#e6f2f5,#f7f9fc
           </button>
           <div class="flex items-center gap-1 min-w-0">
             <span class="text-sm font-extrabold truncate">&#127807; Study</span>
-            <span class="px-1.5 py-0.5 rounded-full bg-white/15 text-[9px] font-bold shrink-0">v2.9.13</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-white/15 text-[9px] font-bold shrink-0">v2.9.14</span>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -1893,23 +1900,18 @@ html:not(.dark) #view-launcher{background:linear-gradient(155deg,#e6f2f5,#f7f9fc
                 <span id="sr-q-subject" class="px-2 py-0.5 rounded-md text-[11px] font-bold study-surface-2">Subject</span>
                 <span id="sr-q-topic" class="text-[11px] font-semibold study-muted">Topic</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span id="sr-leitner-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
                 <button id="sr-key-toggle" type="button" title="Toggle keyboard mode (K)" aria-keyshortcuts="K" aria-pressed="false" class="study-surface-2 border text-xs font-bold px-2 py-1 rounded-lg">⌨ Keyboard off</button>
+                <button id="sr-key-edit" type="button" class="study-surface-2 border text-xs font-bold px-2 py-1 rounded-lg" aria-haspopup="dialog">Edit shortcuts</button>
                 <button id="sr-photos" type="button" class="study-surface-2 border text-xs font-bold px-2 py-1 rounded-lg">+ Photo</button>
               </div>
             </div>
 
             <div id="sr-key-bar" hidden>
               <details id="sr-key-help" class="study-surface-2 border rounded-xl px-3 py-2 text-xs">
-                <summary class="cursor-pointer font-bold"><span id="sr-key-status" aria-live="polite"></span> · Shortcuts (?)</summary>
-                <div class="pt-2" style="line-height:1.9">
-                  <div><b>1–4</b> Select · <b>Enter</b> Check, then next · <b>Esc</b> Clear selection</div>
-                  <div><b>← / P</b> Previous · <b>→ / N</b> Next or finish · <b>H</b> Reveal step</div>
-                  <div><b>S</b> Star · <b>J</b> Question grid · <b>B</b> Back to library</div>
-                  <div>Rate and advance · <b>R</b> Re-do · <b>Y</b> Shaky (3d) · <b>G</b> Got It (7d)</div>
-                  <div><b>K</b> Toggle keyboard mode · <b>Esc</b> Leave numerical input</div>
-                </div>
+                <summary class="cursor-pointer font-bold"><span id="sr-key-status" aria-live="polite"></span> · Shortcuts (<span id="sr-help-key"></span>)</summary>
+                <div id="sr-help-list"></div>
               </details>
             </div>
             <!-- Saved Trap Note Callout -->
@@ -2095,6 +2097,16 @@ html:not(.dark) #view-launcher{background:linear-gradient(155deg,#e6f2f5,#f7f9fc
     </div>
   </div>
 
+
+  <dialog id="sr-key-editor" class="st-dialog no-print" data-mode="study" aria-labelledby="sr-key-title">
+    <header><h2 id="sr-key-title">Edit shortcuts</h2><button id="sr-key-cancel" type="button" data-close aria-label="Cancel changes">×</button></header>
+    <div id="sr-key-fields" class="st-body"></div>
+    <div id="sr-key-error" role="alert" class="st-status error"></div>
+    <div class="st-row spread" style="padding:12px 16px;border-top:1px solid var(--study-border)">
+      <button type="button" class="st-btn" id="sr-key-reset">Restore defaults</button>
+      <button type="button" class="st-btn primary" id="sr-key-save">Save shortcuts</button>
+    </div>
+  </dialog>
 
   <dialog id="study-tools" data-mode="study" class="st-dialog no-print" aria-labelledby="st-title">
     <header><h2 id="st-title"></h2><button type="button" data-close aria-label="Close study tool">×</button></header>
@@ -3543,7 +3555,7 @@ html:not(.dark) #view-launcher{background:linear-gradient(155deg,#e6f2f5,#f7f9fc
   <!-- ===================================================================== -->
   <!-- ENGINE V2 JAVASCRIPT                                                  -->
   <!-- ===================================================================== -->
-  <script src="app.js?v=2913"></script>
+  <script src="app.js?v=2914"></script>
   <script src="study-tools.js?v=2912"></script>
   <script src="revision-data.js?v=298"></script>
   <script src="revision-methods.js?v=260"></script>

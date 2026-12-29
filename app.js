@@ -5870,19 +5870,107 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const pref = 'nta_study_keyboard_v1';
       let enabled = false, draft = '', currentDeck, index;
       try { enabled = localStorage.getItem(pref) === 'on'; } catch {}
-      const actions = new Map(Object.entries({
-        n:'next',ArrowRight:'next',p:'prev',ArrowLeft:'prev',s:'star',
-        h:'reveal',j:'jump',r:'redo',y:'shaky',g:'gotit',b:'back'
-      }));
+      const storageKey = 'nta_study_bindings_v1';
+      const commands = [
+        ['opt1','Option 1','1'],['opt2','Option 2','2'],['opt3','Option 3','3'],['opt4','Option 4','4'],
+        ['check','Check / continue','Enter'],['clear','Clear selection','Escape'],
+        ['next','Next / finish','n'],['nextAlt','Next (alternate)','ArrowRight'],
+        ['prev','Previous','p'],['prevAlt','Previous (alternate)','ArrowLeft'],
+        ['reveal','Reveal step','h'],['star','Star','s'],['jump','Question grid','j'],
+        ['redo','Re-do now','r'],['shaky','Shaky · 3 days','y'],['gotit','Got It · 7 days','g'],
+        ['back','Back to library','b'],['help','Show shortcuts','?'],['toggle','Keyboard on / off','k']
+      ];
+      const defaults = Object.fromEntries(commands.map(([id,,key])=>[id,key]));
+      const labels = new Map([[' ','Space'],['Escape','Esc'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowLeft','←'],['ArrowRight','→']]);
+      const name = key => labels.get(key) || (key.length===1 ? key.toUpperCase() : key);
+      const normalize = key => key.length===1 ? key.toLowerCase() : key;
+      const allowed = id => [
+        ...(id.startsWith('opt') ? [...'1234567890'] : []),
+        ...'abcdefghijklmnopqrstuvwxyz', 'Enter',' ','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown',
+        ...'?,;/[]'
+      ];
+      function valid(map) {
+        return commands.every(([id])=>allowed(id).includes(map?.[id])) &&
+          new Set(commands.map(([id])=>map[id])).size===commands.length;
+      }
+      let keys = {...defaults};
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (valid(saved)) keys = saved;
+      } catch {}
+      const editor = el('sr-key-editor');
+      const selects = new Map();
+      function updateHelp() {
+        toggle.title = 'Toggle keyboard mode ('+name(keys.toggle)+')';
+        toggle.setAttribute('aria-keyshortcuts',keys.toggle===' '?'Space':name(keys.toggle).length===1 && keys.toggle.length===1 ? name(keys.toggle) : keys.toggle);
+        el('sr-help-key').textContent = name(keys.help);
+        el('sr-help-list').replaceChildren();
+        for (const [id,label] of commands) {
+          const row = document.createElement('div');
+          const kbd = document.createElement('kbd');
+          kbd.textContent = name(keys[id]);
+          row.append(kbd,' '+label);
+          el('sr-help-list').append(row);
+        }
+      }
+      function validateEditor() {
+        const used = new Map();
+        for (const [id,label] of commands) {
+          const value = selects.get(id).value;
+          if (!used.has(value)) used.set(value,[]);
+          used.get(value).push(label);
+        }
+        for (const select of selects.values())
+          select.setAttribute('aria-invalid',String(used.get(select.value).length>1));
+        const duplicate = [...used].find(([,items])=>items.length>1);
+        el('sr-key-error').textContent = duplicate ? name(duplicate[0])+' is assigned to '+duplicate[1].join(' and ')+'. Choose different keys.' : '';
+        el('sr-key-save').disabled = !!duplicate;
+      }
+      function fillEditor(map) {
+        for (const [id,select] of selects) select.value = map[id];
+        validateEditor();
+      }
+      el('sr-key-edit').onclick = () => {
+        if (!selects.size) for (const [id,label] of commands) {
+          const row = document.createElement('label');
+          const select = document.createElement('select');
+          select.id = 'binding-'+id;
+          for (const key of allowed(id)) select.add(new Option(name(key),key));
+          select.onchange = validateEditor;
+          selects.set(id,select);
+          row.append(label,select);
+          el('sr-key-fields').append(row);
+        }
+        fillEditor(keys);
+        editor.showModal();
+        el('sr-key-fields').scrollTop=0;
+      };
+      el('sr-key-reset').onclick = () => fillEditor(defaults);
+      el('sr-key-cancel').onclick = () => editor.close();
+      el('sr-key-save').onclick = () => {
+        const next = Object.fromEntries([...selects].map(([id,s])=>[id,s.value]));
+        if (!valid(next)) return validateEditor();
+        try { localStorage.setItem(storageKey, JSON.stringify(next)); }
+        catch { el('sr-key-error').textContent='Could not save shortcuts. Check browser storage.'; return; }
+        keys = next;
+        updateHelp();
+        paint();
+        editor.close();
+        showToast('Shortcuts saved','success');
+      };
+      editor.onclose = () => el('sr-key-edit').blur();
+      updateHelp();
       function paint() {
         toggle.setAttribute('aria-pressed', String(enabled));
         toggle.textContent = enabled ? '⌨ Keyboard on' : '⌨ Keyboard off';
         bar.hidden = !enabled;
         if (!enabled) el('sr-key-help').open = false;
         const numeric = el('sr-num-input');
-        el('sr-key-status').textContent = draft ? 'Option '+draft+' selected · Enter to check' :
-          srChecked[srIndex] ? 'Enter to continue · N next · P previous' :
-          numeric ? 'Type a number · Enter to check' : '1–4 select · Enter to check · N next';
+        const check = name(keys.check), choices = [1,2,3,4].map(i=>name(keys['opt'+i])).join(' ');
+        el('sr-key-status').textContent = draft ? 'Option '+draft+' selected · '+check+' to check' :
+          srChecked[srIndex] ? check+' to continue · '+name(keys.next)+' next · '+name(keys.prev)+' previous' :
+          numeric ? 'Type a number · '+check+' to check' : choices+' select · '+check+' to check · '+name(keys.next)+' next';
+        if (numeric) el('btn-sr-num-submit').textContent = enabled ? 'Verify · '+check : 'Verify ↵';
         for (const opt of el('sr-options-area').querySelectorAll('[data-sr-opt]')) {
           const picked = opt.dataset.srOpt === draft;
           opt.classList.toggle('sr-key-picked', picked);
@@ -5911,23 +5999,24 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing ||
             el('view-study-runner').classList.contains('hidden') ||
             document.querySelector('dialog[open], div[id$="-modal"]:not(.hidden)')) return;
-        const key = e.key.length===1 ? e.key.toLowerCase() : e.key;
+        const key = normalize(e.key);
+        const command = commands.find(([id])=>keys[id]===key)?.[0];
         const target = e.target;
         if (target.isContentEditable || target.closest('input,textarea,select,[role="textbox"]')) {
-          if (enabled && key==='Escape' && target.id==='sr-num-input') target.blur();
+          if (enabled && command==='clear' && target.id==='sr-num-input') target.blur();
           return;
         }
         if (e.shiftKey && key!=='?') return;
-        if (key==='k') {
+        if (command==='toggle') {
           e.preventDefault();
           if (!e.repeat) changeMode();
           return;
         }
         if (!enabled) return;
         const cell = target.closest('[data-sr-idx]');
-        if (cell && ['ArrowLeft','ArrowRight','Escape','j'].includes(key)) {
+        if (cell && (['ArrowLeft','ArrowRight'].includes(key) || command==='clear' || command==='jump')) {
           e.preventDefault();
-          if (key==='Escape' || key==='j') {
+          if (command==='clear' || command==='jump') {
             toggleStudyPalette(false);
             el('btn-sr-jump').focus();
           } else {
@@ -5936,7 +6025,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           }
           return;
         }
-        if (key==='Enter' && target.closest('button,summary,a,[role="button"]')) return;
+        if ((key==='Enter' || key===' ') && target.closest('button,summary,a,[role="button"]')) return;
         const num = el('sr-num-input');
         if (num && /^[0-9.+-]$/.test(key)) {
           e.preventDefault();
@@ -5945,36 +6034,38 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           num.dispatchEvent(new Event('input'));
           return;
         }
-        const choice = /^[1-9]$/.test(key) && el('sr-options-area').querySelector('[data-sr-opt="'+key+'"]');
-        if (!choice && !actions.has(key) && !['Enter','Escape','?'].includes(key)) return;
+        if (!command) return;
+        const number = command.startsWith('opt') ? command.slice(3) : '';
+        const choice = number && el('sr-options-area').querySelector('[data-sr-opt="'+number+'"]');
+        if (number && !choice) return;
         e.preventDefault();
         if (e.repeat || ratingPending) return;
         if (target instanceof HTMLElement) target.blur();
         if (choice) {
-          draft = key;
+          draft = number;
           paint();
           choice.scrollIntoView({block:'nearest'});
-        } else if (key==='Escape') {
+        } else if (command==='clear') {
           draft = '';
           el('sr-key-help').open = false;
           paint();
-        } else if (key==='?') {
+        } else if (command==='help') {
           el('sr-key-help').open = !el('sr-key-help').open;
           bar.scrollIntoView({block:'nearest'});
-        } else if (key==='Enter') {
+        } else if (command==='check') {
           if (draft) evaluateCurrentStudyQuestion(draft);
           else if (srChecked[srIndex]) el('btn-sr-next').click();
           else if (num) num.focus();
           else showToast('Select an option first.', 'info');
         } else {
-          const action = actions.get(key);
+          const action = command.replace(/Alt$/, '');
           if (action==='jump') toggleStudyPalette(true);
           else el('btn-sr-'+action).click();
           if (action==='reveal') el('btn-sr-reveal').scrollIntoView({block:'nearest'});
           if (action==='jump') el('sr-jump-grid').querySelector('[data-sr-idx="'+srIndex+'"]')?.focus();
         }
       });
-      return {refresh, clear:()=>{draft='';}, active:()=>enabled};
+      return {refresh, clear:()=>{draft='';}, active:()=>enabled, checkKey:key=>normalize(key)===(enabled?keys.check:'Enter')};
     })();
 
     function renderStudyJumpGrid() {
@@ -6179,7 +6270,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         const numIn = document.getElementById('sr-num-input');
         const subBtn = document.getElementById('btn-sr-num-submit');
         numIn.addEventListener('input', () => { srResponses[srIndex] = numIn.value.trim(); });
-        numIn.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (!e.repeat) evaluateCurrentStudyQuestion(numIn.value.trim()); } });
+        numIn.addEventListener('keydown', (e) => { if (runnerKeys.checkKey(e.key) && !e.isComposing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (!e.repeat) evaluateCurrentStudyQuestion(numIn.value.trim()); } });
         subBtn.addEventListener('click', () => evaluateCurrentStudyQuestion(numIn.value.trim()));
       }
 
