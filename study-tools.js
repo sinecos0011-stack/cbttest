@@ -76,10 +76,35 @@ const studyTools = (() => {
     photoCount(hash);
   }
 
+  byId('btn-due-list').onclick = () => {
+    const items = collectAllStudyAndMockQuestions().dueList;
+    openTool('Due Today');
+    body.innerHTML = '<div class="st-row spread"><span class="st-mini" id="due-total"></span>' +
+      btn('Practice all','all','primary') + '</div><div class="st-grid" id="due-items"></div>';
+    const host = byId('due-items');
+    byId('due-total').textContent = items.length + (items.length === 1 ? ' question' : ' questions');
+    function practice(list) {
+      tools.close();
+      startStudyRunnerDeck({title:'Due Today', subtitle:list.length + ' due', questions:list.map(x=>x.q)});
+    }
+    pick(body,'all',()=>practice(items));
+    body.querySelector('[data-act="all"]').disabled = !items.length;
+    if (!items.length) host.textContent = 'No questions due right now.';
+    for (const item of items) {
+      const node = document.createElement('article');
+      node.className = 'st-panel st-grid';
+      node.innerHTML = `<div class="st-row spread"><span class="st-mini">${esc(item.q.subject)} · ${esc(item.sourceTitle)} · Q${esc(item.q.id)}</span>${btn('Practice','one')}</div>
+        <div class="st-cue">${esc(item.q.question)}</div>`;
+      host.append(node);
+      renderMath(node.querySelector('.st-cue'));
+      pick(node,'one',()=>practice([item]));
+    }
+  };
+
   function openMistakes() {
     openTool('Mistake Log');
     const {mistakes} = collectAllStudyAndMockQuestions();
-    let scope = mistakes.some(m => !m.resolved) ? 'open' : 'all';
+    let scope = 'open';
     let filter = '', subject = '', limit = 20;
     const subjectList = [...new Set(mistakes.map(m => m.q.subject))];
     body.innerHTML = `<div class="st-row spread">

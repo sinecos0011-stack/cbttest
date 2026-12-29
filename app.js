@@ -5017,8 +5017,45 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       return out;
     }
 
+    // Keep legacy keys for existing notes, reviews and photos. Split only
+    // questions whose old 140-character key would join different problems.
+    const studyKeyOwners = (() => {
+      try { return JSON.parse(localStorage.getItem('nta_study_key_owners_v1') || '{}') || {}; }
+      catch { return {}; }
+    })();
+    function legacyStudyKey(q) {
+      return studyStringKey(`${q.subject || ''}|${(q.question || '').slice(0, 140)}|${String(q.answer ?? '')}`);
+    }
+    function studyVariant(q) {
+      return studyStringKey(JSON.stringify([q.question, q.type, q.options, q.range, q.svg, q.image,
+        q.tableHtml, q.smiles, q.molecules, q.reactionScheme]));
+    }
+    function registerStudyVariants(packs, mocks) {
+      const seen = new Map();
+      let changed = false;
+      for (const entry of [...packs, ...mocks]) {
+        for (const q of (entry.test?.questions || [])) {
+          const key = legacyStudyKey(q);
+          if (studyKeyOwners[key]) continue;
+          if (!seen.has(key)) seen.set(key, q);
+          else if (studyVariant(seen.get(key)) !== studyVariant(q)) {
+            studyKeyOwners[key] = studyVariant(seen.get(key));
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        try { localStorage.setItem('nta_study_key_owners_v1', JSON.stringify(studyKeyOwners)); }
+        catch { showToast('Could not save question identities. Check storage.', 'error'); }
+      }
+    }
     function hashStudyQuestion(q) {
-      const raw = `${q.subject || ''}|${(q.question || '').slice(0, 140)}|${String(q.answer ?? '')}`;
+      const key = legacyStudyKey(q);
+      if (!studyKeyOwners[key]) return key;
+      const variant = studyVariant(q);
+      return studyKeyOwners[key] === variant ? key : key + '_' + variant;
+    }
+    function studyStringKey(raw) {
       let h = 2166136261;
       for (let i = 0; i < raw.length; i++) {
         h ^= raw.charCodeAt(i);
@@ -5098,13 +5135,72 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       if (changed && writeStudyMeta(meta)) scheduleAutoCloudSync();
     }
 
+    // Shared results are keyed by question. Pack snapshots use local positions.
+    // An older pack may contain the only evidence of an incorrect attempt.
+    function syncStudySnapshots(packs, mocks, meta, changedHash = null) {
+      const sessions = getStudySessionsMap();
+      const decks = packs.map(p => ['pack:' + p.id, p.test?.questions || []]);
+      for (const entry of mocks) {
+        const test = entry.fullTest || entry.test;
+        if (test?.meta) decks.push(['mock:' + test.meta.id, test.questions || []]);
+      }
+      let recovered = false, dirty = false;
+      if (!changedHash) {
+        for (const [key, questions] of decks) {
+          const saved = sessions[key];
+          for (const [i, state] of Object.entries(saved?.checked || {})) {
+            if (!questions[i] || state !== 'INCORRECT') continue;
+            const h = hashStudyQuestion(questions[i]);
+            const prior = meta.practiced[h];
+            if (prior?.everWrong) continue;
+            const resolved = meta.resolvedMistakes[h];
+            meta.practiced[h] = prior ? {...prior, everWrong:true} :
+              {correct:!!resolved?.resolved, everWrong:true, updatedAt:resolved?.updatedAt || 0};
+            recovered = true;
+          }
+        }
+        if (recovered && writeStudyMeta(meta)) scheduleAutoCloudSync();
+      }
+      for (const [key, questions] of decks) {
+        let saved = sessions[key];
+        if (!saved && (!changedHash || !key.startsWith('pack:'))) continue;
+        questions.forEach((q,i) => {
+          const h = hashStudyQuestion(q);
+          if (changedHash ? h !== changedHash : !saved?.checked?.[i]) return;
+          const result = meta.practiced[h];
+          if (!result || typeof result.correct !== 'boolean') return;
+          const state = result.correct ? 'CORRECT' : 'INCORRECT';
+          if (!saved) saved = sessions[key] = {index:0, updatedAt:Date.now()};
+          saved.checked ||= {};
+          saved.responses ||= {};
+          const changed = saved.checked[i] !== state;
+          const response = result.response ?? (changed ? (result.correct ? q.answer : null) : saved.responses[i]);
+          if (changed || saved.responses[i] !== response) {
+            saved.checked[i] = state;
+            saved.responses[i] = response;
+            dirty = true;
+          }
+          if (saved.leitnerSession?.[i] && !isActiveStudyLeitner(meta.leitner[h])) {
+            saved.leitnerSession[i] = 0;
+            dirty = true;
+          }
+        });
+      }
+      if (dirty) {
+        try { localStorage.setItem(STUDY_SESSIONS_KEY, JSON.stringify(sessions)); }
+        catch { showToast('Could not update saved pack progress. Check storage.', 'error'); }
+      }
+    }
+
     // Collect Smart Deck Pools (Read-Only on Mock Tests)
     function collectAllStudyAndMockQuestions() {
       const studyPacks = Object.values(getStudyPacks()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       const mockEntries = Object.values(getSavedStore()).sort((a, b) => (b.session?.updatedAt || 0) - (a.session?.updatedAt || 0));
       const meta = getStudyMeta();
       const now = Date.now();
+      registerStudyVariants([...studyPacks].reverse(), [...mockEntries].reverse());
       reconcileStudyReviews(meta, now);
+      syncStudySnapshots(studyPacks, mockEntries, meta);
 
       const dueList = [];
       const starredList = [];
@@ -5155,6 +5251,9 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
 
       const corrected = item => {
         const resolved = meta.resolvedMistakes[item.hash];
+        const practice = meta.practiced[item.hash];
+        if (practice && Number(practice.updatedAt || 0) >= Number(resolved?.updatedAt || 0))
+          return practice.correct === true && Number(practice.updatedAt || 0) >= (item.submittedAt || 0);
         return !!resolved?.resolved && Number(resolved.updatedAt || 0) >= (item.submittedAt || 0);
       };
       for (const item of missed.values()) if (!corrected(item)) mockMistakesList.push(item);
@@ -5416,7 +5515,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
           const t = entry.fullTest || entry.test;
           studyImportModal.classList.add('hidden');
           startStudyRunnerDeck({
-            deckKey: 'mock:' + m.test.meta.id,
+            deckKey: 'mock:' + t.meta.id,
             title: t.meta.title,
             subtitle: `Mock Test in Study Mode (Read-Only) • ${t.questions.length} Qs`,
             questions: t.questions
@@ -5804,9 +5903,9 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       const qh = hashStudyQuestion(q);
       const sMeta = getStudyMeta();
       const previous = sMeta.practiced[qh];
-      const reviewedAt = Date.now();
+      const reviewedAt = Math.max(Date.now(), Number(previous?.updatedAt || 0) + 1);
       sMeta.practiced[qh] = {
-        correct: ok, everWrong: !ok || previous?.correct === false || !!previous?.everWrong, updatedAt: reviewedAt
+        correct: ok, response: resp, everWrong: !ok || previous?.correct === false || !!previous?.everWrong, updatedAt: reviewedAt
       };
       // A correct answer completes the review without scheduling another one.
       // Only explicit Re-do / Shaky / Got It actions create future reviews.
@@ -5833,7 +5932,15 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       writeStudyMeta(sMeta);
       scheduleAutoCloudSync();
       recordDailySolve(qh);
+      // Keep duplicate copies in a merged pack consistent before saving the cursor.
+      if (srDeck.deckKey) srDeck.questions.forEach((other, i) => {
+        if (i === srIndex || hashStudyQuestion(other) !== qh) return;
+        srChecked[i] = srChecked[srIndex];
+        srResponses[i] = resp;
+        if (ok) srLeitnerSession[i] = 0;
+      });
       saveCurrentStudySessionProgress();
+      syncStudySnapshots(Object.values(getStudyPacks()), Object.values(getSavedStore()), sMeta, qh);
       if (navigator.vibrate) navigator.vibrate(ok ? 12 : [20, 30, 20]);
       renderStudyRunnerQuestion();
     }
@@ -5966,7 +6073,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         fb.style.background = 'var(--study-wrong-bg)';
         fb.style.color = 'var(--study-wrong)';
         fb.style.borderColor = 'var(--study-wrong)';
-        fb.innerHTML = `&#10007; Incorrect (Your ans: ${escapeHtml(String(curVal))}) &bull; Correct: ${escapeHtml(String(q.answer))}`;
+        fb.innerHTML = `&#10007; Incorrect (Your ans: ${escapeHtml(String(curVal ?? "unavailable"))}) &bull; Correct: ${escapeHtml(String(q.answer))}`;
       } else {
         fb.classList.add('hidden');
       }
@@ -6055,11 +6162,14 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       if (retryQs.length > 0) {
         retryBtn.classList.remove('hidden');
         retryBtn.innerHTML = `&#128257; Retry ${retryQs.length} Missed / Re-do Now`;
-        retryBtn.onclick = () => startStudyRunnerDeck({
+        retryBtn.onclick = () => {
+          document.getElementById('study-debrief-modal').classList.add('hidden');
+          startStudyRunnerDeck({
           title: `Retry: ${srDeck.title}`,
           subtitle: `${retryQs.length} Missed / Re-do Questions`,
           questions: retryQs
-        });
+          });
+        };
       } else {
         retryBtn.classList.add('hidden');
       }
@@ -6341,7 +6451,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       } else if (src === 'STUDY_PACKS') {
         base = pools.allCombined.filter(c => c.origin === 'study');
       } else if (src === 'MOCK_MISTAKES') {
-        base = pools.mockMistakesList;
+        base = pools.mistakes.filter(m => !m.resolved);
       } else if (src === 'ORGANIC_REAGENTS') {
         base = pools.allCombined.filter(c => {
           const q = c.q;
@@ -6450,7 +6560,8 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     });
     document.getElementById('btn-10q-sprint').addEventListener('click', () => {
       const pools = collectAllStudyAndMockQuestions();
-      let src = pools.mockMistakesList.length > 0 ? [...pools.mockMistakesList] : [...pools.allCombined];
+      let src = pools.mistakes.filter(m => !m.resolved);
+      if (!src.length) src = [...pools.allCombined];
       for (let i = src.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [src[i], src[j]] = [src[j], src[i]];
