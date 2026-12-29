@@ -33,3 +33,6 @@ Physical Chemistry revision (Units 1–8 and relevant practical work): choose Ch
 Mathematics revision (2.9.9)
 Choose Study Mode → Revision → Mathematics. New in Mathematics isolates the new chapter cards. Hide marked extensions removes topics that are not explicitly listed in the Main syllabus (including marked legacy topics). Expand the chapter's “Formula bhool gaye? Rebuild it” for a first-principles approach. Original SVGs are linked to formula/concept cards and available in the chapter atlas in Learn, Recall, Reverse Recall and Rapid Revision modes; rate diagrams Forgot, Partial or Remembered to revisit weak diagrams. The bank ships offline and does not depend on imported question packs.
 Deep links: ?mathematics=all, ?mathematics=formulae, ?mathematics=concepts, ?mathematics=methods, ?mathematics=exceptions, ?mathematics=visuals and ?report=mathematics.
+
+Dark Mode hotfix (2.9.10)
+KaTeX inline SVG math glyphs (stretchy delimiters, radicals, braces and arrows) no longer receive standalone diagram card styling. Math inherits the surrounding text color; the light paper treatment remains for actual diagrams.
