@@ -76,29 +76,108 @@ const studyTools = (() => {
     photoCount(hash);
   }
 
-  byId('btn-due-list').onclick = () => {
-    const items = collectAllStudyAndMockQuestions().dueList;
-    openTool('Due Today');
-    body.innerHTML = '<div class="st-row spread"><span class="st-mini" id="due-total"></span>' +
-      btn('Practice all','all','primary') + '</div><div class="st-grid" id="due-items"></div>';
-    const host = byId('due-items');
-    byId('due-total').textContent = items.length + (items.length === 1 ? ' question' : ' questions');
-    function practice(list) {
+  byId('btn-daily-goal-edit').onclick = () => {
+    openTool('Edit daily goal');
+    const state = getDailyGoalState();
+    body.innerHTML = `<form class="st-grid" id="daily-target-form">
+      <label>Questions per day<input type="number" id="daily-target" inputmode="numeric" min="1" step="1" required value="${Number(state.goal)}"></label>
+      <div class="st-row">${[10,20,30,50,75,100].map(n=>btn(n,String(n),'st-chip')).join('')}</div>
+      <div class="st-mini">${state.solved} unique questions practised today</div>
+      <div class="st-row spread">${btn('Cancel','cancel')}<button type="submit" class="st-btn primary">Save goal</button></div>
+      </form>`;
+    const input = byId('daily-target');
+    pick(body,'cancel',()=>tools.close());
+    for (const n of [10,20,30,50,75,100]) pick(body,String(n),()=>{input.value=n;});
+    byId('daily-target-form').onsubmit = e => {
+      e.preventDefault();
+      const goal = input.valueAsNumber;
+      if (!Number.isSafeInteger(goal) || goal<1) return status(tools,'Enter a positive whole number.',true);
+      const s = getDailyGoalState();
+      s.goal = goal;
+      updateGoalStreak(s);
+      try { localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify(s)); }
+      catch { return status(tools,'Could not save the goal. Check browser storage.',true); }
+      renderDailyGoalStrip();
       tools.close();
-      startStudyRunnerDeck({title:'Due Today', subtitle:list.length + ' due', questions:list.map(x=>x.q)});
+      showToast('Daily goal saved','success');
+    };
+    input.focus();
+    input.select();
+  };
+
+  byId('btn-due-list').onclick = () => {
+    const {allCombined} = collectAllStudyAndMockQuestions();
+    const meta = getStudyMeta(), now = Date.now();
+    const date = new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+    const rows = allCombined.map(item=>{
+      const review = meta.leitner[item.hash], answer = meta.practiced[item.hash];
+      const due = isActiveStudyLeitner(review) ? Number(review.nextDue) : 0;
+      const last = Number(answer?.updatedAt || review?.updatedAt || 0);
+      return {...item, due, last, answer, box:Number(review?.box)};
+    });
+    const scheduled = rows.filter(r=>r.due>0).sort((a,b)=>a.due-b.due);
+    const groups = [
+      ['today','Due today',scheduled.filter(r=>r.due<=now)],
+      ['three','3-day',scheduled.filter(r=>r.box===2)],
+      ['seven','7-day',scheduled.filter(r=>r.box===3)],
+      ['scheduled','All scheduled',scheduled],
+      ['past','History',rows.filter(r=>r.answer || r.last).sort((a,b)=>b.last-a.last)]
+    ];
+    openTool('Reviews & history');
+    body.innerHTML = `<div class="st-row" id="review-filters"></div>
+      <input type="search" id="review-search" placeholder="Search questions, subjects or packs" aria-label="Search reviews">
+      <div class="st-row spread"><span class="st-mini" id="due-total" aria-live="polite"></span>
+      ${btn('Practice all','all','primary')}</div><div class="st-grid" id="due-items"></div>`;
+    const host = byId('due-items'), search = byId('review-search');
+    let active = groups[0], list = [], limit = 30;
+    function practice(items) {
+      tools.close();
+      startStudyRunnerDeck({title:active[1], subtitle:items.length+' questions', questions:items.map(x=>x.q)});
     }
-    pick(body,'all',()=>practice(items));
-    body.querySelector('[data-act="all"]').disabled = !items.length;
-    if (!items.length) host.textContent = 'No questions due right now.';
-    for (const item of items) {
-      const node = document.createElement('article');
-      node.className = 'st-panel st-grid';
-      node.innerHTML = `<div class="st-row spread"><span class="st-mini">${esc(item.q.subject)} · ${esc(item.sourceTitle)} · Q${esc(item.q.id)}</span>${btn('Practice','one')}</div>
-        <div class="st-cue">${esc(item.q.question)}</div>`;
-      host.append(node);
-      renderMath(node.querySelector('.st-cue'));
-      pick(node,'one',()=>practice([item]));
+    pick(body,'all',()=>practice(list));
+    for (const group of groups) {
+      const chip = document.createElement('button');
+      chip.type='button';
+      chip.className='st-chip';
+      chip.dataset.review=group[0];
+      chip.textContent=group[1]+' · '+group[2].length;
+      chip.onclick=()=>{active=group;search.value='';render();};
+      byId('review-filters').append(chip);
     }
+    function appendPage() {
+      host.querySelector('[data-act="more"]')?.remove();
+      for (const item of list.slice(host.children.length,limit)) {
+        const node = document.createElement('article');
+        node.className = 'st-panel st-grid';
+        const labels=[];
+        if (item.answer) labels.push(item.answer.correct?'Correct':'Incorrect');
+        if (item.last) labels.push((item.answer?'Last answer ':'Reviewed ')+date.format(item.last));
+        if (item.due) labels.push((item.due<=now?'Due now · ':'Due ')+date.format(item.due));
+        node.innerHTML = `<div class="st-mini">${esc(item.q.subject)} · ${esc(item.sourceTitle)} · Q${esc(item.q.id)}</div>
+          <div class="st-cue">${esc(item.q.question)}</div>
+          <div class="st-row spread"><div class="st-mini" style="flex:1;min-width:130px">${labels.map(esc).join('<br>')}</div>${btn('Practice','one')}</div>`;
+        host.append(node);
+        renderMath(node.querySelector('.st-cue'));
+        pick(node,'one',()=>practice([item]));
+      }
+      if (limit<list.length) {
+        host.insertAdjacentHTML('beforeend',btn('Show more','more'));
+        pick(host,'more',()=>{limit+=30;appendPage();});
+      }
+    }
+    function render() {
+      for (const chip of byId('review-filters').children) chip.setAttribute('aria-pressed',String(chip.dataset.review===active[0]));
+      const term = search.value.trim().toLowerCase();
+      list = active[2].filter(x=>!term || [x.q.question,x.sourceTitle,x.q.subject,x.q.topic,'Q'+x.q.id].join(' ').toLowerCase().includes(term));
+      byId('due-total').textContent = list.length + (list.length===1?' question':' questions');
+      body.querySelector('[data-act="all"]').disabled = !list.length;
+      host.replaceChildren();
+      limit=30;
+      if (!list.length) host.textContent = term?'No matching questions.':active[0]==='today'?'No questions due right now.':active[0]==='past'?'No practice history yet.':'No reviews scheduled here.';
+      else appendPage();
+    }
+    search.oninput=render;
+    render();
   };
 
   function openMistakes() {

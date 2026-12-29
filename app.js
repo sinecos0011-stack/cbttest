@@ -5596,13 +5596,20 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       return s;
     }
 
+    function updateGoalStreak(s) {
+      const reached = s.solved >= s.goal;
+      if (reached !== Boolean(s.streakHitToday)) {
+        s.streak = Math.max(0, Number(s.streak || 0) + (reached ? 1 : -1));
+      }
+      s.streakHitToday = reached;
+    }
+
     function recordDailySolve(qHash) {
       const s = getDailyGoalState();
       if (!s.seen.includes(qHash)) {
         s.seen.push(qHash);
         s.solved = s.seen.length;
-        if (s.solved === s.goal) s.streak = Math.max(1, (s.streak || 0) + (s.streakHitToday ? 0 : 1));
-        if (s.solved >= s.goal) s.streakHitToday = true;
+        updateGoalStreak(s);
         try { localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify(s)); } catch (e) {}
       }
       renderDailyGoalStrip();
@@ -6550,14 +6557,6 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     document.getElementById('btn-study-timer-reset').addEventListener('click', () => setStudyTimerMode(studyTimerMode));
 
     // Daily Goal & 10-Q Sprint Listeners
-    document.getElementById('btn-daily-goal-edit').addEventListener('click', () => {
-      const s = getDailyGoalState();
-      const opts = [10, 20, 30, 50];
-      s.goal = opts[(opts.indexOf(s.goal) + 1) % opts.length];
-      try { localStorage.setItem(DAILY_GOAL_KEY, JSON.stringify(s)); } catch (e) {}
-      renderDailyGoalStrip();
-      showToast(`Daily goal set to ${s.goal} Qs/day`, 'info');
-    });
     document.getElementById('btn-10q-sprint').addEventListener('click', () => {
       const pools = collectAllStudyAndMockQuestions();
       let src = pools.mistakes.filter(m => !m.resolved);
