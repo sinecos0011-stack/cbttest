@@ -5863,6 +5863,120 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       renderStudyRunnerQuestion();
     }
 
+    // Study runner only. Draft choices stay out of scoring and saved progress.
+    const runnerKeys = (() => {
+      const el = id => document.getElementById(id);
+      const toggle = el('sr-key-toggle'), bar = el('sr-key-bar');
+      const pref = 'nta_study_keyboard_v1';
+      let enabled = false, draft = '', currentDeck, index;
+      try { enabled = localStorage.getItem(pref) === 'on'; } catch {}
+      const actions = new Map(Object.entries({
+        n:'next',ArrowRight:'next',p:'prev',ArrowLeft:'prev',s:'star',
+        h:'reveal',j:'jump',r:'redo',y:'shaky',g:'gotit',b:'back'
+      }));
+      function paint() {
+        toggle.setAttribute('aria-pressed', String(enabled));
+        toggle.textContent = enabled ? '⌨ Keyboard on' : '⌨ Keyboard off';
+        bar.hidden = !enabled;
+        if (!enabled) el('sr-key-help').open = false;
+        const numeric = el('sr-num-input');
+        el('sr-key-status').textContent = draft ? 'Option '+draft+' selected · Enter to check' :
+          srChecked[srIndex] ? 'Enter to continue · N next · P previous' :
+          numeric ? 'Type a number · Enter to check' : '1–4 select · Enter to check · N next';
+        for (const opt of el('sr-options-area').querySelectorAll('[data-sr-opt]')) {
+          const picked = opt.dataset.srOpt === draft;
+          opt.classList.toggle('sr-key-picked', picked);
+          if (enabled) opt.setAttribute('aria-pressed', String(picked || (!draft && String(srResponses[srIndex])===opt.dataset.srOpt)));
+          else opt.removeAttribute('aria-pressed');
+        }
+      }
+      function refresh() {
+        if (currentDeck !== srDeck || index !== srIndex) {
+          draft = '';
+          if (enabled) window.scrollTo({top:0,behavior:'instant'});
+        }
+        currentDeck = srDeck;
+        index = srIndex;
+        paint();
+      }
+      function changeMode() {
+        enabled = !enabled;
+        draft = '';
+        try { localStorage.setItem(pref,enabled ? 'on':'off'); } catch {}
+        paint();
+        toggle.blur();
+      }
+      toggle.onclick = changeMode;
+      document.addEventListener('keydown', e => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing ||
+            el('view-study-runner').classList.contains('hidden') ||
+            document.querySelector('dialog[open], div[id$="-modal"]:not(.hidden)')) return;
+        const key = e.key.length===1 ? e.key.toLowerCase() : e.key;
+        const target = e.target;
+        if (target.isContentEditable || target.closest('input,textarea,select,[role="textbox"]')) {
+          if (enabled && key==='Escape' && target.id==='sr-num-input') target.blur();
+          return;
+        }
+        if (e.shiftKey && key!=='?') return;
+        if (key==='k') {
+          e.preventDefault();
+          if (!e.repeat) changeMode();
+          return;
+        }
+        if (!enabled) return;
+        const cell = target.closest('[data-sr-idx]');
+        if (cell && ['ArrowLeft','ArrowRight','Escape','j'].includes(key)) {
+          e.preventDefault();
+          if (key==='Escape' || key==='j') {
+            toggleStudyPalette(false);
+            el('btn-sr-jump').focus();
+          } else {
+            const adjacent = key==='ArrowLeft' ? cell.previousElementSibling : cell.nextElementSibling;
+            adjacent?.focus();
+          }
+          return;
+        }
+        if (key==='Enter' && target.closest('button,summary,a,[role="button"]')) return;
+        const num = el('sr-num-input');
+        if (num && /^[0-9.+-]$/.test(key)) {
+          e.preventDefault();
+          num.focus();
+          num.value = key;
+          num.dispatchEvent(new Event('input'));
+          return;
+        }
+        const choice = /^[1-9]$/.test(key) && el('sr-options-area').querySelector('[data-sr-opt="'+key+'"]');
+        if (!choice && !actions.has(key) && !['Enter','Escape','?'].includes(key)) return;
+        e.preventDefault();
+        if (e.repeat || ratingPending) return;
+        if (target instanceof HTMLElement) target.blur();
+        if (choice) {
+          draft = key;
+          paint();
+          choice.scrollIntoView({block:'nearest'});
+        } else if (key==='Escape') {
+          draft = '';
+          el('sr-key-help').open = false;
+          paint();
+        } else if (key==='?') {
+          el('sr-key-help').open = !el('sr-key-help').open;
+          bar.scrollIntoView({block:'nearest'});
+        } else if (key==='Enter') {
+          if (draft) evaluateCurrentStudyQuestion(draft);
+          else if (srChecked[srIndex]) el('btn-sr-next').click();
+          else if (num) num.focus();
+          else showToast('Select an option first.', 'info');
+        } else {
+          const action = actions.get(key);
+          if (action==='jump') toggleStudyPalette(true);
+          else el('btn-sr-'+action).click();
+          if (action==='reveal') el('btn-sr-reveal').scrollIntoView({block:'nearest'});
+          if (action==='jump') el('sr-jump-grid').querySelector('[data-sr-idx="'+srIndex+'"]')?.focus();
+        }
+      });
+      return {refresh, clear:()=>{draft='';}, active:()=>enabled};
+    })();
+
     function renderStudyJumpGrid() {
       const grid = document.getElementById('sr-jump-grid');
       let okCnt = 0, errCnt = 0;
@@ -5902,6 +6016,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       if (resp === null || resp === undefined || String(resp).trim() === '') return;
       if(q.type==='numerical'&&!Number.isFinite(Number(resp)))return showToast('Enter a complete number.','error');
       const ok = isResponseCorrect(q, resp, 0.02);
+      runnerKeys.clear();
       srResponses[srIndex] = resp;
       srChecked[srIndex] = ok ? 'CORRECT' : 'INCORRECT';
       srQTimerFrozen = true;
@@ -5950,6 +6065,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       syncStudySnapshots(Object.values(getStudyPacks()), Object.values(getSavedStore()), sMeta, qh);
       if (navigator.vibrate) navigator.vibrate(ok ? 12 : [20, 30, 20]);
       renderStudyRunnerQuestion();
+      if (runnerKeys.active()) document.getElementById('sr-check-feedback').scrollIntoView({block:'nearest'});
     }
 
     function renderStudyRunnerQuestion() {
@@ -6063,7 +6179,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         const numIn = document.getElementById('sr-num-input');
         const subBtn = document.getElementById('btn-sr-num-submit');
         numIn.addEventListener('input', () => { srResponses[srIndex] = numIn.value.trim(); });
-        numIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') evaluateCurrentStudyQuestion(numIn.value.trim()); });
+        numIn.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (!e.repeat) evaluateCurrentStudyQuestion(numIn.value.trim()); } });
         subBtn.addEventListener('click', () => evaluateCurrentStudyQuestion(numIn.value.trim()));
       }
 
@@ -6085,6 +6201,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         fb.classList.add('hidden');
       }
 
+      runnerKeys.refresh();
       studyTools.showQuestion(q, checkedState);
       renderStudyRevealBox(q);
       renderStudyJumpGrid();
@@ -6181,6 +6298,7 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
         retryBtn.classList.add('hidden');
       }
       document.getElementById('study-debrief-modal').classList.remove('hidden');
+      if (runnerKeys.active()) document.getElementById('btn-debrief-hub').focus();
     }
 
     // Touch Swipe Gesture Support (Left/Right on Question Card & Flashcard)
@@ -6710,7 +6828,9 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
     document.getElementById('btn-sr-prev').addEventListener('click', () => advanceRunner(-1));
     document.getElementById('btn-sr-next').addEventListener('click', () => advanceRunner(1, true));
 
+    let ratingPending = false;
     const rateRunnerLeitner = (box, msg) => {
+      if (ratingPending) return;
       const q = srDeck.questions[srIndex];
       if (!q) return;
       rateStudyLeitner(q, box);
@@ -6719,7 +6839,12 @@ RULES: Always include a crisp keyFormula and multi-step solution separated by bl
       saveCurrentStudySessionProgress();
       if (navigator.vibrate) navigator.vibrate(15);
       showToast(msg, box === 3 ? 'success' : 'info');
-      setTimeout(() => advanceRunner(1), 260);
+      const deck = srDeck, ratedIndex = srIndex;
+      ratingPending = true;
+      setTimeout(() => {
+        ratingPending = false;
+        if (srDeck === deck && srIndex === ratedIndex && !document.getElementById('view-study-runner').classList.contains('hidden')) advanceRunner(1);
+      }, 260);
     };
     document.getElementById('btn-sr-redo').addEventListener('click', () => rateRunnerLeitner(1, 'Re-do (due now)'));
     document.getElementById('btn-sr-shaky').addEventListener('click', () => rateRunnerLeitner(2, 'Shaky (3d)'));
