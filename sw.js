@@ -1,5 +1,5 @@
 const prefix='jee-cbt:'+self.registration.scope+':';
-const key=prefix+'2.9.14';
+const key=prefix+'2.9.15';
 const assets=[
   "./",
   "./index.html",
