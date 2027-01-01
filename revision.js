@@ -315,7 +315,7 @@ const revisionTab = (() => {
     const visual=(ch.subject==='Physics' || hasOrgAtlas || hasPhysicalAtlas || hasMathAtlas) && ['All','Formulae','Concepts'].includes(mode);
     const allowed=new Set(ch.rows.filter(r=>!r.kind).map(r=>r.label));
     const vm=recall?'Recall':visualMode;
-    const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+['Learn','Recall','Reverse Recall','Rapid Revision'].map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak diagrams</button></div>':'';
+    const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+['Learn','Recall','Reverse Recall','Rapid Revision',...(ch.subject==='Physics'?['Solve by diagram']:[])].map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak diagrams</button></div>':'';
     const getAtlas=(n,t,m)=>ch.subject==='Physics'?physicsAtlas(n,t,m):
       (hasPhysicalAtlas?chemistryAtlas(n,t,m,physicalDiagrams,'Physical',allowed):'')+
       (hasOrgAtlas && typeof reactionDiagrams!=='undefined'?chemistryAtlas(n,t,m,reactionDiagrams,'Reaction',allowed):'')+
@@ -328,7 +328,7 @@ const revisionTab = (() => {
       host.querySelector('.rv-chapter').insertAdjacentHTML('afterend','<details class="rv-rebuild"><summary>Formula bhool gaye? Rebuild it</summary><p>'+esc(mathematicsRebuild[ch.name])+'</p></details>');
     }
     const entries=el('entries');
-    for (const row of (visual && (vm==='Rapid Revision'||weakVisuals)?[]:ch.rows)) {
+    for (const row of (visual && (vm==='Rapid Revision'||vm==='Solve by diagram'||weakVisuals)?[]:ch.rows)) {
       const article=document.createElement('article');
       article.className='rv-entry';
       article.dataset.number=row.number;
@@ -508,11 +508,12 @@ const revisionTab = (() => {
       return;
     }
     const focus=url.searchParams.get('physics')?.toLowerCase();
-    if(focus==='formulae'||focus==='methods'||focus==='visuals') {
+    if(focus==='formulae'||focus==='methods'||focus==='visuals'||focus==='solve') {
       subject='Physics';
-      mode=focus==='visuals'?'All':focus==='formulae'?'Formulae':'Methods';
-      if(focus==='visuals') visualMode='Rapid Revision';
-      el('physics-new').checked=focus!=='visuals';
+      mode=(focus==='visuals'||focus==='solve')?'All':focus==='formulae'?'Formulae':'Methods';
+      current=current.subject==='Physics'?current:chapters.find(c=>c.subject==='Physics');
+      visualMode=focus==='solve'?'Solve by diagram':focus==='visuals'?'Rapid Revision':'Learn';
+      el('physics-new').checked=focus!=='visuals' && focus!=='solve';
       switchStudyTab('revision');
       url.searchParams.delete('physics');
       history.replaceState(history.state,'',url);
@@ -630,7 +631,10 @@ const revisionTab = (() => {
       ()=>t(160,24,'Mass on the same scale')+fb(32,38,256,27)+t(160,56,'separate nucleons')+strip(32,84,188,27)+t(126,102,'bound nucleus')+dl('M220 74V124M288 74V124')+a(220,97,288,97)+t(254,137,'Δm'));
     if(name==="Experimental skills") plate("Experimental skills","pendGraph","Read g from a straight line","What changes when the axes are swapped?","Small angles, simple pendulum. Plot T² vertically against L to get 4π²/g. Reverse the axes and the slope is g/(4π²). Use SI units.",
       ()=>pair('T² vs L','L vs T²')+many(2,i=>'<g transform="translate('+160*i+' 0)">'+p('M28 33V110H136')+ink('M28 110L126 40')+many(4,j=>dot(42+j*24,100-j*24*5/7,3))+'</g>')+t(80,134,'4π² / g')+t(240,134,'g / 4π²'));
-    const list=bank.filter(x=>x[0]===name && (!target || targets[x[2]]===target));
+    if (!target) for(const [title,id,question,solution,art] of [...(physicsSolvers[name]||[])].reverse()) {
+      plate(name,id,title,question,solution,()=>art);
+    }
+    const list=bank.filter(x=>(visualMode!=='Solve by diagram'||x[2].startsWith('solve')) && x[0]===name && (!target || targets[x[2]]===target));
     if(!list.length)return '';
     const p=(d,c='')=>'<path d="'+d+'"'+(c?' class="'+c+'"':'')+'/>';
     const dl=d=>p(d,'dash');
@@ -1013,11 +1017,11 @@ const revisionTab = (() => {
       const svg='<svg viewBox="0 0 320 150" width="320" height="150" role="img" aria-label="'+esc(title)+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" style="display:block;width:100%;max-width:495px;height:auto;margin:6px auto 2px">'+draw(k)+'</svg>';
       const rating='<div class="rv-visual-rating" data-visual="'+esc(id)+'">'+['Forgot','Partial','Remembered'].map(v=>'<button type="button" class="rv-button" data-rating="'+v+'">'+v+'</button>').join('')+'</div>';
       const prompt='<p><strong>'+esc(q)+'</strong></p>';
-      const body=visualMode==='Reverse Recall'?'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
+      const body=k.startsWith('solve') ? prompt+(visualMode==='Reverse Recall'?'<details><summary>Show construction</summary>'+svg+'</details>':svg)+'<details><summary>Show solving step</summary><figcaption>'+esc(cue)+'</figcaption></details>' : visualMode==='Reverse Recall'?'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
       return '<figure class="rv-diagram" style="margin:8px 0;min-width:0"><strong>'+esc(title)+'</strong>'+body+rating+'</figure>';
     };
     const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px">'+list.map(card).join('')+'</div>';
-    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual Physics Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
+    return target||visualMode==='Rapid Revision'||visualMode==='Solve by diagram'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual Physics Atlas · '+list.length+' diagrams</summary>'+grid+'</details>';
   }
 
   function organicAtlas(name, target=null, visualMode='Learn') {
