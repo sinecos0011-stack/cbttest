@@ -388,7 +388,7 @@ const mathematicsNotes = [
    "h=\\frac{\\alpha-\\beta}{2},\\quad h^2=\\frac{\\Delta}{4a^2}",
    "a(x-m)^2-\\frac{\\Delta}{4a}=0"
   ],
-  "Roots m±h, complex bhi possible. Real gap absolute Δ≥0 ke liye."
+  "Roots m±h, jahan h²=Δ/(4a²). Roots real iff Δ≥0; tab unka distance |α−β|=√Δ/|a| hai."
  ],
  [
   "Quadratic equations",
@@ -407,7 +407,7 @@ const mathematicsNotes = [
    "a x^2+bx+c=0,\\ c\\ne0",
    "c t^2+bt+a=0\\quad(t=1/x)"
   ],
-  "Both original roots nonzero needed; coefficient order reversed."
+  "c≠0 ho toh αβ=c/a≠0, isliye reciprocal roots defined hain. t=1/x rakhne par ct²+bt+a=0 milta hai."
  ],
  [
   "Quadratic equations",
@@ -416,7 +416,7 @@ const mathematicsNotes = [
    "t=u\\alpha+v,\\quad u\\ne0",
    "a(t-v)^2+bu(t-v)+cu^2=0"
   ],
-  "Substitute x=(t−v)/u then multiply u². Direct Vieta works too."
+  "u≠0 par har original root α, nayi variable mein t=uα+v banega. x=(t−v)/u substitute karke denominator clear karo."
  ],
  [
   "Quadratic equations",
@@ -442,7 +442,7 @@ const mathematicsNotes = [
    "\\alpha,\\beta>k\\iff\\Delta\\ge0,\\ -b/(2a)>k,\\ f(k)/a>0",
    "\\alpha,\\beta<k\\iff\\Delta\\ge0,\\ -b/(2a)<k,\\ f(k)/a>0"
   ],
-  "Non-strict inequalities for endpoints require careful boundary cases; strict conditions shown."
+  "Real roots ke liye dono roots [l,r] mein iff l≤r, D≥0, S−2l≥0, S−2r≤0, f(l)/a≥0 aur f(r)/a≥0. Equalities endpoint ya repeated-root cases cover karti hain."
  ],
  [
   "Quadratic equations",
@@ -484,7 +484,7 @@ const mathematicsNotes = [
   [
    "ax^2+bx+c=(px+q)^2\\iff a>0,\\ b^2=4ac\\quad(a\\ne0)"
   ],
-  "Over real coefficients. For negative leading coefficient, negative of square possible; complex square possible with Δ=0 regardless sign."
+  "Real polynomial ax²+bx+c, a≠0, is a square of a real linear polynomial iff a>0 and D=0. If a<0 and D=0, it is the negative of such a square."
  ],
  [
   "Quadratic equations",
@@ -493,7 +493,7 @@ const mathematicsNotes = [
    "f(x)=k\\iff ax^2+bx+c-k=0",
    "\\Delta(k)=b^2-4a(c-k)"
   ],
-  "Vertex y sets the threshold: upward parabola k greater than min gives two roots, equal one distinct, less none."
+  "a>0 par y=k horizontal line ko vertex level m=−D/(4a) se compare karo: k>m par 2 distinct real roots, k=m par 1 distinct repeated root, k<m par none."
  ],
  [
   "Quadratic equations",
@@ -502,7 +502,7 @@ const mathematicsNotes = [
    "f(x)=a(x-\\alpha)(x-\\beta)",
    "f(k)=a(k-\\alpha)(k-\\beta)"
   ],
-  "Signs root intervals directly factor signs se. If point value known and not a root, recover a."
+  "f(x)=a(x−α)(x−β) mein α,β real hon toh factor signs se intervals milte hain. Kisi k≠α,β par f(k) pata ho toh a=f(k)/((k−α)(k−β))."
  ],
  [
   "Matrices and determinants",
