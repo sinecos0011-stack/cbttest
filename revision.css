@@ -378,3 +378,15 @@ body:has(#rv-gallery[open]){overflow:hidden}
   .rv-rebuild {margin:5px 12px 1px}
   .rv-rebuild[open] {padding:7px 9px}
 }
+
+.rv-options-panel {margin:4px 0 0;width:fit-content;max-width:100%}
+.rv-options-panel>summary {list-style:none;display:flex;align-items:center;gap:7px;min-height:29px;padding:3px 9px;border:1px solid var(--line);border-radius:8px;color:var(--quiet);font-size:10px;font-weight:700;cursor:pointer}
+.rv-options-panel>summary::-webkit-details-marker {display:none}
+.rv-options-panel>summary::before {content:"";width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.rv-options-panel[open]>summary::before {transform:rotate(225deg) translate(-2px,-1px)}
+.rv-options-panel .rv-options {padding:1px 7px 6px}
+@media(max-width:760px) {
+  .rv-options-panel {margin-top:3px}
+  .rv-options-panel>summary {min-height:26px;padding:2px 8px}
+  .rv-options-panel .rv-options label:not([hidden]) {padding:4px 3px 0}
+}
