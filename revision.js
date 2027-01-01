@@ -170,6 +170,7 @@ const revisionTab = (() => {
       }
     }
     matches=results.filter(c=>c.subject===subject);
+    el('gallery-open').hidden=subject!=='Chemistry';
     el('chemistry-scope-wrap').hidden=subject!=='Chemistry';
     el('chemistry-scope').value=chemistryScope;
     el('core-wrap').hidden=subject!=='Mathematics'&&(subject!=='Chemistry'||!['all','physical'].includes(chemistryScope));
@@ -366,18 +367,87 @@ const revisionTab = (() => {
     }
     host.querySelectorAll('[data-vmode]').forEach(b=>b.onclick=()=>{visualMode=b.dataset.vmode;recall=false;weakVisuals=false;renderPage(ch);});
     const weak=host.querySelector('[data-weak]');if(weak)weak.onclick=()=>{weakVisuals=!weakVisuals;renderPage(ch);};
-    host.querySelectorAll('[data-visual]').forEach(group=>{
-      const id=group.dataset.visual;
-      if(weakVisuals && !['Forgot','Partial'].includes(visualRatings[id])) group.closest('figure').hidden=true;
-      const sync=()=>group.querySelectorAll('[data-rating]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rating===visualRatings[id]));
-      sync();group.querySelectorAll('[data-rating]').forEach(b=>b.onclick=()=>{visualRatings[id]=b.dataset.rating;try{localStorage.setItem('nta_physics_visual_ratings',JSON.stringify(visualRatings));}catch{};host.querySelectorAll('[data-visual]').forEach(g=>{if(g.dataset.visual===id)g.querySelectorAll('[data-rating]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rating===visualRatings[id]));});if(weakVisuals)renderPage(ch);});
-    });
+    bindRatings(host,()=>{if(weakVisuals)renderPage(ch);});
     for (const [name,step] of [['prev',-1],['next',1]]) {
       const target=matches[where+step];
       el(name).disabled=!target;
       if(target) el(name).onclick=()=>select(target.index);
     }
   }
+  function bindRatings(host,onRate){
+    host.querySelectorAll('[data-visual]').forEach(group=>{
+      const id=group.dataset.visual;
+      if(host!==grid && weakVisuals && !['Forgot','Partial'].includes(visualRatings[id])) group.closest('figure').hidden=true;
+      const sync=()=>group.querySelectorAll('[data-rating]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rating===visualRatings[id]));
+      sync();group.querySelectorAll('[data-rating]').forEach(b=>b.onclick=()=>{visualRatings[id]=b.dataset.rating;try{localStorage.setItem('nta_physics_visual_ratings',JSON.stringify(visualRatings));}catch{};host.querySelectorAll('[data-visual]').forEach(g=>{if(g.dataset.visual===id)g.querySelectorAll('[data-rating]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.rating===visualRatings[id]));});onRate();});
+    });
+  }
+  // Browse visual cards independently of the notebook's text and chapter filters.
+  const gallery=el('gallery'), grid=el('g-grid'), chapterMenu=el('g-chapter');
+  let galleryType='All', galleryPage=0, galleryWeak=false, catalog, changedRatings=false;
+  const normalized=value=>plain(value.normalize('NFKC')).replace(/ /g,'');
+  function buildCatalog(){
+    const items=[];
+    for(const [type,bank] of [['Reaction',reactionDiagrams],['Organic',organicDiagrams],['Physical',physicalDiagrams]]){
+      for(const [name,entries] of Object.entries(bank)){
+        for(const row of entries){
+          const [label,title,k,cue,question,graphic]=row;
+          const extra=type==='Reaction'?Object.values(graphic).join(' '):graphic.replace(/<[^>]+>/g,' ');
+          items.push({name,type,row,id:name+'/'+k,search:normalized([name,label,title,cue,question,extra].join(' '))});
+        }
+      }
+    }
+    return items;
+  }
+  function showGallery(reset=false){
+    if(reset) galleryPage=0;
+    const terms=el('g-search').value.trim().split(/\s+/).map(normalized).filter(Boolean);
+    const filtered=catalog.filter(item=>(galleryType==='All'||item.type===galleryType)
+      && (!galleryWeak||['Forgot','Partial'].includes(visualRatings[item.id]))
+      && terms.every(term=>item.search.includes(term)));
+    const names=new Set(filtered.map(item=>item.name));
+    const chapter=chapterMenu.value;
+    chapterMenu.replaceChildren(new Option('All chapters',''));
+    for(const name of [...names].sort()) chapterMenu.add(new Option(name,name));
+    if(names.has(chapter))chapterMenu.value=chapter;
+    const items=filtered.filter(item=>!chapterMenu.value||item.name===chapterMenu.value);
+    group('g-types',['All','Reactions','Organic','Physical'],galleryType==='Reaction'?'Reactions':galleryType,label=>{
+      galleryType=label==='Reactions'?'Reaction':label;
+      chapterMenu.value='';
+      showGallery(true);
+    });
+    el('g-weak').setAttribute('aria-pressed',galleryWeak);
+    const size=6;
+    galleryPage=Math.min(galleryPage,Math.max(0,Math.ceil(items.length/size)-1));
+    const start=galleryPage*size;
+    el('g-prev').disabled=!start;
+    el('g-next').disabled=start+size>=items.length;
+    el('g-total').textContent=items.length?(start+1)+'–'+Math.min(start+size,items.length)+' of '+items.length:'0 diagrams';
+    grid.innerHTML=items.slice(start,start+size).map(({name,type,row})=>
+      '<section><small>'+esc(type)+' · '+esc(name)+'</small>'+
+      chemistryAtlas(name,row[0],el('g-mode').value,{[name]:[row]},type,null,true)+'</section>'
+    ).join('');
+    if(!items.length){
+      grid.innerHTML='<section><p>'+(galleryWeak?'No matches. Rate a diagram Forgot or Partial to review it here.':'No diagrams found. Try a shorter search.')+'</p><button type="button" class="rv-button">Reset filters</button></section>';
+      grid.querySelector('button').onclick=()=>{galleryWeak=false;galleryType='All';chapterMenu.value='';el('g-search').value='';showGallery(true);};
+    }
+    grid.scrollTop=0;
+    bindRatings(grid,()=>{changedRatings=true;if(galleryWeak)showGallery();});
+  }
+  function openGallery(){
+    if(!catalog)catalog=buildCatalog();
+    showGallery();
+    gallery.showModal();
+  }
+  el('gallery-open').onclick=openGallery;
+  el('gallery-close').onclick=()=>gallery.close();
+  gallery.onclose=()=>{if(changedRatings)refresh();changedRatings=false;};
+  el('g-search').oninput=()=>showGallery(true);
+  chapterMenu.onchange=()=>showGallery(true);
+  el('g-mode').onchange=()=>showGallery();
+  el('g-weak').onclick=()=>{galleryWeak=!galleryWeak;showGallery(true);};
+  el('g-prev').onclick=()=>{galleryPage--;showGallery();};
+  el('g-next').onclick=()=>{galleryPage++;showGallery();};
   // Reports use the same records as the chapter reader, regardless of its filters.
   const report=el('report'), reportList=el('report-list');
   let reportSubject, reportPosition=0;
@@ -474,6 +544,12 @@ const revisionTab = (() => {
   el('open-report').onclick=()=>openReport(subject);
   window.addEventListener('DOMContentLoaded',()=>{
     const url=new URL(location.href);
+    if(url.searchParams.get('chemistry')==='diagrams'){
+      subject='Chemistry';
+      switchStudyTab('revision');
+      openGallery();
+      return;
+    }
     const mathFocus=url.searchParams.get('mathematics')?.toLowerCase();
     if(['visuals','formulae','methods','exceptions','concepts','all'].includes(mathFocus)) {
       subject='Mathematics'; chemistryScope='all';
@@ -1028,7 +1104,7 @@ const revisionTab = (() => {
     if(typeof organicDiagrams==='undefined') return '';
     return chemistryAtlas(name,target,visualMode,organicDiagrams,'Organic');
   }
-  function chemistryAtlas(name,target,visualMode,bank,category,allowed=null) {
+  function chemistryAtlas(name,target,visualMode,bank,category,allowed=null,standalone=false) {
     let list=bank[name]||[];
     if(allowed) list=list.filter(([entry])=>allowed.has(entry));
     if(!list.length) return '';
@@ -1045,7 +1121,7 @@ const revisionTab = (() => {
       const prompt='<p><strong>'+esc(q)+'</strong></p>';
       const body=reaction && (visualMode==='Recall'||visualMode==='Reverse Recall')?
         renderGraphic(visualMode)+'<p><strong>'+(visualMode==='Recall'?esc(q):'Which reagents give these outcomes?')+'</strong></p><details><summary>Reveal both routes</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':
-        visualMode==='Reverse Recall'?(category==='Mathematics'?prompt:'')+'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
+        visualMode==='Reverse Recall'?(standalone||category==='Mathematics'?prompt:'')+'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
       return '<figure class="rv-diagram" style="margin:8px 0;min-width:0"><strong>'+esc(title)+'</strong>'+body+rating+'</figure>';
     };
     const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px">'+list.map(card).join('')+'</div>';
