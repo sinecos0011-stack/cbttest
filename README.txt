@@ -25,8 +25,9 @@ Subject report lists the full set of methods and exceptions per subject. Search 
 Physics revision (2.9.0)
 Use New in Physics to isolate the new formula and method cards. Direct links use ?physics=formulae and ?physics=methods. In Formulae, expand When to use to check conditions on new cards. The Physics subject report lists methods and exceptions, with New only showing this release’s methods.
 
-Visual Physics Atlas (2.9.0)
-All 29 Physics chapters include an expanded Visual Physics Atlas with 311 interactive SVG diagrams, tailored self-test recall prompts, and inline diagram rendering on matching formula and concept cards.
+Visual Physics Atlas (2.9.16)
+All 29 Physics chapters include an expanded Visual Physics Atlas with 396 static SVG diagrams, tailored self-test recall prompts, and inline diagram rendering on matching formula and concept cards.
+Open ?physics=visuals for the chapter gallery. The 36 new memory diagrams appear first in their chapters.
 
 Physical Chemistry revision (Units 1–8 and relevant practical work): choose Chemistry → Physical + practical. Use Hide marked extensions for a more exam-focused pass, New updates only for additions, and Learn/Recall/Reverse Recall/Rapid Revision for the linked SVG atlas. Cards prefixed Extension cover enrichment beyond explicitly listed JEE Main 2027 topics. The generated bank is original, independent of imported tests, and available offline.
 
