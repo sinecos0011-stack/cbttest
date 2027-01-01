@@ -1790,19 +1790,22 @@ html:not(.dark) #view-launcher{background:linear-gradient(155deg,#e6f2f5,#f7f9fc
           <div class="rv-page">
             <div id="rv-bar">
               <div id="rv-views" class="rv-group" role="group" aria-label="Reading mode"></div>
-              <div class="rv-options">
-                <label id="rv-chemistry-scope-wrap" hidden>Chemistry section
-                  <select id="rv-chemistry-scope" aria-label="Chemistry section">
-                    <option value="all">All chemistry</option>
-                    <option value="physical">Physical + practical</option>
-                    <option value="organic">Organic</option>
-                    <option value="inorganic">Inorganic</option>
-                  </select>
-                </label>
-                <label id="rv-core-wrap" hidden><input id="rv-core-only" type="checkbox"> Hide marked extensions</label>
-                <label id="rv-physics-option" hidden><input id="rv-physics-new" type="checkbox"> New in Physics</label>
-                <label id="rv-two" hidden><input id="rv-paired" type="checkbox"> <span id="rv-pair-label">Show only questions with two solutions</span></label>
-              </div>
+              <details id="rv-options-panel" class="rv-options-panel">
+                <summary>Filters</summary>
+                <div id="rv-options" class="rv-options">
+                  <label id="rv-chemistry-scope-wrap" hidden>Chemistry section
+                    <select id="rv-chemistry-scope" aria-label="Chemistry section">
+                      <option value="all">All chemistry</option>
+                      <option value="physical">Physical + practical</option>
+                      <option value="organic">Organic</option>
+                      <option value="inorganic">Inorganic</option>
+                    </select>
+                  </label>
+                  <label id="rv-core-wrap" hidden><input id="rv-core-only" type="checkbox"> Hide marked extensions</label>
+                  <label id="rv-physics-option" hidden><input id="rv-physics-new" type="checkbox"> New in Physics</label>
+                  <label id="rv-two" hidden><input id="rv-paired" type="checkbox"> <span id="rv-pair-label">Show only questions with two solutions</span></label>
+                </div>
+              </details>
             </div>
             <div id="rv-content"></div>
           </div>
