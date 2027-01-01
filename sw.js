@@ -1,18 +1,18 @@
 const prefix='jee-cbt:'+self.registration.scope+':';
-const key=prefix+'2.9.28';
+const key=prefix+'2.9.29';
 const assets=[
   "./",
   "./index.html",
   "./app.js?v=2914",
   "./study-tools.js?v=2912",
   "./study-tools.css?v=240",
-  "./revision-data.js?v=298",
+  "./revision-data.js?v=299",
   "./revision-methods.js?v=260",
   "./revision-additions.js?v=270",
   "./revision-physics.js?v=294",
   "./revision-organic.js?v=297",
   "./revision-physical.js?v=298",
-  "./revision-mathematics.js?v=299",
+  "./revision-mathematics.js?v=300",
   "./math-visuals.js?v=2923",
   "./math-formula-memory.js?v=2922",
   "./reaction-diagrams.js?v=2918",
