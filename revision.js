@@ -191,10 +191,11 @@ const revisionTab = (() => {
       const b=document.createElement('button');
       b.type='button';
       b.dataset.index=c.index;
-      b.innerHTML=`<small>${n2(c.unit)}</small><span>${esc(c.name)}</span><i>${c.rows.length}</i>`;
+      const shown=subject==='Physics'&&visualMode==='Solve by diagram'?(physicsSolvers[c.name]?.length||0):c.rows.length;
+      b.innerHTML=`<small>${n2(c.unit)}</small><span>${esc(c.name)}</span><i>${shown}</i>`;
       b.onclick=()=>select(c.index);
       list.append(b);
-      picker.add(new Option(`${n2(c.unit)} · ${c.name} (${c.rows.length})`,String(c.index)));
+      picker.add(new Option(`${n2(c.unit)} · ${c.name} (${shown})`,String(c.index)));
     });
     picker.disabled = !matches.length;
     if (matches.length) {
@@ -301,7 +302,7 @@ const revisionTab = (() => {
     const host=el('content');
     const where=matches.indexOf(ch);
     const lines=eqCount(ch.rows);
-    const summary=[count(ch.rows.length,'entry','entries')];
+    const summary=[subject==='Physics'&&visualMode==='Solve by diagram'?count(physicsSolvers[ch.name]?.length||0,'worked diagram'):count(ch.rows.length,'entry','entries')];
     if(lines && mode!=='Concepts') summary.push(count(lines,'formula line'));
     if(mode==='All') {
       for(const kind of ['Method','Exception']) {
@@ -322,7 +323,7 @@ const revisionTab = (() => {
       (hasOrgAtlas && typeof reactionDiagrams!=='undefined'?chemistryAtlas(n,t,m,reactionDiagrams,'Reaction',allowed):'')+
       (hasOrgAtlas?organicAtlas(n,t,m):'')+
       (hasMathAtlas?chemistryAtlas(n,t,m,mathematicsDiagrams,'Mathematics',allowed):'');
-    const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
+    const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals&&vm!=='Solve by diagram'?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
     if(ch.subject==='Mathematics' && mode==='All' && !recall && vm==='Learn' && !weakVisuals && !el('search').value && !onlySaved && typeof mathematicsRebuild!=='undefined' && mathematicsRebuild[ch.name]){
@@ -365,7 +366,7 @@ const revisionTab = (() => {
       } else fillAnswer(article,row);
       entries.append(article);
     }
-    host.querySelectorAll('[data-vmode]').forEach(b=>b.onclick=()=>{visualMode=b.dataset.vmode;recall=false;weakVisuals=false;renderPage(ch);});
+    host.querySelectorAll('[data-vmode]').forEach(b=>b.onclick=()=>{const wasSolver=visualMode==='Solve by diagram';visualMode=b.dataset.vmode;recall=false;weakVisuals=false;if(wasSolver||visualMode==='Solve by diagram')refresh();else renderPage(ch);});
     const weak=host.querySelector('[data-weak]');if(weak)weak.onclick=()=>{weakVisuals=!weakVisuals;renderPage(ch);};
     bindRatings(host,()=>{if(weakVisuals)renderPage(ch);});
     for (const [name,step] of [['prev',-1],['next',1]]) {

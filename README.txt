@@ -38,3 +38,7 @@ Deep links: ?mathematics=all, ?mathematics=formulae, ?mathematics=concepts, ?mat
 
 Dark Mode hotfix (2.9.10)
 KaTeX inline SVG math glyphs (stretchy delimiters, radicals, braces and arrows) no longer receive standalone diagram card styling. Math inherits the surrounding text color; the light paper treatment remains for actual diagrams.
+
+
+Physics Solve by diagram (2.9.21)
+Added 290 worked constructions, 10 per chapter across all 29 Physics chapters, for 435 worked cards total. Existing cards and ratings are preserved. Open ?physics=solve or Study Mode → Revision → Physics → Solve by diagram. Questions and labelled static diagrams appear before the expandable solving step. Chapter counts in this mode show the number of worked diagrams. All cards are bundled offline.
