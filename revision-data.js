@@ -5740,7 +5740,7 @@ const revisionBook = [
     [
      "D=b^2-4ac,\\quad x=\\frac{-b\\pm\\sqrt D}{2a}"
     ],
-    "$ax^2+bx+c=0$ mein $a\\ne0$. Real coefficients ke liye $D>0,=0,<0$ se distinct real, repeated real, conjugate pair milte hain."
+    "a≠0 aur real coefficients ke liye D>0 par do distinct real roots, D=0 par ek repeated real root, aur D<0 par ek non-real conjugate pair milta hai."
    ],
    [
     "Vieta and equation formation",
@@ -5763,7 +5763,7 @@ const revisionBook = [
     [
      "f(x)=a(x-h)^2-\\frac{D}{4a},\\quad h=-\\frac{b}{2a}"
     ],
-    "$a>0$ pe minimum aur $a<0$ pe maximum milta hai. Restricted interval par endpoints bhi check karo."
+    "All real x par vertex x=−b/(2a) mein minimum (a>0) ya maximum (a<0) hota hai. Closed restricted interval par vertex agar andar ho toh usse, aur endpoints ko compare karo."
    ],
    [
     "Sign of roots",
@@ -5771,7 +5771,7 @@ const revisionBook = [
      "P<0\\Rightarrow\\min(\\alpha,\\beta)<0<\\max(\\alpha,\\beta)",
      "P>0,\\ D\\ge0\\Rightarrow\\operatorname{sgn}\\alpha=\\operatorname{sgn}S"
     ],
-    "Real coefficients mein negative product opposite signs deta hai. $P=0$ par ek root zero hai."
+    "Real roots ke liye P<0 par roots opposite signs ke hote hain. P=0 par at least ek root zero hai; dono tabhi zero jab S=0."
    ],
    [
     "Root location",
@@ -5779,14 +5779,14 @@ const revisionBook = [
      "af(t)<0\\iff\\alpha<t<\\beta",
      "af(t)>0,\\ h>t,\\ D\\ge0\\iff t<\\alpha\\le\\beta"
     ],
-    "Real roots ko order karo. Dono $(p,q)$ mein chahiye toh $D\\ge0$, vertex andar aur dono ends par $af>0$ rakho."
+    "a≠0 aur p<q par dono roots strictly (p,q) mein hone ke liye D≥0, vertex −b/(2a) interval ke andar, aur f(p)/a>0, f(q)/a>0 chahiye."
    ],
    [
     "Quadratic positivity",
     [
      "f(x)>0\\ \\forall x\\in\\mathbb R\\iff a>0,\\ D<0"
     ],
-    "Nonnegative mein $D=0$ bhi chalega. Negative ke liye leading sign palto."
+    "All real x ke liye f(x)≥0 iff a>0,D≤0; f(x)≤0 iff a<0,D≤0. Strict inequalities ke liye D<0."
    ],
    [
     "Common root",
@@ -5794,7 +5794,7 @@ const revisionBook = [
      "f=ax^2+bx+c,\\quad g=px^2+qx+r",
      "x=\\frac{ar-pc}{pb-aq}"
     ],
-    "$pf-ag$ se square term hatao. Denominator zero ho toh proportionality check karo, warna candidate verify karo."
+    "a,p≠0 par pf−ag se x² term cancel hota hai. Linear remainder ka candidate dono equations mein verify karo; remainder zero polynomial ho toh polynomials proportional hain, nonzero constant ho toh common root nahi."
    ]
   ]
  ],
