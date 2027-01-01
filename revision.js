@@ -741,8 +741,8 @@ const revisionTab = (() => {
     const weak = card => ['Forgot','Partial'].includes(visualRatings[chapter+'/'+card[1]]);
     if (weakVisuals) cards = cards.filter(weak);
     if (!cards.length) return '<p class="rv-meta">Rate an image mnemonic Forgot or Partial to review it here.</p>';
-    const figures = cards.map(([title, key, hook, rule, art]) => {
-      const image = (labelled) => '<svg viewBox="'+esc(card[5]||'0 0 320 150')+'" width="320" height="150" role="img" aria-label="'+esc(labelled?title:'Unlabelled memory image')+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">'+
+    const figures = cards.map(([title, key, hook, rule, art, viewBox]) => {
+      const image = (labelled) => '<svg viewBox="'+esc(viewBox||'0 0 320 150')+'" width="320" height="150" role="img" aria-label="'+esc(labelled?title:'Unlabelled memory image')+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">'+
         (labelled?art:art.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,''))+'</svg>';
       const takeaway = '<p class="rv-mnemonic-rule">'+esc(rule)+'</p>';
       const memoryHook = '<p class="rv-mnemonic-hook">'+esc(hook)+'</p>';
