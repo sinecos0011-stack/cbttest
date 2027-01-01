@@ -263,3 +263,30 @@ body:has(#rv-gallery[open]){overflow:hidden}
  #rv-g-types{gap:0}
  #rv-g-types button,#rv-g-weak{font-size:11px;padding:7px 5px}
 }
+
+/* The existing Mathematics cards now read as recall families, not a flat list. */
+.rv-memory-family {
+  margin:22px 20px 2px;
+  padding:12px 14px;
+  border-left:3px solid var(--ink);
+  border-radius:0 8px 8px 0;
+  background:var(--study-accent-soft);
+  min-width:0;
+}
+.rv-memory-family h3 {font-size:15px;font-weight:750;color:var(--study-text);line-height:1.35;margin:0}
+.rv-memory-family p {font-size:12.5px;line-height:1.55;margin:5px 0 0;color:var(--study-text);overflow-wrap:anywhere}
+.rv-math-memory .rv-line h3 {flex-wrap:wrap;gap:7px;min-width:0;overflow-wrap:anywhere}
+.rv-memory-start {font-size:10px;font-weight:750;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.rv-math-memory .rv-eqs {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-items:start}
+.rv-math-memory .rv-eq {max-width:100%;width:100%;padding-block:5px}
+.rv-math-memory .rv-eq .katex-display>.katex {width:max-content;max-width:none}
+.rv-math-memory .rv-eq+.rv-eq {border-top:1px solid var(--line);padding-top:9px}
+.rv-memory-master .rv-eqs {border:1px solid var(--line);border-inline-start:3px solid var(--ink)}
+.rv-math-cue {padding:2px 0 0;min-width:0}
+.rv-math-cue strong {color:var(--ink);font-weight:700;font-size:11px}
+.rv-math-cue p {margin:2px 0 0}
+@media(max-width:480px){
+  .rv-memory-family {margin:18px 13px 2px;padding:10px 11px}
+  .rv-memory-family h3 {font-size:13.5px}
+  .rv-memory-family p {font-size:12px}
+}

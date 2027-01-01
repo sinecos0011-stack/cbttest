@@ -77,11 +77,15 @@ const revisionTab = (() => {
       }
     }
     const cards=byChapter.get(name)||[];
-    const rows=[...notes,...cards].map((row,i)=>{
+    // Organize existing Mathematics notes in place; never recreate card IDs or discard an equation.
+    const orderedNotes=subject==='Mathematics'&&typeof organizeMathematicsNotes==='function'
+      ? organizeMathematicsNotes(name,notes.map(row=>({...row,extension:row.extension||legacyMathExtensions[name]?.includes(row.label)||false})))
+      : notes;
+    const rows=[...orderedNotes,...cards].map((row,i)=>{
       const {label,eq,cue,kind,prompt,example,trap,alternate}=row;
       const tags=kind==='Method'?'methods tricks tips shortcut':kind?'exceptions traps':'';
       return {...row,extension:row.extension||(subject==='Mathematics'&&legacyMathExtensions[name]?.includes(label))||false,number:i+1,id:[subject,name,label].join('/'),
-        text:plain([name,aliases[name]||'',subject,label,cue,...eq,tags,prompt,example,trap,alternate,alternate?'another way alternative':''].join(' '))};
+        text:plain([name,aliases[name]||'',subject,label,row.memory?.family||'',cue,...eq,tags,prompt,example,trap,alternate,alternate?'another way alternative':''].join(' '))};
     });
     return {subject,unit,name,index,rows};
   });
@@ -285,7 +289,11 @@ const revisionTab = (() => {
       node.append(equations);
       queueFit();
     }
-    if(mode!=='Formulae') {
+    if(row.memory) {
+      // Keep every formula-specific condition visible in the existing formula card,
+      // including older notes that formerly had no cue in Formulae mode.
+      if(row.cue) note(node,'math-cue','Recall & conditions',row.cue);
+    } else if(mode!=='Formulae') {
       const p=document.createElement('p');
       p.textContent=row.cue;
       if(row.cue.includes('$')) renderMath(p);
@@ -326,15 +334,32 @@ const revisionTab = (() => {
     const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals&&vm!=='Solve by diagram'?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
     host.innerHTML=`<div class="rv-sheet"><div class="rv-chapter"><div class="rv-eyebrow">${ch.subject} &nbsp; / &nbsp; Unit ${n2(ch.unit)}</div><h2>${esc(ch.name)}</h2><div class="rv-meta">${recall?'Try each prompt before revealing the answer.':summary.join(' · ')}</div></div>${figure}<div id="rv-entries"></div></div>
       <div class="rv-pager"><button type="button" class="rv-button" id="rv-prev">← Previous</button><span class="rv-meta">${where+1} / ${matches.length}</span><button type="button" class="rv-button" id="rv-next">Next →</button></div>`;
-    if(ch.subject==='Mathematics' && mode==='All' && !recall && vm==='Learn' && !weakVisuals && !el('search').value && !onlySaved && typeof mathematicsRebuild!=='undefined' && mathematicsRebuild[ch.name]){
+    if(ch.subject==='Mathematics' && ['All','Formulae'].includes(mode) && !recall && vm==='Learn' && !weakVisuals && !el('search').value && !onlySaved && typeof mathematicsRebuild!=='undefined' && mathematicsRebuild[ch.name]){
       host.querySelector('.rv-chapter').insertAdjacentHTML('afterend','<details class="rv-rebuild"><summary>Formula bhool gaye? Rebuild it</summary><p>'+esc(mathematicsRebuild[ch.name])+'</p></details>');
     }
     const entries=el('entries');
+    let lastMemoryFamily=-1;
     for (const row of (visual && (vm==='Rapid Revision'||vm==='Solve by diagram'||weakVisuals)?[]:ch.rows)) {
+      if(row.memory && row.memory.familyIndex!==lastMemoryFamily) {
+        lastMemoryFamily=row.memory.familyIndex;
+        const family=document.createElement('section');
+        family.className='rv-memory-family';
+        const head=document.createElement('h3');
+        head.textContent=row.memory.family;
+        family.append(head);
+        // The pattern is intentionally hidden before recall/reverse-recall to avoid revealing answers.
+        if(!recall && vm==='Learn') {
+          const pattern=document.createElement('p');
+          pattern.textContent=row.memory.pattern;
+          family.append(pattern);
+        }
+        entries.append(family);
+      }
       const article=document.createElement('article');
-      article.className='rv-entry';
+      article.className='rv-entry'+(row.memory?' rv-math-memory':'')+(row.memory?.master?' rv-memory-master':'');
       article.dataset.number=row.number;
-      article.innerHTML=`<div class="rv-line"><h3><small>${n2(row.number)}</small>${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
+      article.innerHTML=`<div class="rv-line"><h3>${row.memory?'':'<small>'+n2(row.number)+'</small>'}${esc(row.label)}</h3><button class="rv-star" type="button"></button></div>`;
+      if(row.memory?.master) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-memory-start">Start here</span>');
       if(!row.kind && row.fresh && !row.physical && !row.mathematics) article.querySelector('h3').insertAdjacentHTML('beforeend','<span class="rv-new">New</span>');
       if(row.physical) article.dataset.physical='true';
       if(row.mathematics) article.dataset.mathematics='true';
@@ -354,7 +379,8 @@ const revisionTab = (() => {
         if(onlySaved) refresh(true);
       };
       const inline=visual?getAtlas(ch.name,row.label,vm):'';
-      if(inline) article.insertAdjacentHTML('beforeend',inline);
+      const formulaFirst=row.memory && vm==='Learn' && !recall && mode!=='Concepts';
+      if(inline && !formulaFirst) article.insertAdjacentHTML('beforeend',inline);
       if(recall || (visual && vm==='Recall')) {
         const details=document.createElement('details');
         details.innerHTML='<summary>Reveal</summary>';
@@ -364,6 +390,7 @@ const revisionTab = (() => {
         };
         article.append(details);
       } else fillAnswer(article,row);
+      if(inline && formulaFirst) article.insertAdjacentHTML('beforeend',inline);
       entries.append(article);
     }
     host.querySelectorAll('[data-vmode]').forEach(b=>b.onclick=()=>{const wasSolver=visualMode==='Solve by diagram';visualMode=b.dataset.vmode;recall=false;weakVisuals=false;if(wasSolver||visualMode==='Solve by diagram')refresh();else renderPage(ch);});
