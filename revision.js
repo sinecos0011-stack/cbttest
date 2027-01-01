@@ -233,6 +233,7 @@ const revisionTab = (() => {
     el('chemistry-scope-wrap').hidden=subject!=='Chemistry';
     el('chemistry-scope').value=chemistryScope;
     el('core-wrap').hidden=subject!=='Mathematics'&&(subject!=='Chemistry'||!['all','physical'].includes(chemistryScope));
+    el('options-panel').hidden=[...el('options').querySelectorAll('label')].every(label=>label.hidden);
     el('physics-option').hidden=mnView;
     el('saved').hidden=mnView;
     el('search').placeholder=mnView?'Search image mnemonics':'Search all chapters';
