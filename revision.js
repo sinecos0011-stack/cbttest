@@ -318,6 +318,7 @@ const revisionTab = (() => {
     const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+['Learn','Recall','Reverse Recall','Rapid Revision'].map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak diagrams</button></div>':'';
     const getAtlas=(n,t,m)=>ch.subject==='Physics'?physicsAtlas(n,t,m):
       (hasPhysicalAtlas?chemistryAtlas(n,t,m,physicalDiagrams,'Physical',allowed):'')+
+      (hasOrgAtlas && typeof reactionDiagrams!=='undefined'?chemistryAtlas(n,t,m,reactionDiagrams,'Reaction',allowed):'')+
       (hasOrgAtlas?organicAtlas(n,t,m):'')+
       (hasMathAtlas?chemistryAtlas(n,t,m,mathematicsDiagrams,'Mathematics',allowed):'');
     const figure=visual?toolbar+getAtlas(ch.name,null,weakVisuals?'Rapid Revision':vm):!recall&&mode==='All'?diagram(ch.name):'';
@@ -1032,14 +1033,19 @@ const revisionTab = (() => {
     if(!list.length) return weakVisuals && !target?'<p class="rv-meta">No weak diagrams marked in this chapter yet.</p>':'';
     const card=([_,title,k,cue,q,inner])=>{
       const id=name+'/'+k;
-      const svg='<svg viewBox="0 0 340 165" width="340" height="165" role="img" aria-label="'+esc(title)+'" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" style="display:block;width:100%;max-width:495px;height:auto;margin:6px auto 2px">'+inner+'</svg>';
+      const reaction=category==='Reaction';
+      const graphic=mode=>reaction?reactionGraphic(inner,mode,esc):inner;
+      const renderGraphic=mode=>'<svg viewBox="0 0 340 165" width="340" height="165" role="img" aria-label="'+esc(title)+'" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" style="display:block;width:100%;max-width:495px;height:auto;margin:6px auto 2px">'+graphic(mode)+'</svg>';
+      const svg=renderGraphic('Learn');
       const rating='<div class="rv-visual-rating" data-visual="'+esc(id)+'">'+['Forgot','Partial','Remembered'].map(v=>'<button type="button" class="rv-button" data-rating="'+v+'">'+v+'</button>').join('')+'</div>';
       const prompt='<p><strong>'+esc(q)+'</strong></p>';
-      const body=visualMode==='Reverse Recall'?(category==='Mathematics'?prompt:'')+'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
+      const body=reaction && (visualMode==='Recall'||visualMode==='Reverse Recall')?
+        renderGraphic(visualMode)+'<p><strong>'+(visualMode==='Recall'?esc(q):'Which reagents give these outcomes?')+'</strong></p><details><summary>Reveal both routes</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':
+        visualMode==='Reverse Recall'?(category==='Mathematics'?prompt:'')+'<details><summary>Reveal diagram</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':visualMode==='Recall'?svg.replace(/<text\b[^>]*>.*?<\/text>/g,'').replace(/aria-label="[^"]*"/,'aria-label="Unlabelled recall diagram"')+prompt+'<details><summary>Reveal labels and cue</summary>'+svg+'<figcaption>'+esc(cue)+'</figcaption></details>':svg+'<figcaption>'+esc(cue)+'</figcaption>'+(visualMode==='Learn'?'<details><summary>Test yourself</summary>'+prompt+'<details><summary>Answer</summary>'+esc(cue)+'</details></details>':'');
       return '<figure class="rv-diagram" style="margin:8px 0;min-width:0"><strong>'+esc(title)+'</strong>'+body+rating+'</figure>';
     };
     const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px">'+list.map(card).join('')+'</div>';
-    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">Visual '+category+(category==='Mathematics'?' Atlas · ':' Chemistry Atlas · ')+list.length+' diagrams</summary>'+grid+'</details>';
+    return target||visualMode==='Rapid Revision'?grid:'<details class="rv-atlas"><summary style="font-weight:700;padding:12px">'+(category==='Reaction'?'Reaction diagrams · ':'Visual '+category+(category==='Mathematics'?' Atlas · ':' Chemistry Atlas · '))+list.length+' diagrams</summary>'+grid+'</details>';
   }
 
   function diagram(name) {
