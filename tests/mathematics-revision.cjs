@@ -5,7 +5,7 @@ const k=vm.createContext({});
 vm.runInContext(fs.readFileSync('./vendor/katex.min.js','utf8'),k);
 vm.runInContext(fs.readFileSync('./vendor/mhchem.min.js','utf8'),k);
 const c=vm.createContext({});
-for(const f of ['revision-data','revision-methods','revision-additions','revision-physics','revision-organic','revision-physical','revision-mathematics'])
+for(const f of ['revision-data','revision-methods','revision-additions','revision-physics','revision-organic','revision-physical','revision-mathematics','math-visuals'])
   vm.runInContext(fs.readFileSync(f+'.js','utf8'),c);
 const {notes,methods,diagrams,book,rebuild,prior}=vm.runInContext('({notes:mathematicsNotes,methods:mathematicsMethods,diagrams:mathematicsDiagrams,book:revisionBook,rebuild:mathematicsRebuild,prior:[...revisionNotes,...revisionMethods.map(x=>[x[0],x[2]]),...revisionAdditions.map(x=>[x[0],x[2]])]})',c);
 const chapters=new Set(book.filter(x=>x[0]==='Mathematics').map(x=>x[2]));
