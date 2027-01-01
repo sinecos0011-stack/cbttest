@@ -290,3 +290,12 @@ body:has(#rv-gallery[open]){overflow:hidden}
   .rv-memory-family h3 {font-size:13.5px}
   .rv-memory-family p {font-size:12px}
 }
+
+.rv-mnemonic-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:12px;padding:4px 12px 14px}
+.rv-mnemonic {display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;margin:0;padding:12px}
+.rv-mnemonic svg {max-width:360px;margin:0 auto}
+.rv-mnemonic-hook,.rv-mnemonic-rule {margin:0;line-height:1.45;overflow-wrap:anywhere}
+.rv-mnemonic-hook {color:var(--study-text)}
+.rv-mnemonic-rule {margin-top:5px;color:var(--study-text)}
+.rv-mnemonic details summary {cursor:pointer}
+.rv-mnemonic .rv-visual-rating {margin-top:auto}
