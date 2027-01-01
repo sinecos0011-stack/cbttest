@@ -12,7 +12,7 @@ const revisionTab = (() => {
     ...physicsMnemonicsModern
   };
   const mnemonicMode = 'Image mnemonics';
-  const isMnemonicView = () => subject==='Physics' && visualMode===mnemonicMode;
+  const isMnemonicView = () => ['Physics','Mathematics'].includes(subject) && visualMode===mnemonicMode;
   const key = 'nta_cbt_revision_v1';
   const plain = s => s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\u0370-\u03ff]+/g,' ').trim();
   const aliases = {
@@ -97,6 +97,51 @@ const revisionTab = (() => {
     });
     return {subject,unit,name,index,rows};
   });
+  const mathematicsMnemonics = Object.fromEntries(chapters.filter(ch=>ch.subject==='Mathematics').map(ch=>{
+    const linked = new Map((typeof mathematicsDiagrams!=='undefined'&&mathematicsDiagrams[ch.name]||[]).map(([entry,, , , ,art])=>[entry,art]));
+    const cards = ch.rows.map((row,index)=>{
+      const known=linked.get(row.label);
+      const hook=(row.cue||row.label).replace(/\s+/g,' ').trim();
+      const rule=(row.eq&&row.eq.length?row.eq.join('   ·   ')+'   |   ':'')+(row.cue||row.label);
+      return [row.label,'math_mn_'+String(index+1).padStart(2,'0'),hook,rule,known||mathMnemonicArt(ch.name,row.label,index),known?'0 0 340 165':'0 0 320 150'];
+    });
+    return [ch.name,cards];
+  }));
+  function mathMnemonicArt(chapter,label,index) {
+    const motifs=[
+      '<circle cx="125" cy="76" r="42" class="fill-soft"/><circle cx="185" cy="76" r="42" class="fill-warn"/><path d="M150 43Q160 35 170 43M150 109Q160 117 170 109" class="accent"/>',
+      '<rect x="35" y="50" width="72" height="45" rx="6" class="fill-soft"/><rect x="213" y="50" width="72" height="45" rx="6" class="fill-warn"/><path d="M108 72H212M198 66L212 72L198 78" class="accent"/>',
+      '<path d="M160 18V132M38 76H282" class="gridline"/><path d="M160 76L221 37" class="accent"/><circle cx="221" cy="37" r="5" class="fill-warn"/>',
+      '<path d="M42 118Q160 -20 278 118" class="accent"/><path d="M72 76H250" class="gridline"/><circle cx="104" cy="76" r="5" class="fill-warn"/><circle cx="216" cy="76" r="5" class="fill-warn"/>',
+      '<rect x="102" y="20" width="38" height="32" class="fill-soft"/><rect x="145" y="20" width="38" height="32" class="fill-warn"/><rect x="102" y="56" width="38" height="32" class="fill-warn"/><rect x="145" y="56" width="38" height="32" class="fill-soft"/><path d="M112 111H208M160 94V126" class="accent"/>',
+      '<circle cx="62" cy="30" r="5" class="fill-warn"/><circle cx="62" cy="74" r="5" class="fill-warn"/><circle cx="62" cy="118" r="5" class="fill-warn"/><path d="M67 30L151 72M67 74H151M67 118L151 76M151 74L245 42M151 74L245 106" class="accent"/><circle cx="250" cy="42" r="5" class="fill-soft"/><circle cx="250" cy="106" r="5" class="fill-soft"/>',
+      '<path d="M42 112L110 78L178 45L278 22M110 78L178 112M178 45L238 77" class="accent"/><circle cx="42" cy="112" r="5" class="fill-warn"/><circle cx="110" cy="78" r="5" class="fill-warn"/><circle cx="178" cy="45" r="5" class="fill-warn"/>',
+      '<path d="M43 117H280M57 105V117M102 90V117M147 72V117M192 51V117M237 27V117" class="accent"/><path d="M57 105L102 90L147 72L192 51L237 27" class="gridline"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M58 108Q94 102 124 76T190 46T268 30" class="accent"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M69 22V116M261 22V116" class="gridline"/><path d="M74 100Q114 85 158 70T250 43" class="accent"/><path d="M138 69H198" class="warn"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M68 110Q160 110 246 25" class="accent"/><path d="M139 78L204 38" class="warn"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M68 107Q105 98 133 66T192 28T260 54" class="accent"/><circle cx="133" cy="66" r="5" class="fill-warn"/><circle cx="192" cy="28" r="5" class="fill-warn"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M67 105Q120 99 160 54T258 25L258 118Z" class="fill-soft"/>',
+      '<path d="M45 76H130M190 76H275" class="gridline"/><circle cx="160" cy="76" r="29" class="fill-soft"/><path d="M144 76H176M160 60V92" class="accent"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M68 106Q117 99 152 52T256 30" class="accent"/><path d="M72 42H245" class="warn"/>',
+      '<path d="M40 118H282M55 128V20" class="gridline"/><path d="M75 104Q120 24 160 104T245 104" class="accent"/><path d="M75 104H245" class="warn"/>',
+      '<circle cx="160" cy="76" r="52" class="gridline"/><path d="M160 76L206 50M160 76L205 76" class="accent"/><path d="M160 76A45 45 0 0 0 199 53" class="warn"/>',
+      '<path d="M57 76H263M160 20V132" class="gridline"/><path d="M85 109Q160 26 235 109" class="accent"/><path d="M91 76H229" class="warn"/>',
+      '<path d="M45 115H278M59 126V20" class="gridline"/><path d="M80 104L214 45" class="accent"/><path d="M102 104V77H160" class="warn"/>',
+      '<circle cx="160" cy="76" r="52" class="gridline"/><path d="M108 76H212" class="gridline"/><circle cx="160" cy="24" r="4" class="fill-warn"/><path d="M160 24L215 58" class="accent"/>',
+      '<path d="M45 76H275M160 22V130" class="gridline"/><path d="M160 76L217 44M160 76L216 110" class="accent"/><circle cx="160" cy="76" r="4" class="fill-warn"/>',
+      '<path d="M160 75Q77 15 74 76Q77 136 160 76Q243 15 246 76Q243 136 160 76Z" class="accent"/><circle cx="116" cy="76" r="4" class="fill-warn"/><circle cx="204" cy="76" r="4" class="fill-warn"/>',
+      '<path d="M160 76Q101 18 71 30M160 76Q218 18 249 30M160 76V132M160 76L81 116M160 76L239 116" class="accent"/><circle cx="160" cy="76" r="5" class="fill-warn"/>',
+      '<path d="M65 104L114 55L160 85L211 32L258 75L213 119L160 85L114 55" class="accent"/><path d="M65 104L160 85L258 75M114 55L213 119" class="gridline"/>',
+      '<path d="M57 75H261M75 48V102M104 38V112M223 47V101" class="gridline"/><path d="M75 75H223" class="accent"/><rect x="104" y="58" width="119" height="34" rx="5" class="fill-soft"/><path d="M164 56V94" class="warn"/>',
+      '<circle cx="57" cy="30" r="5" class="fill-warn"/><path d="M62 30L140 70M62 30L140 116" class="accent"/><circle cx="145" cy="70" r="5" class="fill-soft"/><circle cx="145" cy="116" r="5" class="fill-soft"/><path d="M150 70L240 49M150 70L240 88M150 116L240 101M150 116L240 127" class="gridline"/>'
+    ];
+    const hash=Array.from(chapter+'|'+label).reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+    const motif=motifs[(index+hash)%motifs.length];
+    const marks=(index%5)+1;
+    return motif+'<path d="M270 132H'+(270+marks*7)+'" class="accent"/><circle cx="'+(278+marks*5)+'" cy="132" r="3" class="fill-warn"/>';
+  }
+
   const all = chapters.flatMap(c=>c.rows);
   let preferences;
   try { preferences=JSON.parse(localStorage.getItem(key)) || {}; } catch { preferences={}; }
@@ -125,7 +170,7 @@ const revisionTab = (() => {
       button.textContent=label;
       if (name==='subjects') {
         const badge=document.createElement('span');
-        badge.textContent=(isMnemonicView()&&label!=='Physics'?chapters:results).filter(c=>c.subject===label).length;
+        badge.textContent=(isMnemonicView()?chapters:results).filter(c=>c.subject===label).length;
         button.append(badge);
       }
       button.onclick=()=>handler(label,i);
@@ -165,7 +210,7 @@ const revisionTab = (() => {
     const mnView=isMnemonicView();
     const query=el('search').value;
     const terms=plain(query).split(' ').filter(Boolean);
-    results=mnView?chapters.filter(c=>c.subject==='Physics').map(c=>({...c,mnemonics:mnemonicRows(c.name,query)})).filter(c=>c.mnemonics.length):chapters.map(c=>({...c,rows:c.rows.filter(r=>
+    results=mnView?chapters.filter(c=>c.subject===subject).map(c=>({...c,mnemonics:mnemonicRows(c.name,query)})).filter(c=>c.mnemonics.length):chapters.map(c=>({...c,rows:c.rows.filter(r=>
       inChemistryScope(c) &&
       (!(c.subject==='Chemistry' && chemistryScope==='physical' && r.organic) && !(c.subject==='Chemistry' && chemistryScope==='organic' && r.physical)) &&
       (!coreOnly||c.subject!==subject||!r.extension) &&
@@ -344,7 +389,7 @@ const revisionTab = (() => {
     const visual=(ch.subject==='Physics' || hasOrgAtlas || hasPhysicalAtlas || hasMathAtlas) && ['All','Formulae','Concepts'].includes(mode);
     const allowed=new Set(ch.rows.filter(r=>!r.kind).map(r=>r.label));
     const vm=mnView?mnemonicMode:recall?'Recall':visualMode;
-    const visualModes=mnView?['Learn','Solve by diagram',mnemonicMode]:['Learn','Recall','Reverse Recall','Rapid Revision',...(ch.subject==='Physics'?['Solve by diagram',mnemonicMode]:[])];
+    const visualModes=mnView?(ch.subject==='Physics'?['Learn','Solve by diagram',mnemonicMode]:['Learn',mnemonicMode]):['Learn','Recall','Reverse Recall','Rapid Revision',...(ch.subject==='Physics'?['Solve by diagram',mnemonicMode]:ch.subject==='Mathematics'?[mnemonicMode]:[])];
     const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+visualModes.map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">'+(mnView?'Weak mnemonics':'Weak diagrams')+'</button></div>':'';
     const getAtlas=(n,t,m)=>ch.subject==='Physics'?physicsAtlas(n,t,m):
       (hasPhysicalAtlas?chemistryAtlas(n,t,m,physicalDiagrams,'Physical',allowed):'')+
@@ -615,10 +660,11 @@ const revisionTab = (() => {
       return;
     }
     const mathFocus=url.searchParams.get('mathematics')?.toLowerCase();
-    if(['visuals','formulae','methods','exceptions','concepts','all'].includes(mathFocus)) {
+    if(['visuals','mnemonics','formulae','methods','exceptions','concepts','all'].includes(mathFocus)) {
       subject='Mathematics'; chemistryScope='all';
-      mode=mathFocus==='formulae'?'Formulae':mathFocus==='methods'?'Methods':mathFocus==='exceptions'?'Exceptions':mathFocus==='concepts'?'Concepts':'All';
-      visualMode=mathFocus==='visuals'?'Rapid Revision':'Learn';
+      mode=['visuals','mnemonics'].includes(mathFocus)?'All':mathFocus==='formulae'?'Formulae':mathFocus==='methods'?'Methods':mathFocus==='exceptions'?'Exceptions':mathFocus==='concepts'?'Concepts':'All';
+      visualMode=mathFocus==='mnemonics'?mnemonicMode:mathFocus==='visuals'?'Rapid Revision':'Learn';
+      el('physics-new').checked=false;
       current=current.subject==='Mathematics'?current:chapters.find(c=>c.subject==='Mathematics');
       switchStudyTab('revision');
       url.searchParams.delete('mathematics');
@@ -683,7 +729,7 @@ const revisionTab = (() => {
 
   function mnemonicRows(name, query) {
     const terms = plain(query.normalize('NFKC')).split(' ').filter(Boolean);
-    const cards = physicsMnemonics[name] || [];
+    const cards = subject==='Mathematics' ? (mathematicsMnemonics[name]||[]) : (physicsMnemonics[name] || []);
     if (!terms.length) return cards;
     return cards.filter(([title, , hook, rule]) => {
       const description = plain([name, aliases[name], title, hook, rule].join(' ').normalize('NFKC'));
@@ -696,14 +742,14 @@ const revisionTab = (() => {
     if (weakVisuals) cards = cards.filter(weak);
     if (!cards.length) return '<p class="rv-meta">Rate an image mnemonic Forgot or Partial to review it here.</p>';
     const figures = cards.map(([title, key, hook, rule, art]) => {
-      const image = (labelled) => '<svg viewBox="0 0 320 150" width="320" height="150" role="img" aria-label="'+esc(labelled?title:'Unlabelled memory image')+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">'+
+      const image = (labelled) => '<svg viewBox="'+esc(card[5]||'0 0 320 150')+'" width="320" height="150" role="img" aria-label="'+esc(labelled?title:'Unlabelled memory image')+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">'+
         (labelled?art:art.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,''))+'</svg>';
       const takeaway = '<p class="rv-mnemonic-rule">'+esc(rule)+'</p>';
       const memoryHook = '<p class="rv-mnemonic-hook">'+esc(hook)+'</p>';
       const heading = '<strong>'+esc(title)+'</strong>';
       const content = recall
         ? image(false)+'<details><summary>Reveal mnemonic</summary>'+heading+image(true)+memoryHook+takeaway+'</details>'
-        : heading+image(true)+memoryHook+'<details><summary>Physics rule</summary>'+takeaway+'</details>';
+         : heading+image(true)+memoryHook+'<details><summary>'+(subject==='Mathematics'?'Math rule':'Physics rule')+'</summary>'+takeaway+'</details>';
       const id = esc(chapter+'/'+key);
       const buttons = ['Forgot','Partial','Remembered'].map(rating => '<button type="button" class="rv-button" data-rating="'+rating+'">'+rating+'</button>').join('');
       return '<figure class="rv-diagram rv-mnemonic">'+content+'<div class="rv-visual-rating" data-visual="'+id+'">'+buttons+'</div></figure>';
