@@ -390,7 +390,7 @@ const revisionTab = (() => {
     const allowed=new Set(ch.rows.filter(r=>!r.kind).map(r=>r.label));
     const vm=mnView?mnemonicMode:recall?'Recall':visualMode;
     const visualModes=mnView?(ch.subject==='Physics'?['Learn','Solve by diagram',mnemonicMode]:['Learn',mnemonicMode]):['Learn','Recall','Reverse Recall','Rapid Revision',...(ch.subject==='Physics'?['Solve by diagram',mnemonicMode]:ch.subject==='Mathematics'?[mnemonicMode]:[])];
-    const toolbar=visual?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0">'+visualModes.map(v=>'<button type="button" class="rv-button" data-vmode="'+v+'" aria-pressed="'+(vm===v)+'">'+v+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">'+(mnView?'Weak mnemonics':'Weak diagrams')+'</button></div>':'';
+    const toolbar=visual?'<details class="rv-visual-tools"'+(weakVisuals?' open':'')+'><summary><span>Visual aids</span><small>'+esc(vm)+(weakVisuals?' · Weak only':'')+'</small></summary><div class="rv-visual-options">'+visualModes.map(v=>'<button type="button" class="rv-button" data-vmode="'+esc(v)+'" aria-pressed="'+(vm===v)+'">'+esc(v)+'</button>').join('')+'<button type="button" class="rv-button" data-weak aria-pressed="'+weakVisuals+'">Weak only</button></div></details>':'';
     const getAtlas=(n,t,m)=>ch.subject==='Physics'?physicsAtlas(n,t,m):
       (hasPhysicalAtlas?chemistryAtlas(n,t,m,physicalDiagrams,'Physical',allowed):'')+
       (hasOrgAtlas && typeof reactionDiagrams!=='undefined'?chemistryAtlas(n,t,m,reactionDiagrams,'Reaction',allowed):'')+
