@@ -279,9 +279,9 @@ const physicsMnemonicsMechanics = {
   [
    "Trajectory midpoint velocity",
    "mn_m_39",
-   "Uniform acceleration mein velocity ke two endpoints ka balance midpoint average hai.",
-   "When acceleration is constant, average velocity=(u+v)/2 and s=(u+v)t/2. Not for arbitrary acceleration.",
-   "<path d=\"M30 120L30 13\"/><path d=\"M33.4 20.2L30 13L26.6 20.2\"/><path d=\"M30 120L300 120\"/><path d=\"M292.8 123.4L300 120L292.8 116.6\"/><text x=\"18\" y=\"16\" text-anchor=\"middle\" style=\"font-size:12px\">v</text><text x=\"298\" y=\"137\" text-anchor=\"middle\" style=\"font-size:12px\">t</text><path d=\"M30 120V96L281 25V120Z\" class=\"fill-soft\"/><path d=\"M30 61L281 61\" class=\"dash\"/><text x=\"16\" y=\"100\" text-anchor=\"middle\" style=\"font-size:12px\">u</text><text x=\"287\" y=\"20\" text-anchor=\"middle\" style=\"font-size:12px\">v</text><text x=\"158\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">mean height</text>"
+   "SUVAT checklist: s displacement, u initial velocity, v final velocity, a acceleration, t time. Constant a mein missing variable identify karo.",
+   "For straight-line motion with constant acceleration: v=u+at, s=ut+½at², v²=u²+2as, s=(u+v)t/2. Signed quantities use a consistent axis.",
+   "<rect x=\"15\" y=\"12\" width=\"290\" height=\"122\" rx=\"12\"/><text x=\"160\" y=\"42\" text-anchor=\"middle\" style=\"font-size:23px\">S · U · V · A · T</text><text x=\"160\" y=\"70\" text-anchor=\"middle\" style=\"font-size:13px\">displacement · initial · final</text><text x=\"160\" y=\"94\" text-anchor=\"middle\" style=\"font-size:13px\">acceleration · time</text><text x=\"160\" y=\"120\" text-anchor=\"middle\" style=\"font-size:13px\">constant acceleration</text>"
   ],
   [
    "Approaching train gap",
