@@ -1,5 +1,5 @@
 const prefix='jee-cbt:'+self.registration.scope+':';
-const key=prefix+'2.9.30';
+const key=prefix+'2.9.31';
 const assets=[
   "./",
   "./index.html",
@@ -18,9 +18,9 @@ const assets=[
   "./reaction-diagrams.js?v=2918",
   "./physics-solvers.js?v=2919",
   "./physics-solvers-more.js?v=2921",
-  "./physics-mnemonics-mechanics.js?v=2924",
+  "./physics-mnemonics-mechanics.js?v=2931",
   "./physics-mnemonics-thermal.js?v=2924",
-  "./physics-mnemonics-electricity.js?v=2924",
+  "./physics-mnemonics-electricity.js?v=2931",
   "./physics-mnemonics-modern.js?v=2930",
   "./revision.js?v=3003",
   "./revision.css?v=3003",
