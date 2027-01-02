@@ -472,9 +472,9 @@ const physicsMnemonicsElectricity = {
   [
    "Ohmic line is a slope ruler",
    "mn_e_067",
-   "V vertical aur I horizontal, ramp slope resistance. Axes swap to slope reciprocal.",
-   "At fixed temperature, ohmic conductor satisfies V=IR. Slope of V against I is R; slope of I against V is 1/R.",
-   "<path d=\"M35 24V122H289\"/><path d=\"M35 122L269 27\" class=\"accent\"/><path d=\"M105 93H215V49\"/><text x=\"160\" y=\"112\" text-anchor=\"middle\" style=\"font-size:12px\">ΔI</text><text x=\"238\" y=\"76\" text-anchor=\"middle\" style=\"font-size:12px\">ΔV</text><text x=\"23\" y=\"24\" text-anchor=\"middle\" style=\"font-size:12px\">V</text><text x=\"296\" y=\"139\" text-anchor=\"middle\" style=\"font-size:12px\">I</text>"
+   "VIR triangle: V upar; I aur R neeche. Cover V for I×R; cover I or R for V divided by the other.",
+   "For an ohmic conductor at constant physical conditions, V=IR. In a V versus I graph slope is R; in I versus V slope is 1/R.",
+   "<path d=\"M160 13 L285 132 L35 132 Z\"/><path d=\"M97 73 H223 M160 73 V132\"/><text x=\"160\" y=\"63\" text-anchor=\"middle\" style=\"font-size:24px\">V</text><text x=\"120\" y=\"113\" text-anchor=\"middle\" style=\"font-size:24px\">I</text><text x=\"200\" y=\"113\" text-anchor=\"middle\" style=\"font-size:24px\">R</text>"
   ],
   [
    "Long thin straw resists",
