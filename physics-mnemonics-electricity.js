@@ -147,6 +147,13 @@ const physicsMnemonicsElectricity = {
    "Har +10 dB step intensity ko tenfold karta hai.",
    "Sound intensity level β=10 log₁₀(I/I₀) dB. A +10 dB change means intensity ×10.",
    "<path d=\"M28 121H100V90H175V57H250V24H300\" class=\"accent\"/><text x=\"61\" y=\"113\" text-anchor=\"middle\" style=\"font-size:12px\">I₀</text><text x=\"136\" y=\"82\" text-anchor=\"middle\" style=\"font-size:12px\">10I₀</text><text x=\"212\" y=\"48\" text-anchor=\"middle\" style=\"font-size:12px\">100I₀</text><text x=\"273\" y=\"16\" text-anchor=\"middle\" style=\"font-size:12px\">1000I₀</text>"
+  ],
+  [
+   "Two-source beat clock",
+   "mn_add_e_01",
+   "Do frequencies ka gap hi beat clock chalata hai.",
+   "For two nearby frequencies, beat frequency fᵦ=|f₁−f₂|; beat period Tᵦ=1/fᵦ.",
+   "<path d=\"M20 85H300M25 60Q52 20 80 60T135 60T190 60T245 60T300 60\" class=\"accent\"/><path d=\"M25 110Q65 82 105 110T185 110T265 110\"/><text x=\"110\" y=\"28\">f₁</text><text x=\"220\" y=\"137\">f₂</text><text x=\"110\" y=\"145\">beat = |f₁−f₂|</text>"
   ]
  ],
  "Electric charge, field and potential": [
@@ -296,6 +303,13 @@ const physicsMnemonicsElectricity = {
    "Empty cavity ke through external static field nahi ghusta in closed conductor.",
    "A completely enclosed empty cavity in a conductor at electrostatic equilibrium has zero electric field, even when external fields are present.",
    "<path d=\"M25 35L87 35\" class=\"accent\"/><path d=\"M80.7 38.0L87 35L80.7 32.0\" class=\"accent\"/><path d=\"M25 61L87 61\" class=\"accent\"/><path d=\"M80.7 64.0L87 61L80.7 58.0\" class=\"accent\"/><path d=\"M25 87L87 87\" class=\"accent\"/><path d=\"M80.7 90.0L87 87L80.7 84.0\" class=\"accent\"/><path d=\"M25 113L87 113\" class=\"accent\"/><path d=\"M80.7 116.0L87 113L80.7 110.0\" class=\"accent\"/><circle cx=\"168\" cy=\"74\" r=\"58\" class=\"fill-soft\"/><circle cx=\"168\" cy=\"74\" r=\"34\"/><text x=\"168\" y=\"79\" text-anchor=\"middle\" style=\"font-size:12px\">E=0</text><path d=\"M227 35L294 35\" class=\"accent\"/><path d=\"M287.7 38.0L294 35L287.7 32.0\" class=\"accent\"/><path d=\"M227 61L294 61\" class=\"accent\"/><path d=\"M287.7 64.0L294 61L287.7 58.0\" class=\"accent\"/><path d=\"M227 87L294 87\" class=\"accent\"/><path d=\"M287.7 90.0L294 87L287.7 84.0\" class=\"accent\"/><path d=\"M227 113L294 113\" class=\"accent\"/><path d=\"M287.7 116.0L294 113L287.7 110.0\" class=\"accent\"/>"
+  ],
+  [
+   "Dipole energy compass",
+   "mn_add_e_02",
+   "Aligned compass is lowest; opposite compass is highest.",
+   "For a fixed electric dipole in uniform electric field, U=−pE cosθ; U(π)−U(0)=2pE.",
+   "<path d=\"M25 45H280M270 39L280 45L270 51M25 110H280M270 104L280 110L270 116\" class=\"accent\"/><path d=\"M105 65H170M160 59L170 65L160 71M170 90H105M115 84L105 90L115 96\"/><text x=\"205\" y=\"65\">U = −pE</text><text x=\"205\" y=\"105\">U = +pE</text>"
   ]
  ],
  "Capacitance and dielectrics": [
@@ -445,6 +459,13 @@ const physicsMnemonicsElectricity = {
    "Capacitor pe voltage jump maangega an infinitely sharp charge impulse. Finite current voltage ko ramp hi kar sakta hai.",
    "An ideal capacitor satisfies i=C dV_C/dt. With finite current and fixed capacitance, V_C is continuous.",
    "<path d=\"M38 20V119H287\"/><path d=\"M38 119H104Q157 46 266 34\" class=\"accent\"/><path d=\"M103 119V34H266\" class=\"dash\"/><text x=\"178\" y=\"26\" text-anchor=\"middle\" style=\"font-size:12px\">instant step needs impulse</text><text x=\"230\" y=\"83\" text-anchor=\"middle\" style=\"font-size:12px\">finite-current ramp</text>"
+  ],
+  [
+   "Parallel plate force pressure",
+   "mn_add_e_03",
+   "Field pressure ko plate area se multiply karo.",
+   "For parallel conducting plates in vacuum, neglecting edge effects, attractive force F=½ε₀E²A=Q²/(2ε₀A), where E=Q/(ε₀A).",
+   "<path d=\"M100 20V125M220 20V125M105 73H151M145 67L151 73L145 79M215 73H169M175 67L169 73L175 79\" class=\"accent\"/><text x=\"80\" y=\"18\">+Q</text><text x=\"220\" y=\"18\">−Q</text><text x=\"115\" y=\"145\">F = ε₀E²A/2</text>"
   ]
  ],
  "Current electricity": [
@@ -594,6 +615,13 @@ const physicsMnemonicsElectricity = {
    "Hot metal lattice vibrates harder, electron collisions more, resistance rises locally.",
    "For ordinary metals over modest temperature range, R≈R₀[1+α(T−T₀)] with α>0. This local linear form is not universal for all materials.",
    "<path d=\"M160 10L160 140\" class=\"dash\"/><circle cx=\"28\" cy=\"65\" r=\"5\" class=\"fill-soft\"/><circle cx=\"52\" cy=\"65\" r=\"5\" class=\"fill-soft\"/><circle cx=\"76\" cy=\"65\" r=\"5\" class=\"fill-soft\"/><circle cx=\"100\" cy=\"65\" r=\"5\" class=\"fill-soft\"/><circle cx=\"124\" cy=\"65\" r=\"5\" class=\"fill-soft\"/><path d=\"M181 49l7 13l-7 13l-7 -13Z\" class=\"accent\"/><path d=\"M206 49l7 13l-7 13l-7 -13Z\" class=\"accent\"/><path d=\"M231 49l7 13l-7 13l-7 -13Z\" class=\"accent\"/><path d=\"M256 49l7 13l-7 13l-7 -13Z\" class=\"accent\"/><path d=\"M281 49l7 13l-7 13l-7 -13Z\" class=\"accent\"/><path d=\"M24 92L141 92\" class=\"accent\"/><path d=\"M134.7 95.0L141 92L134.7 89.0\" class=\"accent\"/><path d=\"M178 98L206 78L222 108L253 79L287 100\"/><text x=\"83\" y=\"28\" text-anchor=\"middle\" style=\"font-size:12px\">cool</text><text x=\"234\" y=\"28\" text-anchor=\"middle\" style=\"font-size:12px\">hot</text>"
+  ],
+  [
+   "Balanced cells have no current",
+   "mn_add_e_04",
+   "Opposing batteries ke voltage barabar ho toh loop current zero.",
+   "Two opposing cells connected in one loop produce I=(E₁−E₂)/(R+r₁+r₂), using a consistent positive direction.",
+   "<path d=\"M35 50H125M145 50H280V115H35V50M125 35V65M145 40V60\"/><path d=\"M190 35V65M210 40V60\"/><text x=\"70\" y=\"38\">E₁ →</text><text x=\"200\" y=\"25\">← E₂</text><text x=\"90\" y=\"140\">I = (E₁−E₂)/R total</text>"
   ]
  ],
  "Magnetic effects of current": [
@@ -743,6 +771,13 @@ const physicsMnemonicsElectricity = {
    "Same B aur entry velocity. Plus aur minus trajectories opposite bend.",
    "In uniform B, equal mass and |q| with equal v⊥ give equal curvature magnitude. Sign of q reverses curvature direction.",
    "<text x=\"36\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"36\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"36\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"36\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"36\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"66\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"66\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"66\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"66\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"66\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"96\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"96\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"96\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"96\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"96\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"126\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"126\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"126\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"126\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"126\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"156\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"156\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"156\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"156\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"156\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"186\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"186\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"186\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"186\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"186\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"216\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"216\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"216\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"216\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"216\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"246\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"246\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"246\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"246\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"246\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"276\" y=\"29\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"276\" y=\"53\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"276\" y=\"77\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"276\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><text x=\"276\" y=\"125\" text-anchor=\"middle\" style=\"font-size:12px\">×</text><path d=\"M37 75H111Q182 75 206 22M37 75H111Q182 75 206 130\" class=\"accent\"/><circle cx=\"219\" cy=\"23\" r=\"12\" class=\"fill-soft\"/><text x=\"219\" y=\"27\" text-anchor=\"middle\" style=\"font-size:12px\">+</text><circle cx=\"219\" cy=\"128\" r=\"12\" class=\"fill-soft\"/><text x=\"219\" y=\"132\" text-anchor=\"middle\" style=\"font-size:12px\">−</text>"
+  ],
+  [
+   "Particle pitch is clock times drift",
+   "mn_add_e_05",
+   "One orbit clock mein parallel velocity jitna chale, wahi pitch.",
+   "For nonrelativistic charge in uniform B, pitch h=v∥T=2πm v∥/(|q|B); v⊥ must be nonzero for a helix.",
+   "<path d=\"M20 75H300\" class=\"dash\"/><path d=\"M25 75C25 20 90 20 90 75S155 130 155 75S220 20 220 75S285 130 285 75\" class=\"accent\"/><path d=\"M90 135H220M212 130L220 135L212 140\"/><text x=\"140\" y=\"145\">pitch h = v∥T</text>"
   ]
  ],
  "Magnetism and matter": [
@@ -892,6 +927,13 @@ const physicsMnemonicsElectricity = {
    "Most domains already aligned. Extra H se M ki increase slow ho jaati hai.",
    "Ferromagnetic magnetization approaches saturation when moments are largely aligned. Constant χ_m is unsuitable over the full curve.",
    "<path d=\"M34 18V120H291\"/><path d=\"M34.0 120.0L37.5 114.2L41.1 108.8L44.6 103.8L48.2 99.1L51.7 94.8L55.3 90.7L58.8 86.9L62.3 83.3L65.9 80.0L69.4 76.9L73.0 74.1L76.5 71.4L80.0 68.9L83.6 66.5L87.1 64.3L90.7 62.3L94.2 60.4L97.8 58.6L101.3 57.0L104.8 55.4L108.4 54.0L111.9 52.7L115.5 51.4L119.0 50.2L122.5 49.2L126.1 48.1L129.6 47.2L133.2 46.3L136.7 45.5L140.3 44.7L143.8 44.0L147.3 43.3L150.9 42.7L154.4 42.1L158.0 41.6L161.5 41.1L165.0 40.6L168.6 40.1L172.1 39.7L175.7 39.3L179.2 39.0L182.8 38.7L186.3 38.3L189.8 38.1L193.4 37.8L196.9 37.5L200.5 37.3L204.0 37.1L207.5 36.9L211.1 36.7L214.6 36.5L218.2 36.3L221.7 36.2L225.3 36.0L228.8 35.9L232.3 35.8L235.9 35.6L239.4 35.5L243.0 35.4L246.5 35.3L250.0 35.2L253.6 35.2L257.1 35.1L260.7 35.0L264.2 34.9L267.8 34.9L271.3 34.8L274.8 34.8L278.4 34.7L281.9 34.7L285.5 34.6L289.0 34.6\" class=\"accent\"/><path d=\"M34 34L290 34\" class=\"dash\"/><text x=\"242\" y=\"24\" text-anchor=\"middle\" style=\"font-size:12px\">M_s</text><text x=\"293\" y=\"138\" text-anchor=\"middle\" style=\"font-size:12px\">H</text>"
+  ],
+  [
+   "Compass tangent balance",
+   "mn_add_e_06",
+   "Perpendicular fields ka right triangle: vertical over horizontal is tangent.",
+   "For perpendicular uniform fields B and B₀, a compass at equilibrium makes tanθ=B/B₀ relative to B₀, neglecting other fields.",
+   "<path d=\"M55 120H255V25Z M55 120H255M255 120V25\"/><path d=\"M55 120L255 25\" class=\"accent\"/><text x=\"140\" y=\"140\">B₀</text><text x=\"268\" y=\"80\">B</text><text x=\"100\" y=\"108\">θ</text>"
   ]
  ],
  "Electromagnetic induction": [
@@ -1041,6 +1083,13 @@ const physicsMnemonicsElectricity = {
    "Switch close hote hi resistor ka final current jump nahi aata. Coil first change ko slow karti hai.",
    "For an initially unenergized series RL circuit driven by constant ε, i=(ε/R)(1−e^(−tR/L)) and τ=L/R.",
    "<path d=\"M29 19V119H295\"/><path d=\"M29 25L292 25\" class=\"dash\"/><path d=\"M29.0 119.0L32.7 113.9L36.3 109.1L40.0 104.6L43.7 100.3L47.3 96.2L51.0 92.4L54.7 88.7L58.3 85.3L62.0 82.0L65.7 78.9L69.3 76.0L73.0 73.3L76.7 70.7L80.3 68.2L84.0 65.9L87.7 63.6L91.3 61.6L95.0 59.6L98.7 57.7L102.3 55.9L106.0 54.3L109.7 52.7L113.3 51.2L117.0 49.8L120.7 48.4L124.3 47.2L128.0 46.0L131.7 44.8L135.3 43.8L139.0 42.8L142.7 41.8L146.3 40.9L150.0 40.0L153.7 39.2L157.3 38.4L161.0 37.7L164.7 37.0L168.3 36.4L172.0 35.8L175.7 35.2L179.3 34.6L183.0 34.1L186.7 33.6L190.3 33.2L194.0 32.7L197.7 32.3L201.3 31.9L205.0 31.5L208.7 31.2L212.3 30.8L216.0 30.5L219.7 30.2L223.3 29.9L227.0 29.7L230.7 29.4L234.3 29.2L238.0 29.0L241.7 28.7L245.3 28.5L249.0 28.4L252.7 28.2L256.3 28.0L260.0 27.8L263.7 27.7L267.3 27.5L271.0 27.4L274.7 27.3L278.3 27.2L282.0 27.0L285.7 26.9L289.3 26.8L293.0 26.7\" class=\"accent\"/><path d=\"M95 59L95 119\" class=\"dash\"/><text x=\"95\" y=\"140\" text-anchor=\"middle\" style=\"font-size:12px\">L/R</text><text x=\"188\" y=\"20\" text-anchor=\"middle\" style=\"font-size:12px\">ε/R</text>"
+  ],
+  [
+   "Inductor sharing energy",
+   "mn_add_e_07",
+   "Magnetic field ki energy current ke square ke saath badhti hai.",
+   "For a linear inductor, energy U=½LI². Raising current from I₁ to I₂ changes stored energy by ½L(I₂²−I₁²).",
+   "<path d=\"M30 120V20M30 120H295M30 120Q130 115 260 25\" class=\"accent\"/><path d=\"M130 120V96M230 120V45\" class=\"dash\"/><text x=\"116\" y=\"138\">I₁</text><text x=\"220\" y=\"138\">I₂</text><text x=\"180\" y=\"30\">ΔU = ½LΔ(I²)</text>"
   ]
  ]
 };
